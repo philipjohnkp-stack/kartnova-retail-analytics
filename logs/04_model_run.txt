@@ -1,0 +1,22 @@
+>>> sql/04_model.sql
+| check_no | check_name                                                                     | actual      | expected    | status |
+|        1 | FactSales rows = fact_order_line rows (no inflation / loss)                    |    24175.00 |    24175.00 | PASS   |
+|        2 | FactSales distinct (order_id, line_no) = rows                                  |    24175.00 |    24175.00 | PASS   |
+|        3 | FactSales net_amount total = fact_order_line total                             | 49665073.35 | 49665073.35 | PASS   |
+|        4 | FactSales net_revenue (lakh) = control net sales (lakh)                        |      468.95 |      468.95 | PASS   |
+|        5 | FactSales refunds total = FactReturn refunds total (no double count)           |  3035517.13 |  3035517.13 | PASS   |
+|        6 | FactSales rows with return_id = FactReturn rows                                |     1383.00 |     1383.00 | PASS   |
+|        7 | DimCustomer rows = 7,150 customers + GUEST + UNKNOWN                           |     7152.00 |     7152.00 | PASS   |
+|        8 | DimCustomer distinct real people (excl. GUEST / UNKNOWN)                       |     7020.00 |     7020.00 | PASS   |
+|        9 | DimProduct rows                                                                |      240.00 |      240.00 | PASS   |
+|       10 | DimDate rows                                                                   |      365.00 |      365.00 | PASS   |
+|       11 | FactSales -> DimCustomer missing relationships                                 |        0.00 |        0.00 | PASS   |
+|       12 | FactSales -> DimProduct missing relationships                                  |        0.00 |        0.00 | PASS   |
+|       13 | FactSales -> DimDate missing relationships                                     |        0.00 |        0.00 | PASS   |
+|       14 | FactSales -> DimStore missing relationships                                    |        0.00 |        0.00 | PASS   |
+|       15 | FactReturn -> FactSales missing relationships                                  |        0.00 |        0.00 | PASS   |
+|       16 | Join FactSales x DimCustomer x DimProduct x DimDate x DimStore keeps row count |    24175.00 |    24175.00 | PASS   |
+|       17 | Duplicate keys in DimCustomer / DimProduct / DimDate                           |        0.00 |        0.00 | PASS   |
+| customer_key | n_lines |
+| GUEST        |     737 |
+| UNKNOWN      |      38 |
