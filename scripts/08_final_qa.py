@@ -14,6 +14,7 @@ import warnings
 from datetime import datetime
 from pathlib import Path
 
+import numpy as np
 import openpyxl
 import pandas as pd
 import pymysql
@@ -23,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SOCKET = os.environ.get("KN_SOCKET", os.path.expanduser("~/kartnova_mysql/mysql.sock"))
 R = []                                           # (area, check, result, detail)
 def rec(area, check, ok, detail=""):
-    R.append((area, check, "PASS" if ok is True else ("FAIL" if ok is False else str(ok)), str(detail)))
+    R.append((area, check, "PASS" if ok is True or ok is np.True_ else ("FAIL" if ok is False or ok is np.False_ else str(ok)), str(detail)))
 
 # ---- 1. SQL scripts execute from scratch
 for f in ("00_create_database", "01_load", "02_cleaning", "03_validation", "04_model"):
@@ -96,9 +97,9 @@ script = '''tell application "Microsoft Excel"
 	set wb to active workbook
 	set ws to worksheet "Executive Summary" of wb
 	set out to ""
-	repeat with st in {{"All", "All"}, {"North", "All"}, {"All", "Electronics"}}
-		set value of range "C4" of ws to item 1 of st
-		set value of range "F4" of ws to item 2 of st
+	repeat with pr in {{"All", "All"}, {"North", "All"}, {"All", "Electronics"}}
+		set value of range "C4" of ws to item 1 of pr
+		set value of range "F4" of ws to item 2 of pr
 		calculate full
 		set out to out & (value of range "B7" of ws as text) & "|" & (value of range "E7" of ws as text) & "|" & (value of range "H7" of ws as text) & "|" & (value of range "B10" of ws as text) & ";"
 	end repeat
@@ -121,7 +122,13 @@ dirty = [l for l in git("status", "--porcelain").stdout.splitlines() if "Final_Q
 rec("Git", "working tree clean (apart from this QA report)", not dirty, dirty[:5] or "clean")
 rec("Git", "branches exist: main + 4 day branches", all(b in git("branch").stdout for b in ("main", "day-1-profiling", "day-2-cleaning", "day-3-validation", "day-4-dashboard")), git("branch").stdout.split())
 lr = git("ls-remote", "--heads", "origin")
-rec("Git", "pushed to GitHub (origin)", lr.returncode == 0 and "refs/heads/main" in lr.stdout, "pushed" if lr.returncode == 0 else "NOT PUSHED - GitHub authentication required (" + lr.stderr.strip().splitlines()[-1][:90] + ")")
+if lr.returncode != 0:
+    pushed, why = False, "NOT PUSHED - remote unreachable: " + lr.stderr.strip().splitlines()[-1][:90]
+elif "refs/heads/main" not in lr.stdout:
+    pushed, why = False, "NOT PUSHED - the GitHub repo exists but is empty; git push needs GitHub authentication (token) on this Mac"
+else:
+    pushed, why = True, "remote heads: " + ", ".join(l.split("refs/heads/")[1] for l in lr.stdout.splitlines())
+rec("Git", "pushed to GitHub (origin)", pushed, why)
 
 df = pd.DataFrame(R, columns=["Area", "Check", "Result", "Detail"])
 (ROOT / "reports").mkdir(exist_ok=True)
