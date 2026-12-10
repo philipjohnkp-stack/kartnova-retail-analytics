@@ -305,9 +305,35 @@ ret_ord = oref.str.replace(r"^ORD#", "", regex=True).str.upper()
 rr = R[rid != ""].assign(o=ret_ord[rid != ""]).drop_duplicates("return_id")
 issue("returns", "order_ref", "Orphan return: order id not present in the sales files", (~rr.o.isin(set(D.oid))).sum(), "High", "Remove returns whose order line does not exist (log the count)", ex(rr.o[~rr.o.isin(set(D.oid))], 3), basis="distinct return ids")
 
+lastcopy = D.sort_values(["file_month", "stg_id"], ascending=[False, False]).drop_duplicates("key").assign(cust=oc.reindex(D.index))
+lastcopy = lastcopy[lastcopy.cust.fillna("") != ""]
+multi = lastcopy.groupby("oid").cust.nunique()
+issue("orders", "customer_id", "Lines of ONE order carry different customer ids (an out-of-range C09xxx id next to the real customer)", (multi > 1).sum(), "High",
+      "An order has one customer: replace the orphan id by the order's single CRM-known customer + flag CUSTOMER_FROM_ORDER", ex(multi[multi > 1].index.to_series().reset_index(drop=True), 2),
+      basis="distinct orders (latest copy of each line)")
 issues_df = pd.DataFrame(ISSUES)
 issues_df.insert(0, "Issue Number", [f"DQ-{i:02d}" for i in range(1, len(issues_df) + 1)])
 issues_df = issues_df.rename(columns={"Count_basis": "Count basis", "Proposed_Fix": "Proposed Fix"})
+
+# After sql/02_cleaning.sql has run, enrich every issue with what the SQL actually did (table dq_rule_log).
+try:
+    _c = pymysql.connect(unix_socket=SOCKET, user="root", database="kartnova", charset="utf8mb4")
+    rl = pd.read_sql("select dq_id, clean_table, rule, rows_affected from dq_rule_log", _c)
+    _c.close()
+    rl = rl.rename(columns={"dq_id": "Issue Number", "clean_table": "Clean table", "rule": "SQL rule applied", "rows_affected": "Rows affected (SQL)"})
+    issues_df = issues_df.merge(rl, on="Issue Number", how="left")
+    def _status(r):
+        rule = str(r["SQL rule applied"]).lower()
+        if r["SQL rule applied"] is None or rule == "nan":
+            return "Open"
+        if "flag" in rule or "kept" in rule:
+            return "Flagged & kept"
+        if "delete" in rule or "removed" in rule or "exclude" in rule:
+            return "Removed"
+        return "Fixed"
+    issues_df["Status"] = issues_df.apply(_status, axis=1)
+except Exception as exc:                      # first run, before the clean tables exist
+    print("dq_rule_log not available yet:", exc)
 
 # ============================== COLUMN PROFILE ==================================================================
 NUMERIC = {"quantity", "unit_price", "discount", "shipping_fee", "mrp", "cost_price", "refund_amt"}
@@ -378,7 +404,7 @@ with pd.ExcelWriter(DOCS / "Data_Quality_Issues.xlsx", engine="xlsxwriter") as x
     wrap = wb.add_format({"text_wrap": True, "valign": "top"})
     for i, c in enumerate(issues_df.columns):
         ws.write(0, i, c, hdr)
-    for i, w in enumerate([11, 16, 22, 70, 9, 9, 40, 28, 55]):
+    for i, w in enumerate([11, 16, 22, 70, 9, 9, 40, 28, 55, 16, 60, 12, 14]):
         ws.set_column(i, i, w, wrap)
     for sev, colr in (("High", "#F8CBAD"), ("Medium", "#FFE699"), ("Low", "#E2EFDA")):
         ws.conditional_format(1, 5, len(issues_df), 5, {"type": "cell", "criteria": "==", "value": f'"{sev}"', "format": wb.add_format({"bg_color": colr})})
