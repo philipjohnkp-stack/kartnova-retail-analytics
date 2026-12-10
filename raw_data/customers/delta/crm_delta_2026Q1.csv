@@ -1,0 +1,881 @@
+cust_id,name,gender,dob,email,phone,city,state,signup_dt,tier,opt_in,last_modified
+C06331,Barnali Mukherjee,Female,26-03-1962,barnali.mukherjee616@gmail.com,09050246989,Ranchi,jharkhand,2026-01-02,None,Y,2026-01-02
+C06332, Pooja  Kulkarni ,F,06/07/04,pooja.kulkarni497@yahoo.co.in,8701334442,Surat,Gujarat,2026-01-02,Silver,N,2026-01-02
+C06333,Pranab Bose,M,14/05/75,pranab.bose275@gmail.com,8181524256,Calcutta,WB,2026-01-02,Silver,Y,2026-01-02
+C06334,Naveen Pillai,,11/10/86,naveen.pillai47@outlook.com,7930810905,CHENNAI,Tamil Nadu,2026-01-02,SILVER,y,2026-01-02
+C06335,Rahul Prasad,M,09-07-1984,rahul.prasad176@gmail.com,9094639787,Gauhati,ASSAM,2026-01-02,Platinum,Y,2026-01-02
+C06336,Priya Hegde,f,25-02-1970,priya.hegde958@gmail.com,+91 77570 07070,Hyd,Telangana,2026-01-02,silver,1,2026-01-02
+C06337,kavya chauhan,F,10-10-1998,KAVYA.CHAUHAN143@OUTLOOK.COM,83791-60573,Delhi,Delhi,2026-01-02,Silver,N,2026-01-02
+C06338,Naveen Hegde,M,1989-11-26,NAVEEN.HEGDE491@GMAIL.COM,85224-79366,Mysuru,KA,2026-01-02,PLATINUM,Y,2026-01-02
+C06339,Naveen Subramanian,M,31-01-1991,naveen.subramanian286@gmail.com,+919609778592,Bengaluru,KA,2026-01-03,,Yes,2026-01-03
+C06340,Ms. Prachi Patil,FEMALE,02-Aug-1979,PRACHI.PATIL942@GMAIL.COM,+916266491063,Bombay,MH,2026-01-03,None,N,2026-01-03
+C06341,Varun Agarwal,U,04/06/2005,varun.agarwal443@gmail.com,,N. Delhi,Delhi,2026-01-03,,Yes,2026-01-03
+C06342,Tanvi Pandey,Female,08/03/1967,tanvi.pandey592@yahoo.co.in,+916014880986,Delhi,delhi,2026-01-03,SILVER,No,2026-01-03
+C06343,Nandini Chandran,,15-01-1997,nandini.chandran548@rediffmail.com,7546981649,CHENNAI,Tamil Nadu,2026-01-03,None,Y,2026-01-03
+C06344,ravi kumar,Male,28-Jan-1977,ravi.kumar174@yahoo.co.in,6604361356,Kovai,Tamil Nadu,2026-01-03,gold ,N,2026-01-03
+C06345,Arjun Malhotra,M,08-04-1972,arjun.malhotra173@gmail.com,+917192446010,New Delhi,DL,2026-01-03,Silver,1,2026-01-03
+C06346,Ayesha Sharma,F,31-Oct-1969,ayesha.sharma465@outlook.com,+91 97155 04058,Noida,UTTAR PRADESH,2026-01-03,Silver,TRUE,2026-01-03
+C06347,"Ghosh, Payel",Female,01/01/98,payel.ghosh420@gmail.com,8389761141,Calcutta,West Bengal,2026-01-03,,Yes,2026-01-03
+C06348,Harish Kumar,,14-11-2000,HARISH.KUMAR373@HOTMAIL.COM,8172432952,Chennai,TN,2026-01-03,Silver,FALSE,2026-01-03
+C06349, Sreya  Chatterjee ,Female,08-11-1985,sreya.chatterjee446@gmail.com,+91 82817 38559,Calcutta,West Bengal,2026-01-03,Gold,Y,2026-01-03
+C06350,Rohan Pawar,U,07-11-2002,rohan.pawar553@rediffmail.com,+91 87508 27266,MUMBAI,Maharashtra,2026-01-03,None,0,2026-01-03
+C06351,Deepak Saxena,MALE,1980-02-06,deepak.saxena48@gmail.com,+91 73202 54364,DELHI,Delhi,2026-01-04,None,y,2026-01-04
+C06352,MOUMITA BANERJEE,Female,22-10-1986,moumita.banerjee615@outlook.com,7157713938,Kolkata,West Bengal,2026-01-04,Silver,FALSE,2026-01-04
+C06353,KIRAN HEGDE,M,08/04/2005,kiran.hegde959@gmail.com,9297299185,Kovai,Tamil Nadu,2026-01-04,Silver,1,2026-01-04
+C06354, Payel  Mohanty ,Female,26/06/05,payel.mohanty228@gmail.com,9465687262,Kolkata,West Bengal,2026-01-04,Silver,No,2026-01-04
+C06355, Revathi  Kumar ,F,04/08/1985,,+91 80710 66995,HYDERABAD,TS,2026-01-04,None,N,2026-01-04
+C06356,Ayesha Malhotra,Female,12-08-1982,ayesha.malhotra138@gmail.com,07746114335,Chandigarh,Chandigarh,2026-01-04,None,FALSE,2026-01-04
+C06357,Swati Chauhan,Female,1999-07-03,,8847859620,Lko,Uttar Pradesh,2026-01-04,None,N,2026-01-04
+C06358,Karthik Iyer,Male,21-07-1999,karthik.iyer347@gmail.com,+917947680734,BLR,Karnataka,2026-01-04,,Yes,2026-01-04
+C06359,Pooja Verma,F,1962-03-02,pooja.verma192@gmail.com,9632860929,New Delhi,DL,2026-01-05,Gold,No,2026-01-05
+C06360,Kavya Mishra,Female,,kavya.mishra107@outlook.com,7515906069,Chandigarh,chandigarh,2026-01-05,None,0,2026-01-05
+C06361,amit chauhan,,25/02/80,amit.chauhan830@yahoo.co.in,+918380484009,NOIDA,UP,2026-01-05,-,y,2026-01-05
+C06362,Ritu Agarwal,F,05/02/1989,ritu.agarwal782@gmail.com,+918371517714,GURGAON,Haryana,2026-01-05,-,0,2026-01-05
+C06363,Priya Reddy,F,25-12-1968,priya.reddy947@icloud.com,8031708836,Hyderabad,Telangana,2026-01-05,Platinum,TRUE,2026-01-05
+C06364,Faisal Gokhale,MALE,19-12-2001,faisal.gokhale107@outlook.com,8077440799,MUMBAI,MH,2026-01-05,Silver,Y,2026-01-05
+C06365,Nisha Jain,F,08-02-1989,nisha.jain531@gmail.com,9132090411,Noida,Uttar Pradesh,2026-01-05,Silver,Y,2026-01-05
+C06366,Swathi Raghavan,F,25-12-1965,swathi.raghavan58@outlook.com,09492529715,Bengaluru,Karnataka,2026-01-05,,FALSE,2026-01-05
+C06367,Simran Pandey,Female,22-04-1970,simran.pandey937@gmail.com,6021557320,Chandigarh,Chandigarh,2026-01-05,Silver,Yes,2026-01-05
+C06368,swati verma,F,04/04/1991,swati.verma681@rediffmail.com,7694591653,Lko,Uttar Pradesh,2026-01-05,Silver,TRUE,2026-01-05
+C06369,Faisal Mehta,M,27/11/1996,faisal.mehta797@gmail.com,84037-35584,Nagpur,Maharashtra,2026-01-06,-,FALSE,2026-01-06
+C06370,sneha iyer,F,30-11-1979,sneha.iyer983@gmail.com,+91 88508 57107,Kovai,Tamil Nadu,2026-01-06,gold ,0,2026-01-06
+C06371,Faisal Joshi,M,29-01-1965,faisal.joshi452@outlook.com,7309192662,PUNE,Maharashtra,2026-01-06,Gold,Y,2026-01-06
+C06372,Saurabh Chauhan,M,,saurabh.chauhan53@outlook.com,9573417470,Chandigarh,Chandigarh,2026-01-06,,Y,2026-01-06
+C06373,payel sinha,Female,19/09/94,PAYEL.SINHA844@GMAIL.COM,7376201769,Bhubaneswar,OD,2026-01-06,-,TRUE,2026-01-06
+C06374,Gurpreet Sharma,Male,1991-08-26,gurpreet.sharma888@yahoo.co.in,6531507248,New Delhi,Delhi,2026-01-06,Silver,Y,2026-01-06
+C06375,Rahul Sinha,U,01-02-1987,rahul.sinha528@gmail.com,+91 73908 81912,PATNA,Bihar,2026-01-06,GOLD,N,2026-01-06
+C06376,Ananya Chatterjee,F,16-09-1984,ananya.chatterjee239@yahoo.co.in,7188047512,Ranchi,JH,2026-01-06,None,N,2026-01-06
+C06377,rahul mishra,M,24-05-2004,rahul.mishra306@yahoo.co.in,06075919958,Gurugram,Haryana,2026-01-06,gold ,Yes,2026-01-06
+C06378,Lakshmi Naidu,Female,1984-09-01,lakshmi.naidu357@gmail.com,+91 86637 42932,Bangalore,karnataka,2026-01-06,Silver,1,2026-01-06
+C06379,Sneha Desai,F,1966-01-23,sneha.desai743@gmail.com,+91 85674 65020,AHMEDABAD,Gujarat,2026-01-06,Bronze,No,2026-01-06
+C00824,Karthik Pillai,M,23/07/1990,karthik.pillai724@yahoo.co.in,,bangalore,Karnataka,2021-05-18,Silver,Y,2026-01-06
+C06380,Priya Jain,Female,11/04/70,priya.jain516@hotmail.com,+91 89872 63365,Lucknow,Uttar Pradesh,2026-01-07,-,Yes,2026-01-07
+C06381,Krupa Patel,F,26-12-1966,krupa.patel599@outlook.com,7044990134,Mumbai,Maharashtra,2026-01-07,None,Yes,2026-01-07
+C06382, Priya  Sethi ,F,1977-08-29,PRIYA.SETHI129@GMAIL.COM,64238-31784,GURGAON,HR,2026-01-07,None,Y,2026-01-07
+C06383,Deepa Iyer,Female,14-Apr-1975,na,+91 90756 77127,Madras,tamil nadu,2026-01-07,Silver,No,2026-01-07
+C06384,Haritha Subramanian,F,27-02-1987,haritha.subramanian424@gmail.com,+918438196350,BLR,Karnataka,2026-01-07,None,FALSE,2026-01-07
+C06385,Arun Reddy,M,1991-08-17,arun.reddy471@gmail.com,6081824988,Coimbatore,tamil nadu,2026-01-07,Bronze,0,2026-01-07
+C06386,Pooja Kapoor,FEMALE,,pooja.kapoor70@yahoo.co.in,+91 62334 09033,New Delhi,Delhi,2026-01-07,None,No,2026-01-07
+C06387,"Sharma, Gurpreet",M,06-07-2003,gurpreet.sharma615@gmail.com,+91 98864 45715,Lko,Uttar Pradesh,2026-01-07,,Yes,2026-01-07
+C06388,Amit Saxena,Male,12-03-1986,amit.saxena429@gmail.com,+919338481790,NOIDA,UTTAR PRADESH,2026-01-07,None,No,2026-01-07
+C06389, Kiran  Kumar ,Male,20-01-1969,KIRAN.KUMAR411@GMAIL.COM,6478231713,Mysore,KARNATAKA,2026-01-07,Gold,y,2026-01-07
+C06390,Megha Malhotra,Female,02-01-1985,megha.malhotra769@yahoo.co.in,+919095696746,JAIPUR,Rajasthan,2026-01-07,Silver,Y,2026-01-07
+C06391,Mr. Aditya Bhatt,m,30-03-1992,aditya.bhatt358@gmail.com,+91 79261 94431,MUMBAI,MH,2026-01-08,,N,2026-01-08
+C06392,Ankit Saxena,M,1968-10-05,ankit.saxena679@outlook.com,780445362,Jaipur,RJ,2026-01-08,None,Y,2026-01-08
+C06393,SOURAV BOSE,M,1974-07-06,sourav.bose581@gmail.com,6732430741,Ranchi,jharkhand,2026-01-08,,N,2026-01-08
+C06394,Shruti Parekh,female,1978-06-28,shruti.parekh510@gmail.com,+91 62391 14041,Nagpur,MH,2026-01-08,Bronze,Y,2026-01-08
+C06395,Tejas Sheikh,M,08-01-1987,tejas.sheikh859@gmail.com,7728613921,Pune,MH,2026-01-08,Gold,N,2026-01-08
+C06396,Arijit Roy,M,2031-05-01,,643929683,Ranchi,Jharkhand,2026-01-08,Silver,N,2026-01-08
+C06397,CHIRAG DESAI,MALE,04/05/72,chirag.desai68@yahoo.co.in,6093552676,Nagpur,maharashtra,2026-01-08,-,Y,2026-01-08
+C06398,"Sinha, Priyanka",Female,25-08-1998,priyanka.sinha254@outlook.com,6681229181,Bhubaneswar,Odisha,2026-01-08,,0,2026-01-08
+C06399,DEBASHIS BOSE,M,02-06-1963,debashis.bose984@gmail.com,6980005812,PATNA,BR,2026-01-08,None,No,2026-01-08
+C06400,Ritesh Barua,M,28-01-1974,ritesh.barua86@gmail.com ,7552549009,Kolkata,West Bengal,2026-01-08,None,1,2026-01-08
+C06401,Priyanka Prasad,F,2003-05-09,priyanka.prasad345@gmail.com,+919020818881,Kolkata,West Bengal,2026-01-08,Bronze,y,2026-01-08
+C06402,siddharth mehta,M,31/08/84,siddharth.mehta479@gmail.com,9588217334,Nagpur,maharashtra,2026-01-09,Silver,1,2026-01-09
+C06403,Kavya Khan,F,07/06/94,kavya.khan562@gmail.com,+919623206263,Noida,Uttar Pradesh,2026-01-09,-,Y,2026-01-09
+C06404,Mr. Saurabh Pandey,Male,1994-01-01,,9652768360,NOIDA,uttar pradesh,2026-01-09,Gold,Y,2026-01-09
+C02393,Deepa Varma,,08-11-1975,,9316995141,Mysore,KA,2023-04-14,Silver,Y,2026-01-09
+C06405,Pooja Joshi,F,05-10-1965,pooja.joshi985@gmail.com,64239-81826,Indore,madhya pradesh,2026-01-10,-,No,2026-01-10
+C06406,"Malhotra, Mohit",Male,21-03-1984,mohit.malhotra442@gmail.com,9891857019,Jaipur,RAJASTHAN,2026-01-10,Silver,0,2026-01-10
+C06407,Barnali Banerjee,Female,09/01/85,barnali.banerjee917@gmail.com,7824011299,Kolkata,WB,2026-01-10,silver,0,2026-01-10
+C06408,Priyanka Dutta,FEMALE,08/08/1995,priyanka.dutta52@gmail.com,8127622920,Gauhati,AS,2026-01-10,Silver,1,2026-01-10
+C06409,Harish Krishnan,U,26-05-1984,harish.krishnan788@gmail.com,7781592906,Madras,TN,2026-01-10,,N,2026-01-10
+C06410,Swati Pandey,F,30-05-1968,swati.pandey265@gmail.com,8347526954,GURGAON,Haryana,2026-01-10,None,N,2026-01-10
+C06411,Yash Mehta,Other,22-06-1997,yash.mehta486@yahoo.co.in,9500340934,MUMBAI,Maharashtra,2026-01-10,None,1,2026-01-10
+C06412,Swati Roy,Female,15-10-1975,swati.roy873@yahoo.co.in,7932430863,PATNA,Bihar,2026-01-10,Silver,No,2026-01-10
+C06413,ARJUN MALHOTRA,Male,1974-05-05,arjun.malhotra390@yahoo.co.in,8867783293,Chandigarh,CH,2026-01-10,None,FALSE,2026-01-10
+C06414,Ayesha Arora,Female,04/05/2002,AYESHA.ARORA173@GMAIL.COM,6329354678,NOIDA,UP,2026-01-10,Silver,Y,2026-01-10
+C06415,keerthana rao,F,08-12-1986,keerthana.rao628@gmail.com,8810320780,Bengaluru,Karnataka,2026-01-10,Bronze,0,2026-01-10
+C06416,arjun naidu,M,19/11/01,arjun.naidu901@rediffmail.com,7524100629,Cochin,Kerala,2026-01-11,Silver,FALSE,2026-01-11
+C06417,Kunal Jadhav,M,,kunal.jadhav402@gmail.com,+91 86441 01412,Mumbai,Maharashtra,2026-01-11,None,Yes,2026-01-11
+C06418,KAVITHA PILLAI,Female,26/02/1972,kavitha.pillai16@outlook.com,95901-32958,Chennai,TAMIL NADU,2026-01-11,,FALSE,2026-01-11
+C06419,PRIYA NAIDU,F,19-Feb-1992,PRIYA.NAIDU120@GMAIL.COM,+91 77719 28552,BLR,KA,2026-01-11,Silver,Y,2026-01-11
+C06420,Aniket Parekh,Male,02-10-2001,aniket.parekh53@gmail.com,6752908973,Surat,GUJARAT,2026-01-11,None,TRUE,2026-01-11
+C06421,Sakshi Sharma,Female,09/08/1970,sakshi.sharma658@rediffmail.com,+91 69803 33745,Noida,Uttar Pradesh,2026-01-11,None,Y,2026-01-11
+C06422,ANJALI KHAN,FEMALE,31-Aug-2003,anjali.khan923@yahoo.co.in,8142659161,New Delhi,Delhi,2026-01-11,,FALSE,2026-01-11
+C06423,Tanushree Bose,F,1977-03-11,tanushree.bose736@yahoo.co.in,7613207085,KOLKATA,WB,2026-01-11,Gold,Y,2026-01-11
+C06424,Sai Subramanian,Male,1991-01-15,sai.subramanian855@gmail.com,7094716383,BLR,KARNATAKA,2026-01-11,Platinum,N,2026-01-11
+C06425,ritesh mohanty,Male,23-11-1971,na,+91 92077 62783,Guwahati,assam,2026-01-12,Silver,0,2026-01-12
+C06426,harsh shah,Male,01-02-1979,harsh.shah534@yahoo.co.in,+91 68045 03077,Poona,MAHARASHTRA,2026-01-12,-,N,2026-01-12
+C06427,Pooja Bansal,Other,30-06-1971,pooja.bansal286@hotmail.com,9298892622,Delhi,Delhi,2026-01-12,,TRUE,2026-01-12
+C06428,swati mohanty,F,1993-09-16,swati.mohanty290@gmail.com,6899429536,KOLKATA,West Bengal,2026-01-12,GOLD,Yes,2026-01-12
+C06429,Ritu Tiwari,F,07-Sep-1982,ritu.tiwari369@gmail.com,6846445696,N. Delhi,delhi,2026-01-12,Silver,N,2026-01-12
+C06430,Faisal Joshi,Male,08-06-1973,faisal.joshi300@yahoo.co.in,+91 65307 09645,Surat,Gujarat,2026-01-12,None,Y,2026-01-12
+C06431,Amit Barua,Male,16-09-1975,amit.barua809@gmail.com,8281364305,KOLKATA,WEST BENGAL,2026-01-12,Silver,1,2026-01-12
+C06432,Suresh Reddy,U,20-11-1962,suresh.reddy250@gmail.com,6597857315,Mysore,karnataka,2026-01-12,,N,2026-01-12
+C06433,zoya sheikh,F,1971-06-05,zoya.sheikh249@gmail.com,+91 99984 94521,Pune,Maharashtra,2026-01-12,None,No,2026-01-12
+C06434,Anusha Hegde,f,02/12/1993,anusha.hegde339@gmail.com,8660535763,BLR,KA,2026-01-12,Gold,No,2026-01-12
+C06435,Pooja Sheikh,Female,24-Aug-2000,pooja.sheikh306@gmail.com,9622071312,Nagpur,Maharashtra,2026-01-13,Gold,1,2026-01-13
+C06436,OMKAR BHATT,M,30-Jul-1975,omkar.bhatt490@gmail.com,+91 79833 65581,Indore,Madhya Pradesh,2026-01-13,None,Y,2026-01-13
+C06437,"Tiwari, Varun",M,29/04/1967,varun.tiwari373@gmail.com,8631677727,Lucknow,uttar pradesh,2026-01-13,GOLD,Yes,2026-01-13
+C06438,Harpreet Singh,,30-04-1999,harpreet.singh475@yahoo.co.in,+916691843299,DELHI,Delhi,2026-01-13,Bronze,Yes,2026-01-13
+C06439,Heena Kulkarni,Female,20-09-1971,heena.kulkarni959@rediffmail.com,9901751421,Indore,MP,2026-01-13,Gold,Yes,2026-01-13
+C06440,faisal joshi,Male,1996-07-29,faisal.joshi531@gmail.com,71684-90069,Nagpur,Maharashtra,2026-01-13,GOLD,Y,2026-01-13
+C03886,Haritha Rao,F,09-06-2001,haritha.rao713@gmail.com,9920913577,Hyderabad,Telangana,2024-07-24,Silver,N,2026-01-13
+C06441,Vignesh Raghavan,M,23-06-1974,vignesh.raghavan804@yahoo.co.in,+91 85738 14629,Cochin,Kerala,2026-01-14,Gold,Y,2026-01-14
+C06442,Kiran Subramanian,,25-01-2001,kiran.subramanian662@yahoo.co.in,6804811546,Kovai,TN,2026-01-14,None,Yes,2026-01-14
+C06443,Srinivas Raghavan,Male,26/12/1971,srinivas.raghavan464@gmail.com,09378024271,Bangalore,karnataka,2026-01-14,Platinum,0,2026-01-14
+C06444,DEEPA PILLAI,F,06-02-1968,deepa.pillai530@icloud.com,6193461410,Madras,TN,2026-01-14,None,Yes,2026-01-14
+C06445,Shruti Parekh,female,27/08/1995,shruti.parekh95@rediffmail.com,6710854944,Surat,Gujarat,2026-01-14,,Y,2026-01-14
+C06446,arun raghavan,M,07-02-1974,arun.raghavan183@gmail.com,85918-56322,Bangalore,Karnataka,2026-01-14,,0,2026-01-14
+C06447,Shweta Sethi,F,05-Nov-1999,shweta.sethi858@gmail.com,6255772143,NOIDA,UP,2026-01-14,Silver,TRUE,2026-01-14
+C06448,Karthik Shetty,M,20-03-1976,na,7091920868,Coimbatore,Tamil Nadu,2026-01-14,Gold,No,2026-01-14
+C06449,Subhash Sen,M,04-09-1996,subhash.sen169@gmail.com,895621045,Gauhati,Assam,2026-01-14,Gold,Y,2026-01-14
+C04931,Haritha Nair,F,16/02/73,haritha.nair141@gmail.com,+917131728728,Kochi,KL,2025-04-26,Gold,No,2026-01-14
+C01669,Sneha Subramanian,F,1972-11-21,sneha.subramanian79@gmail.com,7289137799,BLR,Karnataka,2022-07-04,GOLD,N,2026-01-14
+C05696,Sayali Deshmukh,F,31-03-1991,sayali.deshmukh801@icloud.com,6142623915,Bombay,Maharashtra,2025-09-19,Silver,Y,2026-01-14
+C02561,"Bose, Abhijit",M,10/11/90,abhijit.bose294@yahoo.co.in,7856795040,Ranchi,Jharkhand,2023-06-11,Gold,N,2026-01-14
+C06450,Mansi Jadhav,female,22-Sep-1965,mansi.jadhav700@gmail.com,+917285593393,PUNE,Maharashtra,2026-01-15,Silver,0,2026-01-15
+C06451,Chirag Deshmukh,male,21-01-1971,chirag.deshmukh385@gmail.com,9849330727,Surat,Gujarat,2026-01-15,Silver,Y,2026-01-15
+C06452, Anusha  Hegde ,female,24/08/1998,anusha.hegde752@gmail.com,,bangalore,Karnataka,2026-01-15,Bronze,y,2026-01-15
+C06453,GAURAV SAXENA,M,1978-10-18,gaurav.saxena99@gmail.com,9666886020,Chandigarh,CHANDIGARH,2026-01-15,Gold,N,2026-01-15
+C06454, Hardik  Joshi ,MALE,30-10-1983,hardik.joshi580@icloud.com,8573038595,Mumbai,MH,2026-01-15,,1,2026-01-15
+C06455,Pooja Khan,Female,27-01-1962,pooja.khan580@gmail.com,6003863373,Jaipur,Rajasthan,2026-01-15,None,Yes,2026-01-15
+C06456,Tejas Bhatt,M,24-03-1976,,6900481147,MUMBAI,Maharashtra,2026-01-15,Gold,Yes,2026-01-15
+C06457,Aarti Singh,F,13-01-2003,aarti.singh674@gmail.com,7943614836,Noida,Uttar Pradesh,2026-01-15,,Y,2026-01-15
+C06458,Sai Kumar,M,23-08-2002,sai.kumar601@gmail.com,,Chennai,Tamil Nadu,2026-01-15,,No,2026-01-15
+C06459,Kavya Agarwal,Other,2000-01-30,kavya.agarwal825@gmail.com,8750713232,DELHI,delhi,2026-01-15,None,N,2026-01-15
+C06460,SAURABH SINGH,,,saurabh.singh870@outlook.com,9157284261,Lucknow,Uttar Pradesh,2026-01-15,Silver,y,2026-01-15
+C06461,Manish Jain,,17-Nov-1969,manish.jain626@gmail.com,7743013252,Lko,Uttar Pradesh,2026-01-15,Silver,No,2026-01-15
+C06462,Shruti Kulkarni,F,29-08-1965,shruti.kulkarni210@rediffmail.com,8092911701,Ahmedabad,Gujarat,2026-01-15,None,Y,2026-01-15
+C05136, Rutuja  Desai ,F,11-05-1996,rutuja.desai66@gmail.com,+917951694916,MUMBAI,Maharashtra,2025-06-05,Silver,Y,2026-01-15
+C06463,Hardik Joshi,M,,hardik.joshi849@rediffmail.com,7904409628,Bombay,Maharashtra,2026-01-16,,Yes,2026-01-16
+C06464,Sayali Parekh,FEMALE,31/01/98,sayali.parekh344@outlook.com,+91 70013 20969,Amdavad,Gujarat,2026-01-16,silver,No,2026-01-16
+C06465,Krupa Thakkar,FEMALE,07-12-1969,krupa.thakkar477@icloud.com,9344129572,Indore,MADHYA PRADESH,2026-01-16,platinum,Yes,2026-01-16
+C06466, Neha  Agarwal ,F,25/06/1987,neha.agarwal642@gmail.com,8055995147,Chandigarh,Chandigarh,2026-01-16,,Yes,2026-01-16
+C06467,Pratik Gokhale,Other,13/11/1979,pratik.gokhale59@gmail.com,6468172395,Amdavad,gujarat,2026-01-16,,Y,2026-01-16
+C06468,Omkar Jadhav,Male,15-02-1981,omkar.jadhav291@gmail.com,+91 84264 39104,Mumbai,MH,2026-01-16,Gold,Y,2026-01-16
+C06469,Mohammed Naidu,m,29/03/1967,mohammed.naidu219@gmail.com,9474896500,Hyderabad,TS,2026-01-16,Bronze,N,2026-01-16
+C06470,Anusha Kumar,U,21-11-2002,anusha.kumar450@outlook.com,86826-50123,Bengaluru,karnataka,2026-01-16,,Y,2026-01-16
+C06471,Isha Jadhav,F,24/05/1972,isha.jadhav413@icloud.com,06259661967,Amdavad,Gujarat,2026-01-16,,No,2026-01-16
+C06472, Rohit  Gupta ,M,14/04/85,rohit.gupta173@gmail.com,8585604049,NOIDA,Uttar Pradesh,2026-01-17,None,Yes,2026-01-17
+C06473,Rohit Arora,M,2004-08-13,rohit.arora112@gmail.com,9193945724,DELHI,DL,2026-01-17,None,FALSE,2026-01-17
+C06474,Aniket Pawar,M,,aniket.pawar23@outlook.com,9411077850,Bombay,Maharashtra,2026-01-17,,Yes,2026-01-17
+C06475,Keerthana Iyer,,24/07/1985,keerthana.iyer599@gmail.com,7128854599,Hyd,TELANGANA,2026-01-17,,1,2026-01-17
+C06476,Suresh Raghavan,M,2003-05-20,suresh.raghavan439@gmail.com,82765-24480,Hyd,Telangana,2026-01-17,Silver,N,2026-01-17
+C06477,Prachi Patel,F,2005-11-24,PRACHI.PATEL148@OUTLOOK.COM,07103642033,Poona,Maharashtra,2026-01-17,,TRUE,2026-01-17
+C06478,Pratik Jadhav,M,15-06-1965,pratik.jadhav184@gmail.com,6509341218,MUMBAI,MH,2026-01-17,Gold,TRUE,2026-01-17
+C06479,"Menon, Shruthi",F,27-09-2001,shruthi.menon33@outlook.com,9331874334,Kochi,kerala,2026-01-17,Bronze,TRUE,2026-01-17
+C06480,Manoj Varma,Male,23/10/97,manoj.varma759@gmail.com,9900553102,Bangalore,Karnataka,2026-01-17,Gold,y,2026-01-17
+C06481,Sakshi Chauhan,female,27-01-1967,sakshi.chauhan503@gmail.com,6870072188,Gurgaon,Haryana,2026-01-17,Gold,Yes,2026-01-17
+C06482,Aniket Mehta,M,02-11-1989,aniket.mehta639@gmail.com,8504950168,Mumbai,Maharashtra,2026-01-17,None,N,2026-01-17
+C06483,Rimi Roy,Female,31-07-2006,,+919245935208,Guwahati,Assam,2026-01-17,,FALSE,2026-01-17
+C06484,Vignesh Iyer,M,06-05-1972,vignesh.iyer602@gmail.com,77207-39161,Madras,TN,2026-01-17,Silver,N,2026-01-17
+C06485,Meera Raghavan,F,,meera.raghavan325@outlook.com,8394791139,Bangalore,KA,2026-01-17,Silver,Yes,2026-01-17
+C06486,KAVYA MISHRA,F,19-08-2003,kavya.mishra733@rediffmail.com,9863356538,Chandigarh,CH,2026-01-17,,No,2026-01-17
+C06487,Megha Arora,Female,28-12-1987,megha.arora42@gmail.com,8357263434,NOIDA,Uttar Pradesh,2026-01-17,Silver,0,2026-01-17
+C06488,Tejas Jadhav,M,08-08-1992,,6719039241,Nagpur,Maharashtra,2026-01-17,-,FALSE,2026-01-17
+C06489,Swati Sen,Female,04-Nov-2005,swati.sen70@outlook.com,7181147221,Kolkata,West Bengal,2026-01-17,Gold,N,2026-01-17
+C06490,Karthik Varma,M,06-10-1963,karthik.varma240@hotmail.com,7882552035,Bengaluru,Karnataka,2026-01-17,SILVER,Yes,2026-01-17
+C06491,Nandini Kumar,female,23-05-1973,nandini.kumar826@rediffmail.com,9471396133,HYDERABAD,Telangana,2026-01-18,Gold,Y,2026-01-18
+C06492,Rohan Patel,M,1999-06-27,rohan.patel66@gmail.com,+91 67583 15514,Indore,MP,2026-01-18,SILVER,1,2026-01-18
+C06493,Riya Ghosh,female,28/05/1992,riya.ghosh507@yahoo.co.in,08990078047,Patna,Bihar,2026-01-18,Silver,1,2026-01-18
+C06494,Dhruvi Desai,female,1963-03-28,dhruvi.desai862@hotmail.com,6845553759,Ahmedabad,gujarat,2026-01-18,-,N,2026-01-18
+C06495,manish verma,m,25-Aug-1999,MANISH.VERMA289@OUTLOOK.COM,7097326148,Chandigarh,Chandigarh,2026-01-18,Bronze,TRUE,2026-01-18
+C06496,Siddharth Thakkar,Male,27/10/01,SIDDHARTH.THAKKAR236@YAHOO.CO.IN,8046848788,Mumbai,MAHARASHTRA,2026-01-18,,N,2026-01-18
+C06497,Priyanka Sinha,FEMALE,1987-10-10,priyanka.sinha271@yahoo.co.in,9723593162,Calcutta,West Bengal,2026-01-18,Silver,Y,2026-01-18
+C06498,sneha parekh,F,16-09-1975,SNEHA.PAREKH867@YAHOO.CO.IN,7254263906,Mumbai,MAHARASHTRA,2026-01-18,None,No,2026-01-18
+C06499,Harpreet Saxena,male,1970-04-09,harpreet.saxena983@gmail.com,73237-27477,Noida,uttar pradesh,2026-01-18,,y,2026-01-18
+C06500,Shweta Tiwari,F,1971-11-12,,7479039591,Chandigarh,Chandigarh,2026-01-18,None,0,2026-01-18
+C06501,SHWETA VERMA,FEMALE,11-Mar-1996,shweta.verma107@hotmail.com,7721000631,Chandigarh,CH,2026-01-18,,N,2026-01-18
+C06502,Riya Dutta,F,28-Nov-1985,riya.dutta783@gmail.com,06701588615,Gauhati,Assam,2026-01-18,Silver,y,2026-01-18
+C06503,Divya Varma,Female,03-Jan-1984,divya.varma860@gmail.com,6704388211,CHENNAI,TN,2026-01-18,gold ,,2026-01-18
+C05635,Rimi Bose,,18/08/80,rimi.bose354@gmail.com,+91 79878 79568,Gauhati,AS,2025-09-09,SILVER,TRUE,2026-01-18
+C06504, Deepak  Verma ,M,03/10/00,deepak.verma921@icloud.com,9071415212,JAIPUR,Rajasthan,2026-01-19,SILVER,N,2026-01-19
+C06505,Naveen Chandran,M,1973-05-23,naveen.chandran481@gmail.com,6941123010,Mysuru,Karnataka,2026-01-19,Gold,Y,2026-01-19
+C06506,TANVI PANDEY,F,1962-06-21,tanvi.pandey53@gmail.com,09063566409,DELHI,Delhi,2026-01-19,None,Y,2026-01-19
+C06507,Swathi Kumar,F,06/04/80,swathi.kumar306@gmail.com,+918775238127,CHENNAI,Tamil Nadu,2026-01-19,SILVER,N,2026-01-19
+C06508,Ipsita Prasad,F,22/08/93,ipsita.prasad341@gmail.com,7201448622,Bhubaneswar,ODISHA,2026-01-19,Silver,No,2026-01-19
+C06509,Priya Raghavan,Female,31-01-1964,priya.raghavan350@outlook.com,08949833262,Kovai,Tamil Nadu,2026-01-19,Gold,Y,2026-01-19
+C06510,Suresh Pillai,,1978-12-25,suresh.pillai64@gmail.com,8894787473,Mysore,Karnataka,2026-01-19,GOLD,Y,2026-01-19
+C06511,Pradeep Varma,Male,18-05-1986,pradeep.varma152@hotmail.com,8113684523,Cochin,KL,2026-01-19,Silver,y,2026-01-19
+C06512,Manoj Pillai,male,08-08-1971,manoj.pillai961@icloud.com,68868-97286,Mysore,KA,2026-01-19,SILVER,Y,2026-01-19
+C06513,Faisal Kulkarni,Male,18-01-1992,faisal.kulkarni380@rediffmail.com,06545364460,Amdavad,Gujarat,2026-01-19,Bronze,N,2026-01-19
+C06514,Swathi Subramanian,FEMALE,21-09-1997,,98962-71453,bangalore,Karnataka,2026-01-19,None,Y,2026-01-19
+C05829,Srinivas Krishnan,,15-09-1999,srinivas.krishnan781@gmail.com,+91 62906 95691,Kovai,Tamil Nadu,2025-10-13,GOLD,N,2026-01-19
+C06515,Sayali Joshi,f,01-Jun-1973,sayali.joshi58@gmail.com,+91 74106 57000,Nagpur,Maharashtra,2026-01-20,Silver,N,2026-01-20
+C06516,Amit Banerjee,M,09-05-1967,amit.banerjee445@yahoo.co.in,+918707326722,Kolkata,West Bengal,2026-01-20,gold ,Yes,2026-01-20
+C06517,IPSITA PRASAD,F,05-02-1991,ipsita.prasad898@gmail.com,+91 62160 03414,Ranchi,Jharkhand,2026-01-20,None,Yes,2026-01-20
+C06518,Keerthana Reddy,FEMALE,20-11-1974,keerthana.reddy911@icloud.com,9573006611,Hyderabad,TS,2026-01-20,Gold,No,2026-01-20
+C06519,Swati Patnaik,Female,27-07-1996,swati.patnaik801@gmail.com,07263145117,Patna,Bihar,2026-01-20,Gold,Y,2026-01-20
+C06520,Tejas Patil,M,20-02-2001,tejas.patil92@yahoo.co.in,+91 72486 72379,Nagpur,Maharashtra,2026-01-20,Bronze,Yes,2026-01-20
+C06521,manoj pillai,M,,manoj.pillai708@gmail.com,8805528898,Cochin,KERALA,2026-01-20,-,FALSE,2026-01-20
+C06522,Swati Khan,Female,11-Apr-1996,swati.khan486@rediffmail.com,+91 71448 03254,Lko,UP,2026-01-20,Silver,Yes,2026-01-20
+C06523,Ms. Tanvi Kapoor,F,07-06-1967,tanvi.kapoor865@gmail.com,6390266205,New Delhi,DL,2026-01-20,Bronze,Y,2026-01-20
+C06524,Prachi Desai,FEMALE,2031-05-01,prachi.desai995@gmail.com,6657215160,Bombay,Maharashtra,2026-01-20,GOLD,Y,2026-01-20
+C06525,Ravi Reddy,M,03-12-1989,ravi.reddy734@gmail.com,08725231845,Mysuru,KA,2026-01-20,Silver,y,2026-01-20
+C04737,RAHUL BOSE,Prefer not to say,27-07-1982,rahul.bose996@outlook.com,9088903577,BBSR,Odisha,2025-03-20,Silver,Y,2026-01-20
+C06526,Sreya Prasad,F,19-10-1981,sreya.prasad319@gmail.com,9711476247,Ranchi,Jharkhand,2026-01-21,Silver,,2026-01-21
+C06527,Manoj Reddy,M,,manoj.reddy427@gmail.com,8053535626,Mysore,Karnataka,2026-01-21,,No,2026-01-21
+C06528,KUNAL PAWAR,M,09-12-1988,KUNAL.PAWAR697@GMAIL.COM,65206-08903,Surat,GJ,2026-01-21,None,N,2026-01-21
+C06529,Rajib Das,male,18-06-1996,rajib.das714@gmail.com,9904664239,Gauhati,Assam,2026-01-21,SILVER,y,2026-01-21
+C06530,Simran Malhotra,Female,18-12-1967,na,9407562284,GURGAON,Haryana,2026-01-21,,y,2026-01-21
+C06531,Pooja Parekh,Female,02/09/1984,pooja.parekh268@gmail.com,8784933510,MUMBAI,MH,2026-01-21,None,No,2026-01-21
+C06532,Dhruvi Gokhale,O,09/03/1990,dhruvi.gokhale344@gmail.com,6487467372,Pune,Maharashtra,2026-01-21,Silver,TRUE,2026-01-21
+C06533,Nitin Malhotra,M,19-02-2004,nitin.malhotra500@gmail.com,9872791058,Gurgaon,HR,2026-01-21,,1,2026-01-21
+C06534,Harsh Gokhale,M,1984-05-31,harsh.gokhale564@gmail.com,+91 67938 95782,Mumbai,Maharashtra,2026-01-21,GOLD,N,2026-01-21
+C06535,Yash Bhatt,male,04-01-1969,yash.bhatt935@gmail.com,8610782246,Bombay,MH,2026-01-21,,Yes,2026-01-21
+C06536,Mr. Faisal Parekh,Male,31/03/2005,faisal.parekh62@yahoo.co.in,9263310877,Poona,maharashtra,2026-01-21,Bronze,N,2026-01-21
+C06537,harpreet arora,Male,20-07-1976,harpreet.arora413@rediffmail.com,9943123715,GURGAON,Haryana,2026-01-22,Bronze,N,2026-01-22
+C06538,Riddhi Shinde,Female,06-12-2003,riddhi.shinde170@gmail.com,6783108484,MUMBAI,MH,2026-01-22,None,Y,2026-01-22
+C06539,Arjun Hegde,Male,1984-04-06,arjun.hegde644@rediffmail.com ,+917790107405,Madras,Tamil Nadu,2026-01-22,Gold,N,2026-01-22
+C06540,"Ghosh, Rahul",Male,02-04-2003,rahul.ghosh100@hotmail.com,6677900756,Patna,Bihar,2026-01-22,None,Yes,2026-01-22
+C06541, Simran  Arora ,O,1972-01-09,simran.arora745@gmail.com,8968472381,Jaipur,Rajasthan,2026-01-22,,Y,2026-01-22
+C06542,Rohan Joshi,M,04/06/1975,,+91 69167 15685,Nagpur,Maharashtra,2026-01-22,Silver,Yes,2026-01-22
+C06543,Pranab Roy,,11/05/1993,pranab.roy433@gmail.com,+918596109140,Ranchi,JH,2026-01-22,Silver,Y,2026-01-22
+C06544,SIDDHARTH DESHMUKH,Male,04-Aug-1974,siddharth.deshmukh840@icloud.com,7082435905,Amdavad,Gujarat,2026-01-22,,Y,2026-01-22
+C06545, Aniket  Kulkarni ,m,09-06-1979,aniket.kulkarni990@gmail.com,08646412851,Indore,madhya pradesh,2026-01-22,silver,1,2026-01-22
+C03047,Shruti Gokhale,Female,14-04-1980,SHRUTI.GOKHALE866@ICLOUD.COM,83537-08585,Poona,Maharashtra,2023-12-01,Gold,Yes,2026-01-22
+C06546,Mr. Siddharth Mehta,Male,13-Oct-1984,siddharth.mehta306@gmail.com,+919784727149,Nagpur,MAHARASHTRA,2026-01-23,Silver,1,2026-01-23
+C06547,Deepak Malhotra,M,1993-03-22,DEEPAK.MALHOTRA672@OUTLOOK.COM,83126-67721,New Delhi,Delhi,2026-01-23,SILVER,y,2026-01-23
+C06548,SAURABH KHAN,M,1967-12-26,saurabh.khan886@gmail.com,9779207894,Jaipur,RJ,2026-01-23,None,N,2026-01-23
+C06549,Shruti Kulkarni,FEMALE,21/09/1986,shruti.kulkarni631@hotmail.com,6197451194,Mumbai,maharashtra,2026-01-23,,1,2026-01-23
+C06550,Puja Mohanty,f,25/07/1989,puja.mohanty314@gmail.com,7838322810,Kolkata,West Bengal,2026-01-23,Silver,Y,2026-01-23
+C06551,Nikhil Parekh,M,06/01/1997,nikhil.parekh260@gmail.com,9314918535,PUNE,MAHARASHTRA,2026-01-23,Gold,N,2026-01-23
+C06552, Varun  Singh ,Male,10-Mar-1989,varun.singh441@gmail.com,8555245182,Gurgaon,HARYANA,2026-01-23,SILVER,N,2026-01-23
+C06553,Karthik Rao,Male,23-06-1999,karthik.rao139@outlook.com,80772-87958,bangalore,KA,2026-01-24,Gold,Yes,2026-01-24
+C06554, Rajesh  Gowda ,Male,18-01-1966,rajesh.gowda142@gmail.com,+916038732001,Coimbatore,Tamil Nadu,2026-01-24,silver,N,2026-01-24
+C06555,Mr. Manas Patnaik,M,04-12-2002,manas.patnaik326@icloud.com,8623712687,Ranchi,Jharkhand,2026-01-24,Silver,1,2026-01-24
+C06556,Anusha Naidu,female,30/05/03,anusha.naidu948@yahoo.co.in,9876872375,BLR,Karnataka,2026-01-24,Platinum,Y,2026-01-24
+C06557,Debashis Sinha,MALE,15-Apr-1979,debashis.sinha63@gmail.com,6006273519,Guwahati,Assam,2026-01-24,Silver,1,2026-01-24
+C06558,Shweta Yadav,,09-10-1985,shweta.yadav537@gmail.com,07910235146,JAIPUR,Rajasthan,2026-01-24,Silver,Yes,2026-01-24
+C06559,"Sen, Pranab",U,25-05-1983,,89624-83679,Kolkata,West Bengal,2026-01-24,Gold,No,2026-01-24
+C06560,Prachi Bhatt,F,17/10/00,prachi.bhatt222@gmail.com,6465933874,MUMBAI,Maharashtra,2026-01-24,None,No,2026-01-24
+C06561,Jaspreet Sharma,,15-09-2002,jaspreet.sharma534@gmail.com,6799310567,Chandigarh,CH,2026-01-24,,Yes,2026-01-24
+C06562,"Ghosh, Manas",M,1962-02-27,manas.ghosh12@gmail.com,+917567545650,KOLKATA,WB,2026-01-24,,N,2026-01-24
+C06563,Krupa Kulkarni,Female,05-09-1981,krupa.kulkarni697@gmail.com,6044581919,Indore,MADHYA PRADESH,2026-01-24,Silver,Yes,2026-01-24
+C06564,Prachi Shinde,Female,18-May-1985,PRACHI.SHINDE338@GMAIL.COM,08693247228,PUNE,Maharashtra,2026-01-24,Silver,FALSE,2026-01-24
+C06565,Sreya Prasad,F,02-06-1992,sreya.prasad966@outlook.com,6942478663,Ranchi,JH,2026-01-24,None,N,2026-01-24
+C03281,Imran Pandey,M,26-12-1970,,+91 77861 38969,Chandigarh,Chandigarh,2024-02-12,Platinum,Y,2026-01-24
+C04030,Mansi Patil,Female,10/12/80,mansi.patil46@gmail.com,+91 90487 59220,Nagpur,MH,2024-09-02,GOLD,Yes,2026-01-24
+C06566,Saurabh Khan,Male,25-04-1970,SAURABH.KHAN748@GMAIL.COM,9285981441,Delhi,Delhi,2026-01-25,None,TRUE,2026-01-25
+C06567,PRADEEP SUBRAMANIAN,Male,,pradeep.subramanian670@rediffmail.com,7352772994,Madras,Tamil Nadu,2026-01-25,Silver,Y,2026-01-25
+C06568,Abhijit Dutta,M,07-04-1990,abhijit.dutta217@yahoo.co.in,8838775880,Guwahati,Assam,2026-01-25,,Yes,2026-01-25
+C06569,Pratik Desai,Male,27-06-2001,pratik.desai879@gmail.com,9018767705,Bombay,maharashtra,2026-01-25,Silver,N,2026-01-25
+C06570,ABHISHEK GUPTA,Male,22-07-1964,abhishek.gupta237@gmail.com,7111840201,N. Delhi,Delhi,2026-01-25,None,TRUE,2026-01-25
+C06571,Sayali Gokhale,F,15-11-1980,sayali.gokhale508@yahoo.co.in,6410501210,Mumbai,Maharashtra,2026-01-25,silver,N,2026-01-25
+C06572,Ayesha Agarwal,Female,15-05-2006,,7929411301,Delhi,DL,2026-01-25,,1,2026-01-25
+C06573,Komal Deshmukh,,08-Jul-1976,komal.deshmukh517@gmail.com,+91 63097 34425,Nagpur,Maharashtra,2026-01-25,Silver,Y,2026-01-25
+C06574,Revathi Nair,F,1975-06-17,revathi.nair664@gmail.com,+91 80646 47063,bangalore,KA,2026-01-25,Platinum,N,2026-01-25
+C06575,Chirag Parekh,M,2003-07-07,chirag.parekh444@rediffmail.com,75094-36554,Indore,Madhya Pradesh,2026-01-25,,N,2026-01-25
+C06576,Sakshi Agarwal,U,1979-03-29,sakshi.agarwal902@icloud.com,6182272596,N. Delhi,Delhi,2026-01-25,,N,2026-01-25
+C06577,Aarti Agarwal,Female,27/04/1978,,61565-38901,Gurugram,Haryana,2026-01-25,None,Yes,2026-01-25
+C06578,Divya Subramanian,FEMALE,1997-01-16,divya.subramanian943@gmail.com,+91 73173 50551,Hyderabad,TELANGANA,2026-01-25,Bronze,Y,2026-01-25
+C06579,Mr. Subhash Patnaik,M,05-10-1963,subhash.patnaik716@gmail.com,6690066602,Guwahati,AS,2026-01-25,None,Yes,2026-01-25
+C06580,Shruti Patel,female,10-Mar-1988,shruti.patel243@yahoo.co.in,7483163533,Ahmedabad,GUJARAT,2026-01-26,Bronze,N,2026-01-26
+C06581,Mr. Karthik Subramanian,U,21/06/1989,KARTHIK.SUBRAMANIAN964@YAHOO.CO.IN,7439648281,BLR,Karnataka,2026-01-26,None,No,2026-01-26
+C06582,Sai Nair,Male,27/05/1976,sai.nair213@gmail.com,6889909065,Bengaluru,KA,2026-01-26,GOLD,Y,2026-01-26
+C06583,Swathi Reddy,,10-01-1976,swathi.reddy844@gmail.com,93060-74083,Kovai,TN,2026-01-26,,1,2026-01-26
+C06584,Arun Raghavan,M,05-09-1979,arun.raghavan764@gmail.com,8427706077,Kovai,TAMIL NADU,2026-01-26,,Y,2026-01-26
+C06585,Aniket Jadhav,Male,30-12-1987,aniket.jadhav981@gmail.com,+91 71702 75024,Pune,Maharashtra,2026-01-26,None,Y,2026-01-26
+C06586,Kavitha Chandran,F,2005-09-30,kavitha.chandran999@hotmail.com,8717033593,Kovai,Tamil Nadu,2026-01-26,,Y,2026-01-26
+C04296,Suresh Reddy,M,08/11/77,suresh.reddy825@rediffmail.com,+91 77254 73927,bangalore,Karnataka,2024-11-17,GOLD,Yes,2026-01-26
+C06587,pratik pawar,m,20-06-1977,pratik.pawar232@gmail.com,8943746179,Surat,Gujarat,2026-01-27,None,FALSE,2026-01-27
+C06588,Mr. Hardik Patil,Male,21-12-1991,hardik.patil608@gmail.com,+917016207493,MUMBAI,Maharashtra,2026-01-27,Silver,Y,2026-01-27
+C06589,KOMAL GOKHALE,FEMALE,16-06-1966,komal.gokhale84@gmail.com,7692748477,MUMBAI,Maharashtra,2026-01-27,Gold,N,2026-01-27
+C06590,Omkar Deshmukh,Male,06-May-2004,omkar.deshmukh561@gmail.com,7572371594,Surat,Gujarat,2026-01-27,Silver,Y,2026-01-27
+C06591,Vikas Bansal,,1987-02-27,vikas.bansal194@hotmail.com,07444797464,Lko,UP,2026-01-27,Gold,Yes,2026-01-27
+C06592,Prachi Pawar,Female,06/06/1971,prachi.pawar473@outlook.com,8222822341,Amdavad,GJ,2026-01-27,,N,2026-01-27
+C06593,"Ghosh, Rimi",FEMALE,24/03/1965,rimi.ghosh903@gmail.com,7316494835,Guwahati,Assam,2026-01-27,None,Y,2026-01-27
+C03108,Sayali Thakkar,Female,29-11-1992,sayali.thakkar105@gmail.com,8935938802,MUMBAI,Maharashtra,2023-12-17,Silver,N,2026-01-27
+C06594,Rahul Sharma,M,02/12/1982,rahul.sharma377@yahoo.co.in,+917921715075,Gurugram,Haryana,2026-01-28,,1,2026-01-28
+C06595,Faisal Gokhale,M,14/10/97,faisal.gokhale556@gmail.com,7108146133,Bombay,MH,2026-01-28,None,Y,2026-01-28
+C06596,Kavya Sharma,F,1978-02-13,KAVYA.SHARMA796@GMAIL.COM,6552202544,Noida,UP,2026-01-28,GOLD,FALSE,2026-01-28
+C06597,Jaspreet Agarwal,Female,30/07/82,,9694888356,Chandigarh,Chandigarh,2026-01-28,Silver,No,2026-01-28
+C06598,Swathi Hegde,Female,24/10/73,swathi.hegde102@gmail.com,07853325969,Kochi,Kerala,2026-01-28,Plat.,No,2026-01-28
+C06599,Nisha Verma,Female,1966-08-13,nisha.verma79@gmail.com,8814183368,Noida,UP,2026-01-28,Silver,Y,2026-01-28
+C06600,Naveen Chandran,M,03-01-1968,naveen.chandran743@yahoo.co.in,8310356905,Bengaluru,karnataka,2026-01-28,None,TRUE,2026-01-28
+C06601,Priyanka Banerjee,F,06-12-1969,priyanka.banerjee397@icloud.com,+916002796735,Calcutta,WB,2026-01-28,,1,2026-01-28
+C01023,Divya Krishnan,F,18-05-1981,divya.krishnan689@outlook.com,6859830774,Chennai,tamil nadu,2021-09-05,Platinum,N,2026-01-28
+C06288, Arun  Varma ,M,26-Apr-2001,arun.varma528@gmail.com,+91 79177 16503,Hyderabad,Telangana,2025-12-26,Gold,1,2026-01-28
+C05782,Prachi Patil,F,07-Nov-1990,prachi.patil348@icloud.com,92249-70305,MUMBAI,MH,2025-10-04,silver,,2026-01-28
+C06602,Mr. Rohit Sharma,Male,09-07-1986,rohit.sharma695@gmail.com,6351342123,N. Delhi,Delhi,2026-01-29,-,Y,2026-01-29
+C06603,Harish Varma,M,01-02-1962,harish.varma298@rediffmail.com,7343662982,Bangalore,KA,2026-01-29,,N,2026-01-29
+C06604,Sanjay Mukherjee,U,11-Dec-1987,sanjay.mukherjee234@hotmail.com,7302148287,Calcutta,West Bengal,2026-01-29,,Yes,2026-01-29
+C06605,Imran Singh,Male,11-10-1990,imran.singh574@gmail.com,7197880813,Chandigarh,Chandigarh,2026-01-29,Silver,Yes,2026-01-29
+C06606,REVATHI GOWDA,F,21-05-1970,revathi.gowda25@hotmail.com,9744156013,Kovai,tamil nadu,2026-01-29,Silver,No,2026-01-29
+C06607,SHRUTI DESAI,F,03-06-1998,shruti.desai881@outlook.com,89188-27551,PUNE,Maharashtra,2026-01-29,Gold,1,2026-01-29
+C06608,VENKATESH NAIDU,Male,14/03/1996,venkatesh.naidu384@yahoo.co.in,6438243326,BLR,KA,2026-01-29,None,0,2026-01-29
+C06609,Mr. Aditya Shinde,M,25-05-1990,aditya.shinde817@yahoo.co.in,7396438044,Indore,Madhya Pradesh,2026-01-29,None,FALSE,2026-01-29
+C06610,FAISAL DESHMUKH,MALE,28-09-1990,faisal.deshmukh181@gmail.com,+91 63619 93623,Surat,GJ,2026-01-29,Silver,TRUE,2026-01-29
+C06611,IPSITA SAIKIA,F,08-09-1966,,6015161557,Ranchi,Jharkhand,2026-01-29,Platinum,FALSE,2026-01-29
+C06612,fathima kumar,F,,fathima.kumar86@yahoo.co.in,9081873416,Mysore,karnataka,2026-01-29,Silver,Y,2026-01-29
+C06613,Swati Verma,F,03-04-1997,swati.verma995@yahoo.co.in,84883-19157,Delhi,Delhi,2026-01-29,silver,N,2026-01-29
+C05349,Arjun Nair,Male,16-06-1990,,+91 88808 94818,CHENNAI,Tamil Nadu,2025-07-16,SILVER,y,2026-01-29
+C06614,Pooja Bansal,F,07-10-2003,pooja.bansal902@rediffmail.com,+91 83247 71414,DELHI,Delhi,2026-01-30,,Y,2026-01-30
+C06615,Ritesh Barua,M,27-Jun-1972,ritesh.barua299@gmail.com,7699545019,BBSR,Odisha,2026-01-30,None,Y,2026-01-30
+C06616,Lakshmi Varma,Female,1988-04-04,lakshmi.varma145@rediffmail.com,+91 94716 82937,Mysuru,KARNATAKA,2026-01-30,None,Yes,2026-01-30
+C06617,Shruti Parekh,Female,11-10-1981,shruti.parekh660@yahoo.co.in,7069192540,Poona,Maharashtra,2026-01-30,,1,2026-01-30
+C06618,Riddhi Shah,,1988-03-16,riddhi.shah156@hotmail.com,07615664707,Indore,Madhya Pradesh,2026-01-30,Silver,y,2026-01-30
+C06619,Ritesh Chatterjee,M,10-06-1972,ritesh.chatterjee197@gmail.com,+91 63722 20370,Ranchi,JH,2026-01-30,None,No,2026-01-30
+C06620,Keerthana Pillai,,21/01/1973,keerthana.pillai108@hotmail.com,6010710834,Mysore,Karnataka,2026-01-30,,Yes,2026-01-30
+C06621,Meera Naidu,Female,29/10/76,meera.naidu882@gmail.com,7798352015,Kovai,Tamil Nadu,2026-01-30,Bronze,TRUE,2026-01-30
+C06622,Manas Barua,Male,1982-11-15,manas.barua462@gmail.com,+919321931618,KOLKATA,WEST BENGAL,2026-01-30,,0,2026-01-30
+C06623,Rimi Dutta,,1999-09-21,rimi.dutta865@gmail.com,6043788199,Calcutta,WB,2026-01-30,None,N,2026-01-30
+C06624,Imran Singh,Male,11-11-2006,IMRAN.SINGH933@YAHOO.CO.IN,7563283437,Chandigarh,Chandigarh,2026-01-30,SILVER,TRUE,2026-01-30
+C06625,Aditya Mehta,Male,31-05-1975,aditya.mehta158@yahoo.co.in,7260675055,Ahmedabad,Gujarat,2026-01-30,silver,FALSE,2026-01-30
+C06626,Divya Iyer,female,20-07-1963,divya.iyer777@gmail.com,+918350534433,Bangalore,Karnataka,2026-01-31,Silver,Y,2026-01-31
+C06627,Priya Hegde,Female,04-08-2001,priya.hegde27@gmail.com,63366-17975,Bengaluru,Karnataka,2026-01-31,Silver,0,2026-01-31
+C06628,Ms. Haritha Reddy,Female,09-05-1999,haritha.reddy593@outlook.com,8984168858,BLR,Karnataka,2026-01-31,,No,2026-01-31
+C06629,Megha Chauhan,F,15-Jan-1990,megha.chauhan525@gmail.com,61096-09201,Jaipur,Rajasthan,2026-01-31,None,N,2026-01-31
+C06630,SWATHI KRISHNAN,f,1969-05-27,swathi.krishnan879@outlook.com,+919488417239,BLR,KA,2026-01-31,Bronze,No,2026-01-31
+C06631,Srinivas Shetty,male,1976-02-21,srinivas.shetty90@gmail.com,6153078046,Kochi,KL,2026-01-31,Gold,,2026-01-31
+C06632,Nisha Singh,U,23-06-1967,nisha.singh65@gmail.com,06810198894,Jaipur,Rajasthan,2026-01-31,Silver,TRUE,2026-01-31
+C06633,SWATHI GOWDA,F,1994-08-03,,9558746996,Hyd,Telangana,2026-01-31,Gold,No,2026-01-31
+C06634,Tejas Kulkarni,U,1971-02-13,tejas.kulkarni652@yahoo.co.in,+918182617277,Mumbai,Maharashtra,2026-01-31,Bronze,y,2026-01-31
+C06635,Yash Gokhale,Male,16-02-1972,yash.gokhale290@gmail.com,8058488203,MUMBAI,MH,2026-01-31,Silver,N,2026-01-31
+C01918,Keerthana Reddy,F,,keerthana.reddy223@gmail.com,9711130227,Cochin,kerala,2022-10-16,Gold,N,2026-01-31
+C06636,Vikas Jain,Male,1983-04-30,vikas.jain274@icloud.com,7728497040,New Delhi,delhi,2026-02-01,,FALSE,2026-02-01
+C06637,Haritha Chandran,f,29-12-2000,HARITHA.CHANDRAN238@ICLOUD.COM,9214532397,Cochin,KL,2026-02-01,Bronze,FALSE,2026-02-01
+C06638,Simran Saxena,Female,,simran.saxena613@gmail.com,8792002817,NOIDA,Uttar Pradesh,2026-02-01,Silver,Y,2026-02-01
+C06639,NANDINI IYER,Female,20-12-1966,na,7164548292,bangalore,Karnataka,2026-02-01,Gold,No,2026-02-01
+C06640,"Agarwal, Saurabh",M,28-04-1973,SAURABH.AGARWAL569@GMAIL.COM,06575142471,New Delhi,Delhi,2026-02-01,,Yes,2026-02-01
+C06641,Ms. Anjali Tiwari,Female,19-07-1963,anjali.tiwari322@gmail.com,9376037843,New Delhi,DL,2026-02-01,Silver,No,2026-02-01
+C06642,Meera Iyer,Female,10/03/80,meera.iyer670@gmail.com,+91 68968 13126,Kochi,Kerala,2026-02-01,,No,2026-02-01
+C06643,Amit Pandey,M,11-02-1973,amit.pandey205@yahoo.co.in ,06555272411,Chandigarh,Chandigarh,2026-02-01,None,Yes,2026-02-01
+C06644,Aarti Singh,female,2005-05-23,AARTI.SINGH331@GMAIL.COM,9097389130,Lko,Uttar Pradesh,2026-02-01,silver,Yes,2026-02-01
+C06645,Arun Gowda,Male,03/10/1970,arun.gowda935.rediffmail.com,6463577123,Coimbatore,Tamil Nadu,2026-02-02,None,Yes,2026-02-02
+C06646,DIVYA VARMA,F,16-Feb-1995,divya.varma897@gmail.com,9175869275,Coimbatore,Tamil Nadu,2026-02-02,Plat.,Y,2026-02-02
+C06647,Amit Pandey,M,28-04-1984,amit.pandey22@gmail.com,+919618761113,Delhi,Delhi,2026-02-02,gold ,Y,2026-02-02
+C06648,priya singh,Female,09-02-1991,priya.singh216@gmail.com,6551036822,DELHI,Delhi,2026-02-02,Platinum,Yes,2026-02-02
+C06649,Sayali Kulkarni,F,12-02-1983,sayali.kulkarni370@icloud.com,6568761518,AHMEDABAD,Gujarat,2026-02-02,,Y,2026-02-02
+C06650,Aditya Patil,M,19-08-1972,aditya.patil815@gmail.com,8269354660,MUMBAI,Maharashtra,2026-02-02,-,Y,2026-02-02
+C06651,Karan Jain,U,11-03-2005,KARAN.JAIN612@OUTLOOK.COM,8678196046,Gurugram,Haryana,2026-02-02,Bronze,FALSE,2026-02-02
+C06652,ANJALI SINGH,FEMALE,30/12/92,anjali.singh477@gmail.com,6908202840,N. Delhi,Delhi,2026-02-02,silver,FALSE,2026-02-02
+C06653,siddharth desai,U,07/02/81,siddharth.desai773@gmail.com,+91 77490 83580,Mumbai,Maharashtra,2026-02-03,None,,2026-02-03
+C06654,"Iyer, Vignesh",M,19-06-1974,na,7889446598,Kovai,Tamil Nadu,2026-02-03,Silver,Y,2026-02-03
+C06655,Kunal Deshmukh,male,31-Oct-1969,kunal.deshmukh733@gmail.com,9326619934,Pune,Maharashtra,2026-02-03,,0,2026-02-03
+C06656,Manoj Rao,M,10/09/2006,manoj.rao685@rediffmail.com,+91 97642 26013,Mysuru,KA,2026-02-03,,Y,2026-02-03
+C06657,Puja Mohanty,Female,10/05/1985,puja.mohanty735@gmail.com,+91 69912 41961,Calcutta,WB,2026-02-03,Silver,Y,2026-02-03
+C06658,Ayesha Pandey,U,2001-09-01,ayesha.pandey407@outlook.com,7532491177,Chandigarh,CHANDIGARH,2026-02-03,silver,TRUE,2026-02-03
+C06659,Amit Das,Male,26/07/2004,amit.das824@gmail.com,,Calcutta,West Bengal,2026-02-03,-,FALSE,2026-02-03
+C06660,Arjun Chauhan,M,28-09-1986,arjun.chauhan633@gmail.com,7771821645,N. Delhi,Delhi,2026-02-03,Silver,No,2026-02-03
+C06661,Mansi Parekh,female,23-Feb-1979,mansi.parekh737@gmail.com,6727995503,Pune,MH,2026-02-03,silver,Yes,2026-02-03
+C00695,Debashis Banerjee,M,19/01/71,debashis.banerjee4@yahoo.co.in,8353750249,PATNA,Bihar,2021-03-13,Gold,0,2026-02-03
+C06662,FATHIMA RAO,F,1987-06-08,FATHIMA.RAO875@REDIFFMAIL.COM,7923706759,bangalore,Karnataka,2026-02-04,Silver,Yes,2026-02-04
+C06663,Riddhi Desai,F,10/07/62,riddhi.desai964@yahoo.co.in,87652-70710,Pune,maharashtra,2026-02-04,None,N,2026-02-04
+C06664,Moumita Mukherjee,Female,1990-03-24,moumita.mukherjee888@gmail.com,9544257240,Calcutta,WB,2026-02-04,Silver,N,2026-02-04
+C06665,Arjun Krishnan,Male,1972-08-04,arjun.krishnan778@gmail.com,6171601643,Hyd,Telangana,2026-02-04,,N,2026-02-04
+C06666,Hardik Sheikh,Male,13-03-1996,HARDIK.SHEIKH36@GMAIL.COM,8273751185,Surat,GUJARAT,2026-02-04,None,Yes,2026-02-04
+C06667,Siddharth Jadhav,MALE,1983-09-04,siddharth.jadhav933@gmail.com,+919948028070,AHMEDABAD,GJ,2026-02-04,Platinum,,2026-02-04
+C06668,Mr. Arjun Agarwal,M,09-Aug-1976,arjun.agarwal203@gmail.com,+918240938989,JAIPUR,Rajasthan,2026-02-04,None,Y,2026-02-04
+C06669,Ankit Yadav,M,1984-08-12,ankit.yadav420@gmail.com,86873-03166,Delhi,delhi,2026-02-04,None,N,2026-02-04
+C06670,Ms. Barnali Barua,F,26/04/80,BARNALI.BARUA768@GMAIL.COM,8284644329,Patna,Bihar,2026-02-04,None,Yes,2026-02-04
+C06671,Mr. Harish Nair,M,23-06-1983,HARISH.NAIR394@YAHOO.CO.IN,8536556088,CHENNAI,TN,2026-02-04,SILVER,1,2026-02-04
+C06672,NAVEEN GOWDA,M,2002-05-19,NAVEEN.GOWDA822@ICLOUD.COM,8113612193,BLR,KA,2026-02-04,,N,2026-02-04
+C00492,Riddhi Deshmukh,Female,12-03-1986,riddhi.deshmukh768@outlook.com,06036482436,PUNE,Maharashtra,2020-10-25,Silver,N,2026-02-04
+C06673,Mr. Kunal Pawar,M,26/01/1970,KUNAL.PAWAR91@GMAIL.COM,+919881582965,Nagpur,Maharashtra,2026-02-05,Gold,0,2026-02-05
+C06674,Amit Chauhan,male,,amit.chauhan458@outlook.com,+91 84054 50503,JAIPUR,RJ,2026-02-05,Gold,Yes,2026-02-05
+C06675,Ms. Sayali Joshi,F,01/04/82,SAYALI.JOSHI290@GMAIL.COM,+91 98110 85754,Surat,Gujarat,2026-02-05,Silver,TRUE,2026-02-05
+C06676,PRIYANKA GHOSH,F,07/01/04,priyanka.ghosh765@yahoo.co.in,+919592079733,Bhubaneswar,Odisha,2026-02-05,None,y,2026-02-05
+C06677,Aditya Patil,MALE,10-04-2001,aditya.patil794@gmail.com,8518994965,Surat,Gujarat,2026-02-05,GOLD,Y,2026-02-05
+C06678,Pooja Malhotra,F,1962-07-07,pooja.malhotra201@gmail.com,+916996563153,Delhi,Delhi,2026-02-05,Gold,N,2026-02-05
+C06679,Mr. Suresh Subramanian,Male,,suresh.subramanian35@gmail.com,+91 93559 06462,Cochin,KERALA,2026-02-05,silver,Yes,2026-02-05
+C06680,Imran Mishra,M,15-01-2000,imran.mishra387@gmail.com,8821326266,Chandigarh,Chandigarh,2026-02-05,None,No,2026-02-05
+C06681,Faisal Patil,Male,10-12-1964,faisal.patil19@gmail.com,+917560982878,Surat,Gujarat,2026-02-05,None,0,2026-02-05
+C06682,Vikas Gupta,M,29/10/1980,vikas.gupta306@gmail.com,9675894848,DELHI,DL,2026-02-05,Gold,Yes,2026-02-05
+C06683,Aarti Mishra,F,12-03-1967,aarti.mishra96@outlook.com,8466250578,Delhi,Delhi,2026-02-05,None,Yes,2026-02-05
+C06684,Kavya Arora,Female,27-01-1969,KAVYA.ARORA332@GMAIL.COM,6015810462,Gurgaon,haryana,2026-02-05,-,No,2026-02-05
+C06685,Dhruvi Jadhav,Female,07-09-1964,dhruvi.jadhav574@outlook.com,+91 73720 81454,MUMBAI,Maharashtra,2026-02-05,-,Y,2026-02-05
+C06686,SHRUTI GOKHALE,Female,10-06-2004,shruti.gokhale112@icloud.com,8420806610,Pune,MH,2026-02-05,SILVER,N,2026-02-05
+C02599,Riddhi Bhatt,FEMALE,11/10/1966,riddhi.bhatt756@outlook.com,7251413601,Bombay,maharashtra,2023-06-26,Gold,N,2026-02-05
+C01183,Priya Nair,F,23-06-1973,priya.nair863@gmail.com,9647985495,Kovai,Tamil Nadu,2021-11-28,GOLD,Yes,2026-02-05
+C06687,Shruthi Nair,Female,23-03-1999,shruthi.nair81@gmail.com,8170367881,Kovai,TAMIL NADU,2026-02-06,None,0,2026-02-06
+C06688,SAI VARMA,male,05-09-2003,sai.varma393@gmail.com,80644-29287,Bangalore,Karnataka,2026-02-06,GOLD,N,2026-02-06
+C06689,Vikas Singh,M,07/10/79,vikas.singh497@gmail.com,8393196935,Lko,Uttar Pradesh,2026-02-06,Gold,N,2026-02-06
+C06690,Komal Mehta,F,20-01-1965,,7617320433,Amdavad,GJ,2026-02-06,Gold,Y,2026-02-06
+C06691,Ritu Pandey,F,12-08-1996,RITU.PANDEY576@GMAIL.COM,8807491487,Chandigarh,CH,2026-02-06,None,FALSE,2026-02-06
+C06692,Suresh Naidu,M,02-08-1962,suresh.naidu62@gmail.com,+91 95158 76307,bangalore,Karnataka,2026-02-07,-,FALSE,2026-02-07
+C06693,RIDDHI DESHMUKH,female,19-Jul-1976,riddhi.deshmukh858@gmail.com,9137794312,Poona,Maharashtra,2026-02-07,Gold,Yes,2026-02-07
+C06694,Sai Reddy,M,20-12-2006,sai.reddy719@gmail.com,07538888863,Bengaluru,karnataka,2026-02-07,,N,2026-02-07
+C06695,"Krishnan, Kavitha",,24-05-1981,,6166915076,Hyd,Telangana,2026-02-07,None,y,2026-02-07
+C06696,POOJA MEHTA,female,13-11-1967,pooja.mehta116@gmail.com,08455766439,Nagpur,MAHARASHTRA,2026-02-07,GOLD,N,2026-02-07
+C06697,Imran Sharma,M,25/09/64,imran.sharma209@gmail.com,9354008767,Chandigarh,Chandigarh,2026-02-07,,Y,2026-02-07
+C06698,Puja Sinha,F,,puja.sinha498@yahoo.co.in,7107889115,KOLKATA,WB,2026-02-07,None,TRUE,2026-02-07
+C06699,Ms. Fathima Subramanian,F,19-05-1969,fathima.subramanian825@gmail.com,8408442280,Coimbatore,Tamil Nadu,2026-02-07,None,Y,2026-02-07
+C06700,SAYALI DESAI,U,24-10-1967,sayali.desai541@icloud.com,+916718956183,PUNE,MAHARASHTRA,2026-02-07,Platinum,N,2026-02-07
+C06701,ABHISHEK PANDEY,Other,1967-09-11,abhishek.pandey353@rediffmail.com,8861599991,Chandigarh,CH,2026-02-07,Silver,Y,2026-02-07
+C06702,Arun Reddy,M,08-12-1970,arun.reddy216@gmail.com,+917587704870,Kovai,TN,2026-02-07,Bronze,Yes,2026-02-07
+C06703,Gaurav Bansal,Male,2031-05-01,gaurav.bansal576@rediffmail.com,6710927365,N. Delhi,Delhi,2026-02-07,gold ,No,2026-02-07
+C06704,Suresh Hegde,U,06-11-1962,suresh.hegde21@icloud.com,+91 83888 48294,Bangalore,Karnataka,2026-02-07,,FALSE,2026-02-07
+C05251,Revathi Raghavan,F,18-01-1986,revathi.raghavan384@gmail.com,9865167951,bangalore,Karnataka,2025-06-28,Silver,Yes,2026-02-07
+C06705,DEEPA GOWDA,Female,1992-06-05,deepa.gowda220@gmail.com,69557-90725,Bangalore,KA,2026-02-08,None,TRUE,2026-02-08
+C06706,Harsh Sheikh,Male,20-11-1975,harsh.sheikh261@gmail.com,08673726212,Surat,Gujarat,2026-02-08,SILVER,,2026-02-08
+C06707,Simran Chauhan,Female,18-02-1991,simran.chauhan931@gmail.com,6381048665,N. Delhi,Delhi,2026-02-08,,Yes,2026-02-08
+C06708,Harish Shetty,m,21-12-1996,HARISH.SHETTY16@GMAIL.COM,9440267537,Bengaluru,Karnataka,2026-02-08,,1,2026-02-08
+C06709,Pooja Gupta,F,1972-10-07,pooja.gupta35@gmail.com,6442314726,Delhi,delhi,2026-02-08,,1,2026-02-08
+C06710,Kavitha Krishnan,F,02/08/1980,kavitha.krishnan685@gmail.com,9797064715,Hyderabad,TS,2026-02-08,gold ,TRUE,2026-02-08
+C00683,arun shetty,MALE,29/09/70,arun.shetty587@rediffmail.com,7977581269,Cochin,Kerala,2021-03-08,silver,Y,2026-02-08
+C00801,Sayali Bhatt,FEMALE,1996-07-27,sayali.bhatt371@gmail.com,+916980440828,PUNE,MH,2021-05-04,Platinum,Y,2026-02-08
+C06711,Ritesh Ghosh,M,1995-10-19,ritesh.ghosh833@yahoo.co.in,9346182643,Kolkata,West Bengal,2026-02-09,Silver,No,2026-02-09
+C06712,Gurpreet Mishra,male,1989-07-07,gurpreet.mishra703@outlook.com,6384567009,Delhi,Delhi,2026-02-09,None,TRUE,2026-02-09
+C06713,Sourav Sinha,MALE,01-02-1965,sourav.sinha732@gmail.com,,KOLKATA,West Bengal,2026-02-09,,Yes,2026-02-09
+C06714,Moumita Roy,female,14/02/99,moumita.roy526@yahoo.co.in,67272-41807,Ranchi,JH,2026-02-09,Silver,TRUE,2026-02-09
+C06715,Puja Dutta,F,22-05-2006,puja.dutta386@gmail.com,8311288067,Kolkata,WB,2026-02-09,platinum,Y,2026-02-09
+C06716,suresh krishnan,Male,04-04-2006,suresh.krishnan678@hotmail.com ,+916898607797,BLR,Karnataka,2026-02-09,None,Y,2026-02-09
+C06717,Vignesh Reddy,M,26-06-1970,vignesh.reddy65@rediffmail.com,7804333024,Cochin,KL,2026-02-09,silver,N,2026-02-09
+C06718,Zoya Desai,F,,zoya.desai331@gmail.com,,Indore,madhya pradesh,2026-02-09,None,N,2026-02-09
+C06719,Karthik Varma,male,1987-03-26,karthik.varma849@rediffmail.com,9503098891,Chennai,tamil nadu,2026-02-09,,TRUE,2026-02-09
+C06720,Puja Mahato,U,02-09-1981,puja.mahato976@outlook.com,7006452979,Patna,BR,2026-02-09,silver,y,2026-02-09
+C06721,Neha Verma,female,16-02-1994,neha.verma232@gmail.com,7674361237,NOIDA,UP,2026-02-10,silver,1,2026-02-10
+C06722,Neha Jain,female,01-02-1963,neha.jain743@gmail.com,7641566844,Lucknow,UP,2026-02-10,Silver,No,2026-02-10
+C06723,"Sharma, Kavya",F,14-02-1972,kavya.sharma369@gmail.com,7564559243,Delhi,Delhi,2026-02-10,None,1,2026-02-10
+C06724, Ravi  Naidu ,M,2006-01-26,ravi.naidu102@gmail.com,9646993440,bangalore,Karnataka,2026-02-10,Bronze,N,2026-02-10
+C06725,SURESH SUBRAMANIAN,M,06-01-1980,suresh.subramanian913@icloud.com,97980-13046,Bengaluru,Karnataka,2026-02-10,Silver,No,2026-02-10
+C06726,Vignesh Rao,M,29-11-1985,vignesh.rao630@gmail.com,6614811177,Bengaluru,Karnataka,2026-02-10,silver,TRUE,2026-02-10
+C06727,Yash Desai,M,04-02-1983,yash.desai131@gmail.com,8700135332,Surat,GUJARAT,2026-02-10,SILVER,0,2026-02-10
+C06728,SWATI JAIN,f,1992-05-09,swati.jain459@gmail.com,71533-99339,GURGAON,haryana,2026-02-10,Gold,0,2026-02-10
+C06729,Aniket Mehta,M,23/03/1991,aniket.mehta818@gmail.com ,06939984186,Indore,Madhya Pradesh,2026-02-10,,Y,2026-02-10
+C06730,"Kulkarni, Hardik",M,19-07-1965,hardik.kulkarni313@hotmail.com,7091980315,MUMBAI,Maharashtra,2026-02-11,None,0,2026-02-11
+C06731, Manoj  Krishnan ,male,16-01-1995,,08472815792,Bangalore,Karnataka,2026-02-11,Silver,TRUE,2026-02-11
+C06732,Kavitha Gowda,F,17-03-1979,kavitha.gowda318@yahoo.co.in,+916458332670,Hyderabad,Telangana,2026-02-11,None,y,2026-02-11
+C06733,Lakshmi Nair,Female,13-08-1964,lakshmi.nair906@gmail.com,9849843191,Bangalore,Karnataka,2026-02-11,Silver,Y,2026-02-11
+C06734,Omkar Jadhav,Male,24-04-1962,omkar.jadhav762@gmail.com,7605022805,MUMBAI,Maharashtra,2026-02-11,Gold,TRUE,2026-02-11
+C06735,Subhash Sen,Male,24-10-2004,subhash.sen727@outlook.com,8012729303,Patna,BR,2026-02-11,None,0,2026-02-11
+C06736,Sourav Dutta,Male,,sourav.dutta591@outlook.com,8607340957,Patna,Bihar,2026-02-11,,0,2026-02-11
+C06737,SHRUTI MEHTA,F,13-06-1972,shruti.mehta865@yahoo.co.in,+91 64294 63844,Nagpur,MH,2026-02-11,None,Yes,2026-02-11
+C06738,Zoya Jadhav,F,21/07/68,zoya.jadhav298@rediffmail.com,+91 93271 66848,PUNE,Maharashtra,2026-02-11,None,1,2026-02-11
+C06739,Keerthana Shetty,F,11-12-1986,keerthana.shetty789@gmail.com,8177829113,Chennai,TAMIL NADU,2026-02-12,SILVER,Y,2026-02-12
+C06740,Rajesh Kumar,M,14-07-1978,rajesh.kumar55@gmail.com,9421762790,Bangalore,KARNATAKA,2026-02-12,Silver,1,2026-02-12
+C06741,RAJIB SINHA,U,18/04/66,rajib.sinha791@gmail.com,09199679078,Calcutta,West Bengal,2026-02-12,-,FALSE,2026-02-12
+C06742,Suresh Nair,M,25-10-1982,suresh.nair659@hotmail.com,8626025326,Bengaluru,Karnataka,2026-02-12,Gold,Y,2026-02-12
+C06743,Deepak Sethi,Male,17-04-1990,deepak.sethi912@gmail.com,6920072398,NOIDA,Uttar Pradesh,2026-02-12,SILVER,N,2026-02-12
+C06744,Rajesh Krishnan,M,02/11/89,rajesh.krishnan384@gmail.com,60803-94998,Cochin,Kerala,2026-02-12,None,Y,2026-02-12
+C05372,Amit Chatterjee,M,1963-08-21,amit.chatterjee407@gmail.com,8630879871,Ranchi,JH,2025-07-20,Gold,Yes,2026-02-12
+C04860, Bikash  Patnaik ,M,31-01-1999,bikash.patnaik275@gmail.com,06179054574,KOLKATA,West Bengal,2025-04-12,Gold,N,2026-02-12
+C06745,"Sen, Amit",Male,28-Mar-1990,amit.sen798@gmail.com,9807575587,KOLKATA,West Bengal,2026-02-13,,FALSE,2026-02-13
+C06746,Priyanka Mohanty,Female,25-02-1995,priyanka.mohanty501@gmail.com,9678613128,Calcutta,West Bengal,2026-02-13,,Yes,2026-02-13
+C06747,Swathi Menon,F,10/12/04,swathi.menon408@gmail.com,+916028117561,Coimbatore,tamil nadu,2026-02-13,SILVER,Y,2026-02-13
+C06748,Harish Iyer,M,03/07/1975,harish.iyer937@gmail.com,985397004,Mysuru,KA,2026-02-13,None,0,2026-02-13
+C06749,"Sheikh, Harsh",M,1983-09-24,harsh.sheikh577@gmail.com,8296817793,Bombay,Maharashtra,2026-02-13,GOLD,Y,2026-02-13
+C06750,Arun Kumar,Male,,arun.kumar627@gmail.com,6018541339,Madras,TN,2026-02-13,Silver,0,2026-02-13
+C06751,Amit Mohanty,M,16/08/86,amit.mohanty361@gmail.com,+91 99462 69709,Ranchi,JH,2026-02-13,-,Y,2026-02-13
+C06752, Arjun  Mishra ,Male,,arjun.mishra889@gmail.com,6518844888,DELHI,Delhi,2026-02-13,None,N,2026-02-13
+C06753,Abhishek Malhotra,U,12-10-1986,abhishek.malhotra87@gmail.com,9787348507,Chandigarh,Chandigarh,2026-02-13,None,y,2026-02-13
+C06754,"Sheikh, Aditya",male,13/03/75,aditya.sheikh673@gmail.com,8346961210,Mumbai,Maharashtra,2026-02-13,Gold,No,2026-02-13
+C06755,Sreya Sen,F,01/05/2000,sreya.sen632@gmail.com,63804-40352,Ranchi,Jharkhand,2026-02-13,,,2026-02-13
+C02106,Meera Naidu,female,1986-01-22,meera.naidu247@gmail.com,7595571713,Chennai,Tamil Nadu,2022-12-27,Platinum,Y,2026-02-13
+C06756, Priya  Chauhan ,Female,02-09-1988,priya.chauhan142@gmail.com,7501918873,Jaipur,Rajasthan,2026-02-14,Gold,0,2026-02-14
+C06757,Payel Patnaik,Other,14-02-1995,,+91 86535 63155,Kolkata,West Bengal,2026-02-14,Silver,Y,2026-02-14
+C06758, Mohit  Gupta ,M,03-09-2006,mohit.gupta242@gmail.com,9899055826,NOIDA,Uttar Pradesh,2026-02-14,None,Yes,2026-02-14
+C06759,"Mukherjee, Rimi",Female,2006-05-30,rimi.mukherjee194@gmail.com,96316-50601,Patna,BR,2026-02-14,,N,2026-02-14
+C06760,Ms. Fathima Gowda,Female,09-07-1994,fathima.gowda466@gmail.com,7803270882,Bengaluru,Karnataka,2026-02-14,None,y,2026-02-14
+C06761,Lakshmi Menon,,14-08-1966,lakshmi.menon678@gmail.com,7103093767,bangalore,karnataka,2026-02-14,SILVER,0,2026-02-14
+C06762,pranab saikia,M,25/05/2003,pranab.saikia894@yahoo.co.in,+916697117443,Ranchi,Jharkhand,2026-02-14,None,TRUE,2026-02-14
+C06763,NITIN YADAV,m,06-09-1973,nitin.yadav160@hotmail.com,7519345969,Delhi,DELHI,2026-02-14,,1,2026-02-14
+C06764,Sneha Iyer,F,1977-03-26,sneha.iyer44@gmail.com,8507336901,HYDERABAD,Telangana,2026-02-14,,Yes,2026-02-14
+C05282,Mr. Faisal Bhatt,M,06-09-1969,faisal.bhatt979@gmail.com,8821786913,Bombay,Maharashtra,2025-07-03,Silver,N,2026-02-14
+C06765,Kavya Saxena,F,21/07/1964,kavya.saxena456@yahoo.co.in,7155487292,Lucknow,Uttar Pradesh,2026-02-15,silver,0,2026-02-15
+C06766,Sneha Gowda,F,19-03-1996,sneha.gowda283@gmail.com,6700188635,BLR,Karnataka,2026-02-15,Silver,,2026-02-15
+C06767, Venkatesh  Iyer ,male,04-07-1980,venkatesh.iyer279@rediffmail.com,,Coimbatore,TN,2026-02-15,Silver,N,2026-02-15
+C06768,Bikash Barua,M,19-12-1987,bikash.barua950@gmail.com,7977928750,Ranchi,JH,2026-02-15,None,Yes,2026-02-15
+C06769,Shruti Patil,F,15-11-1988,shruti.patil819@gmail.com,61004-67861,Nagpur,MH,2026-02-15,Silver,N,2026-02-15
+C06770,SAI HEGDE,M,01-01-1900,sai.hegde961@gmail.com,9026390958,Bangalore,Karnataka,2026-02-15,,Y,2026-02-15
+C06771,Rajib Roy,Male,,rajib.roy133@gmail.com,08284480771,BBSR,OD,2026-02-15,Silver,N,2026-02-15
+C06772,Pratik Sheikh,Male,12/09/00,pratik.sheikh456@gmail.com,8756142689,Indore,MP,2026-02-15,,Yes,2026-02-15
+C06773,Meera Iyer,Female,01-03-1990,meera.iyer794@gmail.com,+919999722543,bangalore,KA,2026-02-15,,Y,2026-02-15
+C06774,Nikhil Shinde,Male,29-Oct-1992,nikhil.shinde797@outlook.com,+91 87059 25067,Mumbai,Maharashtra,2026-02-15,Bronze,FALSE,2026-02-15
+C05084,Deepak Sharma,M,26/10/64,deepak.sharma968@gmail.com,6495480237,New Delhi,DL,2025-05-24,silver,0,2026-02-15
+C06775,"Patil, Dhruvi",Female,25/11/1977,dhruvi.patil827@gmail.com ,7546633287,Surat,GJ,2026-02-16,None,FALSE,2026-02-16
+C06776,Mohit Singh,M,09-04-1982,mohit.singh591@icloud.com,8600676389,JAIPUR,rajasthan,2026-02-16,Silver,N,2026-02-16
+C06777,"Dutta, Barnali",F,1987-01-24,barnali.dutta164@gmail.com,8305925238,Guwahati,Assam,2026-02-16,SILVER,Y,2026-02-16
+C06778,Hardik Shinde,M,1962-11-19,hardik.shinde883@gmail.com,+917326960967,MUMBAI,Maharashtra,2026-02-16,Silver,No,2026-02-16
+C06779,Anjali Pandey,F,10-10-1974,anjali.pandey893@gmail.com,8776519285,Gurgaon,HR,2026-02-16,gold ,Y,2026-02-16
+C06780,Mansi Mehta,female,30/05/91,mansi.mehta685@outlook.com,9369539346,Surat,gujarat,2026-02-16,,Yes,2026-02-16
+C06781,Naveen Reddy,M,20/11/1966,NAVEEN.REDDY591@ICLOUD.COM,9323572578,Bengaluru,Karnataka,2026-02-16,None,Y,2026-02-16
+C06782, Varun  Kapoor ,MALE,07-07-1998,na,08560670204,Chandigarh,Chandigarh,2026-02-16,silver,1,2026-02-16
+C06783,Pradeep Chandran,M,06-03-1983,pradeep.chandran702@yahoo.co.in,6413046251,HYDERABAD,Telangana,2026-02-16,Gold,y,2026-02-16
+C06784,Mr. Mohit Sethi,M,27-06-1993,mohit.sethi498@yahoo.co.in,7818106751,Delhi,Delhi,2026-02-16,,N,2026-02-16
+C06785,"Chandran, Manoj",M,15-10-1999,manoj.chandran993@gmail.com,6813507308,BLR,Karnataka,2026-02-16,Platinum,TRUE,2026-02-16
+C06786,Swati Chauhan,F,06-05-1995,swati.chauhan839@outlook.com,+919316791656,GURGAON,Haryana,2026-02-16,Silver,N,2026-02-16
+C06787,Manoj Naidu,m,13-05-1993,manoj.naidu830@hotmail.com,+918836026486,Bengaluru,Karnataka,2026-02-16,Silver,1,2026-02-16
+C06788, Aarti  Singh ,F,26-02-1987,aarti.singh211@rediffmail.com,09376660252,New Delhi,Delhi,2026-02-16,None,Y,2026-02-16
+C06789,Lakshmi Varma,FEMALE,22/08/1990,lakshmi.varma896@gmail.com,6554066470,Mysuru,Karnataka,2026-02-16,,N,2026-02-16
+C06790,Suresh Naidu,Male,02-02-1988,suresh.naidu663@hotmail.com,61757-25156,Coimbatore,Tamil Nadu,2026-02-16,,Yes,2026-02-16
+C06791,ABHIJIT BOSE,MALE,05-10-2001,abhijit.bose582@rediffmail.com,7085508124,Guwahati,Assam,2026-02-16,,TRUE,2026-02-16
+C06792,Revathi Nair,FEMALE,23/02/05,revathi.nair146@rediffmail.com,6653601429,Bengaluru,KARNATAKA,2026-02-16,GOLD,Y,2026-02-16
+C05705,Prasenjit Patnaik,MALE,07-05-1963,PRASENJIT.PATNAIK478@GMAIL.COM,7121100953,PATNA,Bihar,2025-09-21,Platinum,No,2026-02-16
+C06793,Karthik Shetty,,03-07-1969,karthik.shetty108@gmail.com,7171044579,Mysuru,Karnataka,2026-02-17,,TRUE,2026-02-17
+C06794,Suresh Shetty,U,19/12/1962,suresh.shetty458@icloud.com,8822286688,BLR,Karnataka,2026-02-17,None,Y,2026-02-17
+C06795,mohit sharma,M,12-05-1970,mohit.sharma739@yahoo.co.in,6413495511,GURGAON,HARYANA,2026-02-17,Silver,0,2026-02-17
+C06796,Venkatesh Menon,M,31-01-1987,venkatesh.menon654@outlook.com,08143228957,Madras,TAMIL NADU,2026-02-17,None,1,2026-02-17
+C06797,Hardik Sheikh,MALE,1980-04-02,hardik.sheikh870@rediffmail.com,,Surat,Gujarat,2026-02-17,,Yes,2026-02-17
+C06798,Parth Parekh,MALE,21-02-1998,parth.parekh48@gmail.com,76323-84730,Surat,Gujarat,2026-02-17,,FALSE,2026-02-17
+C01914,Deepak Arora,M,1995-08-12,deepak.arora77@gmail.com,9418753016,NOIDA,Uttar Pradesh,2022-10-15,SILVER,No,2026-02-17
+C06799,Rohan Deshmukh,Male,1962-11-17,rohan.deshmukh9@rediffmail.com,90085-73875,Bombay,Maharashtra,2026-02-18,,Yes,2026-02-18
+C06800,priya saxena,Female,18-01-2003,priya.saxena30@gmail.com,06294543989,JAIPUR,RJ,2026-02-18,,Yes,2026-02-18
+C06801,Meera Reddy,F,29/07/64,meera.reddy567@gmail.com,8004376082,Hyderabad,TS,2026-02-18,-,y,2026-02-18
+C06802,Rajesh Iyer,m,20/02/1997,na,9073416545,bangalore,Karnataka,2026-02-18,Gold,Yes,2026-02-18
+C06803,Sakshi Khan,F,01-11-1978,sakshi.khan662@rediffmail.com,8159488265,Noida,UTTAR PRADESH,2026-02-18,None,Yes,2026-02-18
+C06804,Puja Patnaik,F,03/09/68,,9846452995,Bhubaneswar,Odisha,2026-02-18,Gold,N,2026-02-18
+C06805,Ipsita Sen,,1967-07-04,ipsita.sen926@gmail.com,84345-54410,Calcutta,WB,2026-02-18,Bronze,TRUE,2026-02-18
+C06806,Omkar Patel,Male,11-07-1982,omkar.patel149@gmail.com,8420121656,AHMEDABAD,GJ,2026-02-18,gold ,Y,2026-02-18
+C03619,"Chatterjee, Moumita",FEMALE,1968-12-26,moumita.chatterjee666@yahoo.co.in,06052906643,BBSR,OD,2024-05-20,Silver,TRUE,2026-02-18
+C06807,Pradeep Kumar,male,1963-11-15,pradeep.kumar677@gmail.com,9758206995,Bengaluru,KARNATAKA,2026-02-19,Platinum,Y,2026-02-19
+C06808,Ankit Gupta,MALE,08-09-2005,ANKIT.GUPTA689@OUTLOOK.COM,+91 79768 77501,New Delhi,Delhi,2026-02-19,Silver,y,2026-02-19
+C06809,HARISH REDDY,Male,16-Dec-1984,harish.reddy354@gmail.com,+91 83977 92632,Kovai,Tamil Nadu,2026-02-19,Gold,No,2026-02-19
+C06810,Priya Iyer,f,09-Jul-1963,PRIYA.IYER933@ICLOUD.COM,+917544304719,Kochi,Kerala,2026-02-19,gold ,1,2026-02-19
+C06811,Naveen Rao,M,07-12-1979,naveen.rao171@yahoo.co.in,6199417876,Kovai,TN,2026-02-19,None,Y,2026-02-19
+C06812, Nikhil  Bhatt ,MALE,06-Aug-1997,nikhil.bhatt687@gmail.com,+91 96313 42027,Bombay,Maharashtra,2026-02-19,None,Y,2026-02-19
+C06813,Priya Pandey,F,2002-03-25,priya.pandey189@gmail.com,7242191232,Gurugram,Haryana,2026-02-19,None,No,2026-02-19
+C06814,Mr. Manas Chatterjee,M,08-Jul-1975,,6213118831,Kolkata,West Bengal,2026-02-19,None,Y,2026-02-19
+C06815,Ms. Ananya Chatterjee,,28/09/02,ananya.chatterjee365@gmail.com,9212184870,Guwahati,Assam,2026-02-19,Silver,N,2026-02-19
+C06816,Siddharth Mehta,male,01-01-1900,siddharth.mehta732@yahoo.co.in,07658442667,Indore,Madhya Pradesh,2026-02-19,Silver,1,2026-02-19
+C04494,Sai Menon,,05-Oct-1978,sai.menon279@gmail.com,06521252107,Cochin,KL,2025-01-10,Silver,TRUE,2026-02-19
+C00880,Arun Naidu,Male,02-May-1998,arun.naidu280@gmail.com,,Coimbatore,Tamil Nadu,2021-06-18,Silver,Y,2026-02-19
+C04145,Pradeep Krishnan,M,04-12-1990,pradeep.krishnan13@gmail.com,92398-10014,Kovai,Tamil Nadu,2024-10-02,Silver,TRUE,2026-02-19
+C06817,Anjali Arora,U,09-03-1973,anjali.arora695@yahoo.co.in,8586275491,NOIDA,Uttar Pradesh,2026-02-20,None,No,2026-02-20
+C06818,Sreya Saikia,F,19-02-1990,sreya.saikia933@outlook.com,9774887361,KOLKATA,WB,2026-02-20,,TRUE,2026-02-20
+C06819,Naveen Rao,U,18-09-1993,naveen.rao723@outlook.com,6590954956,Bangalore,Karnataka,2026-02-20,None,Yes,2026-02-20
+C06820,Ms. Ipsita Bose,F,29-Jul-1967,,+91 87347 01739,Ranchi,JH,2026-02-20,gold ,TRUE,2026-02-20
+C06821,Arun Menon,Male,27-10-1966,arun.menon619@yahoo.co.in,8846507225,Kovai,Tamil Nadu,2026-02-20,gold ,Y,2026-02-20
+C06822,"Mohanty, Priyanka",FEMALE,22-11-1995,priyanka.mohanty159@gmail.com,7017866795,Patna,BR,2026-02-20,PLATINUM,No,2026-02-20
+C06823,krupa deshmukh,Female,31-05-2005,KRUPA.DESHMUKH405@GMAIL.COM,7495709580,Bombay,MH,2026-02-21,None,Yes,2026-02-21
+C06824,RAHUL ROY,Male,09-Jun-1978,rahul.roy87@outlook.com,7682345671,Ranchi,Jharkhand,2026-02-21,PLATINUM,Y,2026-02-21
+C06825,Abhijit Das,M,06-12-1962,abhijit.das990@gmail.com,7006884798,Ranchi,JH,2026-02-21,,1,2026-02-21
+C06826,Keerthana Krishnan,F,29-05-1985,keerthana.krishnan931@rediffmail.com,+91 90099 96039,Kovai,Tamil Nadu,2026-02-21,SILVER,N,2026-02-21
+C06827,Karan Malhotra,Male,22-03-1969,karan.malhotra72@gmail.com,7757843994,Jaipur,Rajasthan,2026-02-21,Bronze,Yes,2026-02-21
+C06828,Mr. Faisal Sheikh,M,1992-05-08,faisal.sheikh598@gmail.com,+917766911430,Indore,Madhya Pradesh,2026-02-21,Bronze,N,2026-02-21
+C06829,Manoj Gowda,Male,27-09-1967,manoj.gowda672@gmail.com,+91 70763 63273,Coimbatore,Tamil Nadu,2026-02-21,,FALSE,2026-02-21
+C06830,Kunal Patil,M,31/03/83,kunal.patil709@gmail.com,7058259092,Nagpur,Maharashtra,2026-02-21,Silver,Y,2026-02-21
+C06831,Chirag Jadhav,M,30/11/1971,chirag.jadhav220@gmail.com,8121064041,Poona,maharashtra,2026-02-21,Silver,y,2026-02-21
+C06832,Abhishek Arora,Male,28-03-1988,abhishek.arora695@icloud.com,9822601124,Delhi,Delhi,2026-02-21,None,N,2026-02-21
+C06833,Arjun Tiwari,M,22-01-1984,arjun.tiwari379@gmail.com,6285182367,Chandigarh,CH,2026-02-22,Silver,N,2026-02-22
+C06834,Faisal Parekh,Male,03/01/1992,faisal.parekh789@gmail.com,+919648145747,Ahmedabad,GJ,2026-02-22,Silver,No,2026-02-22
+C06835,Kiran Hegde,male,1993-05-10,kiran.hegde903@gmail.com,78950-32061,Bangalore,karnataka,2026-02-22,Gold,TRUE,2026-02-22
+C06836,Mr. Pratik Shah,U,06-02-1970,pratik.shah623@gmail.com,7834767212,Pune,MH,2026-02-22,Silver,No,2026-02-22
+C06837,Ritu Tiwari,F,27/03/1978,na,8567048540,Lucknow,UP,2026-02-22,Platinum,TRUE,2026-02-22
+C06838,SHRUTHI HEGDE,F,12/03/82,shruthi.hegde483@gmail.com,+91 68180 60943,Madras,Tamil Nadu,2026-02-22,Silver,Y,2026-02-22
+C06839,Gaurav Verma,Male,14-04-1972,gaurav.verma76@gmail.com,+91 64336 02341,New Delhi,Delhi,2026-02-22,,1,2026-02-22
+C06840,Srinivas Pillai,Male,1976-06-29,srinivas.pillai763@gmail.com,8068585876,HYDERABAD,telangana,2026-02-22,Gold,1,2026-02-22
+C06841,Ms. Lakshmi Rao,F,01-09-1995,lakshmi.rao473@gmail.com,9588654305,Cochin,Kerala,2026-02-22,Silver,N,2026-02-22
+C06842,ABHISHEK TIWARI,M,1972-07-06,abhishek.tiwari383@outlook.com,8517197886,Gurgaon,HR,2026-02-23,Gold,Yes,2026-02-23
+C06843,arun varma,Male,09-02-1998,arun.varma880@outlook.com,7350825222,BLR,KA,2026-02-23,,Yes,2026-02-23
+C06844,"Krishnan, Priya",Female,12-09-1974,priya.krishnan601@icloud.com,08564429287,Madras,TN,2026-02-23,None,,2026-02-23
+C06845,Shruthi Rao,f,1982-12-26,shruthi.rao417@gmail.com,+91 92799 54286,Bengaluru,Karnataka,2026-02-23,silver,Y,2026-02-23
+C00660,Tanvi Yadav,F,1998-07-03,tanvi.yadav505@gmail.com,07779285791,Delhi,Delhi,2021-02-23,platinum,Y,2026-02-23
+C06846,Naveen Kumar,MALE,20-Dec-1963,naveen.kumar728@gmail.com,8932324138,BLR,KA,2026-02-24,Gold,Yes,2026-02-24
+C06847,Mohit Bansal,Male,08/11/1965,mohit.bansal525@gmail.com,7253389396,N. Delhi,Delhi,2026-02-24,Gold,FALSE,2026-02-24
+C06848,Gaurav Singh,Male,1974-11-04,gaurav.singh773@outlook.com,7511002961,Jaipur,RJ,2026-02-24,Platinum,Y,2026-02-24
+C06849,Krupa Shinde,Female,24-04-1970,krupa.shinde306@gmail.com ,+918789279154,Mumbai,Maharashtra,2026-02-24,None,Y,2026-02-24
+C06850,Mansi Kulkarni,F,18/07/2005,mansi.kulkarni845@gmail.com,7721014735,MUMBAI,Maharashtra,2026-02-24,,Yes,2026-02-24
+C06851,nisha sethi,Female,25-01-1998,nisha.sethi67@gmail.com,08145366357,N. Delhi,Delhi,2026-02-24,SILVER,No,2026-02-24
+C06852,ananya mukherjee,Female,30-11-1982,ananya.mukherjee173@gmail.com,+916077500336,Gauhati,Assam,2026-02-24,,Y,2026-02-24
+C06853,"Arora, Rohit",M,26-06-1981,ROHIT.ARORA229@GMAIL.COM,+91 67917 05842,JAIPUR,RAJASTHAN,2026-02-24,-,Y,2026-02-24
+C06854,Ayesha Pandey,Female,1988-01-06,AYESHA.PANDEY182@HOTMAIL.COM,6407277060,New Delhi,Delhi,2026-02-24,,0,2026-02-24
+C06855,Tanvi Sethi,F,26-12-2005,tanvi.sethi420@icloud.com,6065735198,NOIDA,UTTAR PRADESH,2026-02-24,Bronze,Y,2026-02-24
+C06856,Rajesh Iyer,M,27-05-1967,rajesh.iyer122@yahoo.co.in,6335483265,Hyd,Telangana,2026-02-24,,TRUE,2026-02-24
+C06857,"Varma, Keerthana",female,09/07/70,keerthana.varma154@gmail.com,,BLR,Karnataka,2026-02-24,Gold,N,2026-02-24
+C06858,Pooja Malhotra,female,1990-01-12,pooja.malhotra123@gmail.com,7523166130,Noida,UP,2026-02-24,-,Y,2026-02-24
+C06859,Rimi Das,F,04-04-2004,rimi.das681.gmail.com,9442576840,Calcutta,West Bengal,2026-02-24,Silver,Y,2026-02-24
+C06860,Arijit Patnaik,Male,13/09/62,arijit.patnaik791@gmail.com,9051615622,KOLKATA,WB,2026-02-24,SILVER,TRUE,2026-02-24
+C06861,Sourav Sinha,MALE,13/07/04,sourav.sinha923@gmail.com,9138006535,Patna,bihar,2026-02-24,None,TRUE,2026-02-24
+C06862,Ms. Megha Sethi,U,21-03-1967,megha.sethi675@yahoo.co.in,7375411090,NOIDA,Uttar Pradesh,2026-02-25,None,1,2026-02-25
+C06863, Kavitha  Hegde ,f,28/09/1990,kavitha.hegde159@gmail.com,9519063684,Madras,TN,2026-02-25,Silver,Y,2026-02-25
+C06864,Gaurav Singh,MALE,31/10/90,gaurav.singh961@gmail.com,+91 90615 57610,Chandigarh,Chandigarh,2026-02-25,Silver,No,2026-02-25
+C06865,Shweta Arora,Female,20-10-1998,shweta.arora52@gmail.com,,NOIDA,Uttar Pradesh,2026-02-25,Gold,Y,2026-02-25
+C06866,kunal desai,M,17-09-2004,kunal.desai325@outlook.com,+91 84217 15704,Indore,MP,2026-02-25,None,N,2026-02-25
+C06867,Revathi Subramanian,F,16-08-1988,revathi.subramanian243@icloud.com,09834142042,Mysore,Karnataka,2026-02-25,Gold,1,2026-02-25
+C06868,Mohammed Chandran,Male,14-03-1985,mohammed.chandran39@gmail.com,+916175605504,Hyderabad,TS,2026-02-25,-,TRUE,2026-02-25
+C06869,Rutuja Bhatt,F,02-Jun-1974,rutuja.bhatt661@yahoo.co.in,8051093497,Amdavad,Gujarat,2026-02-25,,1,2026-02-25
+C06870,Siddharth Mehta,Male,27-05-2003,siddharth.mehta885@yahoo.co.in,7125436695,Surat,GJ,2026-02-25,None,Yes,2026-02-25
+C06871,Hardik Shinde,Male,31-05-1975,hardik.shinde973@yahoo.co.in,7236248270,Pune,MAHARASHTRA,2026-02-25,None,TRUE,2026-02-25
+C06872,Sanjay Bose,M,1983-11-25,sanjay.bose159@gmail.com,+91 91591 82538,Bhubaneswar,Odisha,2026-02-25,Silver,1,2026-02-25
+C06873,Komal Patel,F,1991-01-28,komal.patel594@gmail.com,8896172660,Surat,Gujarat,2026-02-26,,No,2026-02-26
+C06874,Naveen Varma,M,31-03-1974,naveen.varma683@gmail.com,+91 75157 41496,BLR,Karnataka,2026-02-26,Silver,1,2026-02-26
+C06875,Jaspreet Sharma,F,07/05/1972,jaspreet.sharma53@gmail.com,+91 93970 49369,Chandigarh,CH,2026-02-26,Bronze,N,2026-02-26
+C06876,Nisha Verma,Female,24-01-1993,nisha.verma787@gmail.com,9780210308,Noida,UP,2026-02-26,Gold,TRUE,2026-02-26
+C06877,DEEPA NAIR,F,20-04-1994,deepa.nair685@gmail.com,+916155675600,BLR,Karnataka,2026-02-26,Silver,Y,2026-02-26
+C06878,Heena Patel,F,,heena.patel232@gmail.com,06921338285,Bombay,Maharashtra,2026-02-26,,TRUE,2026-02-26
+C06879,Venkatesh Menon,M,20-03-2002,venkatesh.menon173@yahoo.co.in,9746141431,Kovai,TN,2026-02-26,Silver,N,2026-02-26
+C06880,Rajesh Varma,M,25-08-1983,rajesh.varma107@rediffmail.com,8647584302,Kovai,Tamil Nadu,2026-02-26,,0,2026-02-26
+C06881,pradeep pillai,M,28-12-1969,,8401190617,Hyderabad,Telangana,2026-02-26,Silver,FALSE,2026-02-26
+C06882,Deepa Iyer,F,20/01/64,deepa.iyer583@outlook.com,63320-57456,BLR,KA,2026-02-27,Platinum,Y,2026-02-27
+C06883,Pratik Jadhav,U,17/09/98,pratik.jadhav217@yahoo.co.in,+91 90660 33555,Nagpur,Maharashtra,2026-02-27,,N,2026-02-27
+C06884, Ananya  Mohanty ,,22-May-1965,na,6147824522,Bhubaneswar,Odisha,2026-02-27,None,No,2026-02-27
+C06885,Tejas Joshi,Male,1976-12-10,TEJAS.JOSHI648@OUTLOOK.COM,9523034347,Ahmedabad,Gujarat,2026-02-27,Bronze,Yes,2026-02-27
+C06886,Mohammed Naidu,Other,20/04/90,mohammed.naidu233@yahoo.co.in,9624093918,Chennai,TN,2026-02-27,,TRUE,2026-02-27
+C06887,Nikhil Shah,U,1966-07-14,nikhil.shah435@gmail.com,+91 84032 40747,Surat,GUJARAT,2026-02-27,-,Yes,2026-02-27
+C06888,Komal Patel,Female,29-May-1990,komal.patel220@gmail.com,+918969429528,Mumbai,MH,2026-02-27,None,1,2026-02-27
+C06889,isha pawar,Female,25-08-1980,na,72342-44343,PUNE,MH,2026-02-27,Platinum,1,2026-02-27
+C06890,Haritha Shetty,Female,30-06-1985,haritha.shetty992@outlook.com,8401807842,Chennai,Tamil Nadu,2026-02-27,SILVER,FALSE,2026-02-27
+C06891,Aniket Pawar,M,26-06-1991,aniket.pawar195@gmail.com,+91 77626 87250,Indore,madhya pradesh,2026-02-27,Bronze,No,2026-02-27
+C06892,Faisal Kulkarni,Male,1962-09-30,faisal.kulkarni651@outlook.com,+91 76661 91576,AHMEDABAD,GJ,2026-02-27,Silver,N,2026-02-27
+C06893,Manas Mahato,M,13-07-2005,manas.mahato420@gmail.com,9586087878,Bhubaneswar,Odisha,2026-02-27,-,N,2026-02-27
+C04193,Nandini Subramanian,F,26-05-1998,nandini.subramanian100@gmail.com,6269835977,CHENNAI,TN,2024-10-18,GOLD,Yes,2026-02-27
+C03051, Mohammed  Varma ,MALE,26-05-1975,mohammed.varma122@outlook.com,9588514880,Chennai,Tamil Nadu,2023-12-02,Platinum,No,2026-02-27
+C06894,"Kumar, Haritha",female,29-01-2001,haritha.kumar950@gmail.com,+91 67519 12047,BLR,KA,2026-02-28,Silver,No,2026-02-28
+C06895,Abhishek Chauhan,Male,2031-05-01,abhishek.chauhan543@gmail.com,8595487499,Gurgaon,HR,2026-02-28,None,Yes,2026-02-28
+C06896,Imran Bansal,U,21-Jan-1993,IMRAN.BANSAL471@GMAIL.COM,+91 85053 45977,Gurgaon,Haryana,2026-02-28,,N,2026-02-28
+C06897,"Khan, Nisha",Female,09-09-1966,nisha.khan551@outlook.com,07887257907,Lko,Uttar Pradesh,2026-02-28,None,Y,2026-02-28
+C06898,Lakshmi Kumar,Female,14-07-1983,LAKSHMI.KUMAR135@GMAIL.COM,9415269619,Kovai,Tamil Nadu,2026-02-28,Gold,Yes,2026-02-28
+C06899,Manish Sharma,U,31/07/1964,manish.sharma320@gmail.com,7492569583,Delhi,Delhi,2026-02-28,Platinum,No,2026-02-28
+C06900,Isha Pawar,Female,24/03/78,isha.pawar72@outlook.com,+91 62581 10318,MUMBAI,Maharashtra,2026-02-28,Bronze,Y,2026-02-28
+C06901,Shruthi Krishnan,,30-Mar-1984,shruthi.krishnan623@rediffmail.com,9504654466,BLR,Karnataka,2026-02-28,,,2026-02-28
+C03504,Nitin Verma,M,31-10-1999,nitin.verma536@gmail.com,+91 96093 93176,Lucknow,Uttar Pradesh,2024-04-16,Platinum,,2026-02-28
+C06902,Lakshmi Reddy,F,29-05-1986,lakshmi.reddy884@outlook.com,+91 63698 29952,Cochin,Kerala,2026-03-01,Gold,No,2026-03-01
+C06903,Keerthana Menon,Female,29-Mar-1986,keerthana.menon568@gmail.com,7944195198,Chennai,Tamil Nadu,2026-03-01,Silver,N,2026-03-01
+C06904,Bikash Patnaik,M,18-11-2006,bikash.patnaik157@gmail.com,9164081225,PATNA,BR,2026-03-01,-,N,2026-03-01
+C06905,Gaurav Yadav,M,1979-06-04,gaurav.yadav557@gmail.com,703406080,NOIDA,Uttar Pradesh,2026-03-01,Gold,Yes,2026-03-01
+C06906,MOHIT AGARWAL,Male,03-02-1988,mohit.agarwal511@gmail.com,+91 95979 62634,Chandigarh,Chandigarh,2026-03-01,None,Y,2026-03-01
+C06907,heena kulkarni,Female,2001-12-03,heena.kulkarni939@gmail.com,6834054111,Indore,Madhya Pradesh,2026-03-01,,1,2026-03-01
+C06908,Hardik Joshi,M,25-06-1977,hardik.joshi232@rediffmail.com,760835106,Pune,Maharashtra,2026-03-01,None,y,2026-03-01
+C06909,Priya Raghavan,F,22-Oct-1963,priya.raghavan31@gmail.com,8315881381,Chennai,TN,2026-03-01,SILVER,1,2026-03-01
+C06910,Pratik Bhatt,male,31-03-1976,pratik.bhatt127@gmail.com,63951-22886,Bombay,Maharashtra,2026-03-01,Platinum,Yes,2026-03-01
+C06911,Payel Barua,female,1971-08-25,payel.barua295@yahoo.co.in,+91 84963 35977,Ranchi,Jharkhand,2026-03-01,,y,2026-03-01
+C06912,Manish Saxena,M,31-05-1999,manish.saxena616@yahoo.co.in,946817272,Chandigarh,Chandigarh,2026-03-01,Silver,Y,2026-03-01
+C06913,Zoya Desai,Female,16/10/1979,zoya.desai52@gmail.com,+91 95019 94997,Indore,Madhya Pradesh,2026-03-01,None,Y,2026-03-01
+C06914,Harpreet Sharma,m,2031-05-01,,9699003481,New Delhi,Delhi,2026-03-01,SILVER,Y,2026-03-01
+C06915,Imran Saxena,Male,17-11-1977,imran.saxena891@gmail.com,6594830512,N. Delhi,DL,2026-03-01,Bronze,N,2026-03-01
+C03102,Srinivas Pillai,Male,16/08/1983,srinivas.pillai245@gmail.com,9742448934,Bengaluru,karnataka,2023-12-16,Silver,Y,2026-03-01
+C06916,Aarti Jain,Female,1962-09-27,aarti.jain64@gmail.com,+91 66044 60306,New Delhi,Delhi,2026-03-02,Silver,TRUE,2026-03-02
+C06917,DHRUVI JOSHI,F,05-04-1990,dhruvi.joshi515@outlook.com,6378788572,Surat,GJ,2026-03-02,None,N,2026-03-02
+C06918,Abhijit Mukherjee,M,09-10-1987,abhijit.mukherjee147@hotmail.com,62561-20994,Guwahati,Assam,2026-03-02,,N,2026-03-02
+C06919,Sanjay Chatterjee,MALE,13-12-1979,sanjay.chatterjee595@hotmail.com ,94393-13152,Guwahati,Assam,2026-03-02,,N,2026-03-02
+C06920, Pradeep  Pillai ,M,12/05/79,pradeep.pillai765@gmail.com,+917383535183,BLR,Karnataka,2026-03-02,None,No,2026-03-02
+C06921,Varun Arora,M,1981-11-19,varun.arora218@yahoo.co.in,+91 65082 64895,DELHI,Delhi,2026-03-02,None,N,2026-03-02
+C06922,Aditya Joshi,M,29-09-2005,aditya.joshi115@gmail.com,+91 91480 58529,Indore,MP,2026-03-02,,Yes,2026-03-02
+C06923,Shruti Parekh,f,02-02-1976,shruti.parekh55@yahoo.co.in,08607553588,Pune,MAHARASHTRA,2026-03-02,Silver,Y,2026-03-02
+C06924,Sai Shetty,Male,16-12-1964,sai.shetty435@outlook.com,+917753646034,Kovai,TN,2026-03-02,,No,2026-03-02
+C06925,Gaurav Singh,m,31/10/1996,gaurav.singh96@yahoo.co.in,+919002162407,DELHI,DELHI,2026-03-02,silver,No,2026-03-02
+C06926,Vignesh Raghavan,Male,01-08-2000,vignesh.raghavan680@gmail.com,7192640277,Madras,Tamil Nadu,2026-03-02,Gold,No,2026-03-02
+C06927,Amit Sethi,Male,01-01-1900,amit.sethi589@yahoo.co.in,9612710060,Chandigarh,Chandigarh,2026-03-03,Silver,y,2026-03-03
+C06928,Mohit Sethi,M,11-09-1999,mohit.sethi7@gmail.com,6955714997,GURGAON,Haryana,2026-03-03,None,FALSE,2026-03-03
+C06929,ISHA SHEIKH,F,10/08/1972,isha.sheikh664@gmail.com,6853876646,Surat,GJ,2026-03-03,,TRUE,2026-03-03
+C06930,SREYA SAIKIA,female,31/03/81,sreya.saikia982@hotmail.com,78708-08483,Gauhati,AS,2026-03-03,Silver,N,2026-03-03
+C06931, Gaurav  Verma ,M,1973-01-17,gaurav.verma630@gmail.com,+919635019976,DELHI,Delhi,2026-03-03,silver,N,2026-03-03
+C06932,Varun Malhotra,m,23-Jul-1974,varun.malhotra931@gmail.com,7542906133,Lucknow,Uttar Pradesh,2026-03-03,,N,2026-03-03
+C06933,Shruti Gokhale,F,1992-10-03,shruti.gokhale148@gmail.com,9470911803,Indore,madhya pradesh,2026-03-03,,Yes,2026-03-03
+C06934,Anusha Chandran,Female,20-09-1989,anusha.chandran805@gmail.com ,9665514242,Hyderabad,TS,2026-03-03,Platinum,No,2026-03-03
+C06935,Arjun Subramanian,M,27-05-1997,arjun.subramanian406@gmail.com,8871525617,Cochin,Kerala,2026-03-03,,Y,2026-03-03
+C06936,Srinivas Krishnan,M,1994-05-03,srinivas.krishnan910@gmail.com,+918339365033,Bengaluru,KA,2026-03-03,silver,N,2026-03-03
+C06937,Lakshmi Raghavan,FEMALE,04-10-1982,lakshmi.raghavan744@gmail.com,7337765175,Kovai,Tamil Nadu,2026-03-03,None,N,2026-03-03
+C06938,Rohan Patel,M,04/08/63,rohan.patel972@gmail.com,8079860680,Ahmedabad,GUJARAT,2026-03-03,Silver,No,2026-03-03
+C06057,Kavitha Varma,F,01-12-1973,KAVITHA.VARMA417@GMAIL.COM,+919200550601,BLR,Karnataka,2025-11-22,Silver,Yes,2026-03-03
+C06939,Ms. Tanushree Mohanty,F,26-03-1983,tanushree.mohanty872@icloud.com,+919998815451,KOLKATA,WB,2026-03-04,None,Y,2026-03-04
+C06940,Heena Parekh,F,09-04-1963,,6293855168,Indore,Madhya Pradesh,2026-03-04,Platinum,Yes,2026-03-04
+C06941,Nisha Mishra,Female,09-11-1968,nisha.mishra12@gmail.com,7527917604,NOIDA,Uttar Pradesh,2026-03-04,Silver,Yes,2026-03-04
+C06942,Karthik Chandran,MALE,06-06-1996,KARTHIK.CHANDRAN110@OUTLOOK.COM,75538-97695,Madras,TN,2026-03-04,Gold,No,2026-03-04
+C06943,Aditya Shinde,M,16/11/1990,aditya.shinde351@gmail.com,8058084336,Surat,Gujarat,2026-03-04,,Yes,2026-03-04
+C06944,"Pillai, Rajesh",M,02-05-1988,rajesh.pillai370@gmail.com,8588354837,bangalore,KA,2026-03-04,silver,TRUE,2026-03-04
+C06945,Sai Shetty,Male,12-11-1963,sai.shetty434@yahoo.co.in,+91 69085 14165,Bengaluru,Karnataka,2026-03-04,Gold,TRUE,2026-03-04
+C06946,sneha iyer,Female,1972-12-06,,9334174879,Mysore,KA,2026-03-04,None,FALSE,2026-03-04
+C06947, Ritesh  Ghosh ,Male,01-01-1900,ritesh.ghosh329@gmail.com,9551692035,Calcutta,west bengal,2026-03-04,,Y,2026-03-04
+C06948,Aarti Kapoor,Female,12-05-1992,aarti.kapoor453@gmail.com,6792673219,Jaipur,Rajasthan,2026-03-04,Silver,No,2026-03-04
+C06949,pooja jadhav,F,29-12-1989,pooja.jadhav633@gmail.com,9708474737,Mumbai,MH,2026-03-04,silver,0,2026-03-04
+C06950,Neha Chauhan,female,01/02/63,neha.chauhan835@gmail.com,99599-43364,DELHI,DELHI,2026-03-05,Silver,TRUE,2026-03-05
+C06951,Swathi Pillai,F,03-Nov-1983,swathi.pillai883@icloud.com,8952983553,Cochin,Kerala,2026-03-05,,Yes,2026-03-05
+C06952,Ritesh Mukherjee,Male,28-04-1967,ritesh.mukherjee705@outlook.com,9638508405,Bhubaneswar,Odisha,2026-03-05,GOLD,Yes,2026-03-05
+C06953,Riddhi Jadhav,Female,2005-08-30,riddhi.jadhav468@outlook.com,06024869019,Surat,Gujarat,2026-03-05,None,N,2026-03-05
+C06954,Gurpreet Arora,,16-02-1968,gurpreet.arora506@gmail.com,+91 81241 51529,Lucknow,UTTAR PRADESH,2026-03-05,None,N,2026-03-05
+C06955, Srinivas  Hegde ,M,24-07-1966,srinivas.hegde13@gmail.com,7269334119,Chennai,TN,2026-03-05,,Y,2026-03-05
+C06956,rohit tiwari,M,19-Oct-2002,rohit.tiwari712@yahoo.co.in,+916394847698,Gurugram,Haryana,2026-03-05,,Y,2026-03-05
+C01724,Srinivas Naidu,M,11/04/64,srinivas.naidu855@outlook.com,08583632389,Kovai,Tamil Nadu,2022-07-28,Silver,Yes,2026-03-05
+C04292,"Sharma, Mohit",male,05-08-1966,mohit.sharma834@gmail.com,+91 89778 95413,Lucknow,UTTAR PRADESH,2024-11-15,Silver,N,2026-03-05
+C06957,Dhruvi Gokhale,F,26/11/88,DHRUVI.GOKHALE198@REDIFFMAIL.COM,7485720920,PUNE,Maharashtra,2026-03-06,Silver,Y,2026-03-06
+C06958,Priya Sharma,F,27/12/62,priya.sharma912@gmail.com,8717838141,Chandigarh,chandigarh,2026-03-06,Gold,1,2026-03-06
+C06959,Amit Gupta,Male,06-11-1998,amit.gupta559@yahoo.co.in,08080624803,JAIPUR,RJ,2026-03-06,-,No,2026-03-06
+C06960,Swathi Iyer,Female,1974-02-05,swathi.iyer219@hotmail.com,9783625834,Coimbatore,Tamil Nadu,2026-03-06,Silver,N,2026-03-06
+C06961,Meera Reddy,F,03-06-2005,meera.reddy823@gmail.com,70197-50825,BLR,Karnataka,2026-03-06,None,1,2026-03-06
+C06962,Divya Reddy,F,29-11-1985,divya.reddy659@gmail.com,7229882235,Coimbatore,Tamil Nadu,2026-03-06,Platinum,Yes,2026-03-06
+C06963,Meera Iyer,Female,19-12-2006,meera.iyer668@gmail.com,+91 86838 27794,Madras,TN,2026-03-06,,N,2026-03-06
+C06964,aarti jain,F,21/01/1988,aarti.jain73@gmail.com,9336711660,Chandigarh,Chandigarh,2026-03-06,Silver,N,2026-03-06
+C06965,Rajesh Gowda,M,11-03-2003,rajesh.gowda159@gmail.com,+91 60384 77573,Bengaluru,Karnataka,2026-03-06,,TRUE,2026-03-06
+C06966,"Raghavan, Anusha",female,25/11/2006,anusha.raghavan577@yahoo.co.in,96865-88977,Mysore,Karnataka,2026-03-07,Silver,TRUE,2026-03-07
+C06967,NAVEEN NAIDU,Male,,naveen.naidu380@gmail.com,7010127336,bangalore,karnataka,2026-03-07,silver,N,2026-03-07
+C06968,Sakshi Saxena,FEMALE,23/12/91,sakshi.saxena941@gmail.com,07035008931,Gurugram,Haryana,2026-03-07,Gold,y,2026-03-07
+C06969,Neha Jain,F,30-03-1999,neha.jain478@gmail.com,8115408539,Lucknow,Uttar Pradesh,2026-03-07,None,No,2026-03-07
+C06970,Nandini Nair,F,01/09/1966,nandini.nair823@gmail.com,64984-04352,Hyderabad,Telangana,2026-03-07,-,N,2026-03-07
+C06971,Suresh Kumar,Male,1974-09-17,na,7512123733,Hyd,Telangana,2026-03-07,Silver,N,2026-03-07
+C06972,Sai Chandran,male,14-08-1998,sai.chandran136@gmail.com,+919424631287,CHENNAI,Tamil Nadu,2026-03-07,Platinum,FALSE,2026-03-07
+C06973,Sayali Sheikh,Female,28-09-1966,sayali.sheikh981@yahoo.co.in,9373533779,Ahmedabad,GJ,2026-03-07,,FALSE,2026-03-07
+C06974,shruthi naidu,,30/11/03,shruthi.naidu115@outlook.com,+91 71997 14266,CHENNAI,TAMIL NADU,2026-03-07,Silver,No,2026-03-07
+C06975,Shruthi Gowda,F,07/12/00,shruthi.gowda577@gmail.com,71635-64740,Bengaluru,KA,2026-03-07,Silver,y,2026-03-07
+C06976,Aditya Kulkarni,M,2002-12-06,aditya.kulkarni190@gmail.com,7791794658,MUMBAI,Maharashtra,2026-03-07,Bronze,Yes,2026-03-07
+C00013,Deepak Saxena,M,07/12/69,deepak.saxena691@gmail.com,+91 76276 63829,Chandigarh,CH,2019-03-23,gold ,Y,2026-03-07
+C06977,Mohammed Shetty,M,30-03-1988,mohammed.shetty595@gmail.com,8066045949,Kovai,TN,2026-03-08,None,FALSE,2026-03-08
+C06978,Rutuja Parekh,F,20-05-2003,rutuja.parekh342@gmail.com,+91 64795 15628,Surat,GJ,2026-03-08,Silver,Y,2026-03-08
+C06979,Karthik Nair,,1980-07-07,karthik.nair783@gmail.com,8502286885,Bangalore,Karnataka,2026-03-08,,No,2026-03-08
+C06980,Sayali Gokhale,,2004-06-04,sayali.gokhale103@gmail.com,7758195242,Amdavad,GJ,2026-03-08,gold ,TRUE,2026-03-08
+C06981,Isha Mehta,FEMALE,30-07-1987,isha.mehta868@hotmail.com,6500727092,PUNE,Maharashtra,2026-03-08,Silver,Yes,2026-03-08
+C06982,Shruthi Subramanian,F,31-01-2003,,6766008918,Bengaluru,KA,2026-03-08,,Y,2026-03-08
+C06983,yash deshmukh,M,,yash.deshmukh863@yahoo.co.in,8605973418,Mumbai,MAHARASHTRA,2026-03-08,None,N,2026-03-08
+C06984,Neha Bansal,f,1989-03-31,neha.bansal536@gmail.com,09456818615,Delhi,DL,2026-03-08,GOLD,Y,2026-03-08
+C06985,Arjun Sharma,Male,27-09-1971,arjun.sharma933@gmail.com,6880086794,Chandigarh,CH,2026-03-08,None,Yes,2026-03-08
+C06986,Isha Patel,F,17/08/81,isha.patel958@rediffmail.com,9434458000,Mumbai,MAHARASHTRA,2026-03-08,Plat.,N,2026-03-08
+C06196,Prasenjit Saikia,Male,1983-01-05,prasenjit.saikia27@gmail.com,8152644669,KOLKATA,West Bengal,2025-12-15,Gold,N,2026-03-08
+C06987,Priyanka Sinha,Female,22-07-1975,priyanka.sinha626@gmail.com,9252386564,Guwahati,AS,2026-03-09,,N,2026-03-09
+C06988,Sai Reddy,M,22-Mar-2000,sai.reddy172@yahoo.co.in,8563502200,BLR,Karnataka,2026-03-09,Platinum,Y,2026-03-09
+C06989,Anjali Pandey,F,23-12-1985,anjali.pandey505@outlook.com,6176752445,Chandigarh,CH,2026-03-09,,N,2026-03-09
+C06990, Varun  Sethi ,M,22-May-1983,varun.sethi634@gmail.com,9507504989,Chandigarh,CH,2026-03-09,None,TRUE,2026-03-09
+C06991,Lakshmi Hegde,F,23-04-1991,lakshmi.hegde992@gmail.com,07550709228,Coimbatore,Tamil Nadu,2026-03-09,None,0,2026-03-09
+C06992,Ritu Saxena,F,30/01/87,ritu.saxena351@gmail.com,8948186285,New Delhi,Delhi,2026-03-09,Bronze,0,2026-03-09
+C06993,Omkar Mehta,,12-09-1995,omkar.mehta725@gmail.com,6146218577,PUNE,Maharashtra,2026-03-09,Gold,Y,2026-03-09
+C06994,Kunal Joshi,M,01-05-1993,kunal.joshi960@gmail.com,09778177855,Poona,MAHARASHTRA,2026-03-09,GOLD,1,2026-03-09
+C06995,Anusha Krishnan,F,29-11-2002,anusha.krishnan240@gmail.com,08805588471,Chennai,TAMIL NADU,2026-03-09,Silver,N,2026-03-09
+C06996,Mansi Shinde,female,20/08/87,mansi.shinde461@gmail.com,+91 81175 66988,Amdavad,GJ,2026-03-09,GOLD,Y,2026-03-09
+C02890,abhishek verma,M,20-04-1996,abhishek.verma133@gmail.com,+91 97631 36976,Chandigarh,Chandigarh,2023-10-10,Gold,N,2026-03-09
+C06997,siddharth patel,M,24-May-2002,siddharth.patel796@yahoo.co.in,08907350873,Nagpur,Maharashtra,2026-03-10,,N,2026-03-10
+C06998,Aarti Sharma,Female,15-09-1989,aarti.sharma796@yahoo.co.in,6874449383,Chandigarh,CHANDIGARH,2026-03-10,Platinum,TRUE,2026-03-10
+C06999,ZOYA PAWAR,,13-01-1996,zoya.pawar508@gmail.com,6436922308,Amdavad,GJ,2026-03-10,-,1,2026-03-10
+C07000,neha verma,F,1965-07-03,neha.verma569@gmail.com,86908-74116,DELHI,DL,2026-03-10,None,Y,2026-03-10
+C07001,Kiran Krishnan,M,1995-09-09,kiran.krishnan761@gmail.com,7856444334,Coimbatore,TN,2026-03-10,,1,2026-03-10
+C07002,pooja malhotra,FEMALE,13-05-2004,pooja.malhotra799@gmail.com,+916828463222,New Delhi,DL,2026-03-10,Gold,No,2026-03-10
+C07003,Shweta Pandey,F,11-10-1964,shweta.pandey149@gmail.com,9792165290,JAIPUR,rajasthan,2026-03-10,-,No,2026-03-10
+C07004,Neha Verma,Female,21/08/1969,,8217482435,N. Delhi,DELHI,2026-03-10,None,N,2026-03-10
+C07005, Arijit  Bose ,M,22-04-1972,arijit.bose685@gmail.com,09447815679,Calcutta,West Bengal,2026-03-10,None,FALSE,2026-03-10
+C07006,Amit Mukherjee,,20-Jul-2004,amit.mukherjee418@outlook.com,+918496889416,Ranchi,jharkhand,2026-03-11,Gold,Yes,2026-03-11
+C07007,Ayesha Agarwal,F,22/04/94,ayesha.agarwal674@icloud.com,6035937872,N. Delhi,DL,2026-03-11,SILVER,No,2026-03-11
+C07008,varun malhotra,MALE,13/04/69,varun.malhotra215@outlook.com,6969252842,Jaipur,Rajasthan,2026-03-11,,Yes,2026-03-11
+C07009,Ms. Aarti Kapoor,Female,08/09/1965,aarti.kapoor559@gmail.com,733836050,Noida,Uttar Pradesh,2026-03-11,None,y,2026-03-11
+C07010,ABHISHEK VERMA,Male,2004-06-14,abhishek.verma16@gmail.com,6390252258,Jaipur,RJ,2026-03-11,-,FALSE,2026-03-11
+C07011,Tejas Jadhav,M,1977-12-17,tejas.jadhav235@gmail.com,9523580903,Surat,gujarat,2026-03-11,,Y,2026-03-11
+C07012, Haritha  Raghavan ,F,01-01-1900,,6944873425,Hyderabad,TS,2026-03-11,None,Yes,2026-03-11
+C07013,Ayesha Sharma,female,04-12-1991,ayesha.sharma565@gmail.com,+91 76779 22333,Gurugram,Haryana,2026-03-11,Gold,0,2026-03-11
+C07014,Jaspreet Tiwari,female,08-12-1999,JASPREET.TIWARI388@HOTMAIL.COM,+917269039501,Gurgaon,HR,2026-03-11,,Yes,2026-03-11
+C07015,Nisha Arora,F,17-Sep-1975,nisha.arora756@hotmail.com,8653419741,Jaipur,RAJASTHAN,2026-03-11,,Yes,2026-03-11
+C07016,Riddhi Patel,female,23-Feb-1992,riddhi.patel788@yahoo.co.in,6538847215,Amdavad,Gujarat,2026-03-11,Silver,FALSE,2026-03-11
+C07017,divya varma,f,08-02-1991,divya.varma865@gmail.com,7383451757,Coimbatore,TN,2026-03-11,gold ,Y,2026-03-11
+C07018,"Nair, Deepa",F,13-10-2005,deepa.nair432@gmail.com,6362391880,Madras,TN,2026-03-11,,N,2026-03-11
+C07019,Arjun Chauhan,M,11-01-1985,arjun.chauhan801@outlook.com,9057041147,DELHI,Delhi,2026-03-11,,Yes,2026-03-11
+C07020,Rajesh Naidu,M,17-05-2001,rajesh.naidu299@gmail.com,6168334198,Madras,Tamil Nadu,2026-03-12,Gold,0,2026-03-12
+C07021,Siddharth Pawar,M,06-12-2004,siddharth.pawar697@gmail.com,+917868211217,Indore,MP,2026-03-12,,N,2026-03-12
+C07022,Kiran Raghavan,Male,1973-11-28,kiran.raghavan767@gmail.com,+91 82728 24798,HYDERABAD,TS,2026-03-12,None,FALSE,2026-03-12
+C07023, Sneha  Shah ,Female,,sneha.shah913@gmail.com,6998233339,Indore,Madhya Pradesh,2026-03-12,,y,2026-03-12
+C07024,MANSI SHAH,Female,1999-08-22,mansi.shah614@gmail.com,08720361760,Surat,Gujarat,2026-03-12,Gold,Y,2026-03-12
+C07025,Saurabh Sharma,Male,02-11-1991,saurabh.sharma865@gmail.com,6921588125,Delhi,Delhi,2026-03-12,,1,2026-03-12
+C07026,Omkar Bhatt,Male,09-02-1985,omkar.bhatt258@gmail.com,8623374485,PUNE,Maharashtra,2026-03-12,Gold,1,2026-03-12
+C05621,Siddharth Mehta,M,,siddharth.mehta943@outlook.com,+91 96239 73635,Poona,MH,2025-09-07,Silver,1,2026-03-12
+C07027,Ms. Kavya Arora,F,29-05-1991,kavya.arora145@hotmail.com,7354379784,N. Delhi,Delhi,2026-03-13,Gold,FALSE,2026-03-13
+C07028,Arjun Varma,M,28-11-2006,,6280840616,Bengaluru,Karnataka,2026-03-13,Bronze,1,2026-03-13
+C07029,Komal Thakkar,FEMALE,,komal.thakkar434@gmail.com,7086637577,Indore,Madhya Pradesh,2026-03-13,gold ,1,2026-03-13
+C07030,Anusha Shetty,FEMALE,14-09-1964,anusha.shetty572@gmail.com,6605537983,BLR,Karnataka,2026-03-13,,Yes,2026-03-13
+C07031,Priya Raghavan,U,17-08-1991,priya.raghavan944@yahoo.co.in,8594785176,Cochin,KL,2026-03-13,None,Yes,2026-03-13
+C07032,Kavya Kapoor,F,27/11/87,kavya.kapoor694@gmail.com,+91 74433 82194,Noida,Uttar Pradesh,2026-03-13,,Y,2026-03-13
+C07033,Anusha Nair,F,05-01-1999,anusha.nair554@hotmail.com,9417046498,Bengaluru,Karnataka,2026-03-13,Silver,1,2026-03-13
+C07034,Arun Shetty,M,06-07-2006,arun.shetty165@gmail.com,8747776799,BLR,Karnataka,2026-03-13,,N,2026-03-13
+C07035,Rajib Sinha,M,19-10-1985,rajib.sinha800@gmail.com,7234521984,Calcutta,West Bengal,2026-03-13,Bronze,No,2026-03-13
+C07036,Ritu Arora,F,09-08-2001,ritu.arora974@gmail.com,+919227175935,Delhi,Delhi,2026-03-13,,No,2026-03-13
+C07037,Varun Kapoor,M,19-12-1974,varun.kapoor158@rediffmail.com,+91 86168 39282,Chandigarh,Chandigarh,2026-03-13,Silver,No,2026-03-13
+C05535,Sayali Mehta,F,28-11-1987,sayali.mehta763@gmail.com,8985623230,MUMBAI,Maharashtra,2025-08-20,Silver,Y,2026-03-13
+C07038,Amit Chauhan,Male,1983-09-06,amit.chauhan291@hotmail.com,+918189095838,New Delhi,DELHI,2026-03-14,Silver,Yes,2026-03-14
+C07039,kavya sharma,Female,06-12-1987,kavya.sharma996@gmail.com,9973981110,Delhi,DL,2026-03-14,,0,2026-03-14
+C07040, Riddhi  Parekh ,F,01-01-1900,riddhi.parekh413@gmail.com,92550-03552,MUMBAI,Maharashtra,2026-03-14,Silver,TRUE,2026-03-14
+C07041,Shruti Pawar,Female,08/01/1985,shruti.pawar769@gmail.com,9109531370,Surat,gujarat,2026-03-14,SILVER,,2026-03-14
+C07042,Mansi Jadhav,Female,1986-10-17,mansi.jadhav189@yahoo.co.in,07701516574,Surat,GUJARAT,2026-03-14,,Y,2026-03-14
+C07043,Sneha Kulkarni,Female,13-10-1971,sneha.kulkarni38@gmail.com,9972249346,MUMBAI,MAHARASHTRA,2026-03-14,-,FALSE,2026-03-14
+C07044,Ms. Sayali Parekh,F,1964-04-12,sayali.parekh368@icloud.com,7819502479,Surat,Gujarat,2026-03-14,,1,2026-03-14
+C07045,Haritha Naidu,Female,17-09-1996,haritha.naidu986@gmail.com,6373596734,Bangalore,KA,2026-03-14,Platinum,,2026-03-14
+C07046,Revathi Hegde,F,1984-09-22,revathi.hegde826@hotmail.com,6503758232,Cochin,Kerala,2026-03-15,None,Yes,2026-03-15
+C07047,Ms. Ritu Kapoor,Female,1983-10-09,ritu.kapoor884@gmail.com,6019659254,NOIDA,Uttar Pradesh,2026-03-15,Gold,No,2026-03-15
+C07048,Ms. Anjali Verma,F,02/12/1978,anjali.verma360@outlook.com,8205323764,Lucknow,Uttar Pradesh,2026-03-15,,No,2026-03-15
+C07049,Vikas Jain,male,19-10-1969,vikas.jain67@rediffmail.com,74134-61355,Chandigarh,Chandigarh,2026-03-15,Bronze,No,2026-03-15
+C07050,Kavya Saxena,F,30-Mar-1986,kavya.saxena931@gmail.com,06817462118,Gurugram,Haryana,2026-03-15,,No,2026-03-15
+C07051,Manas Bose,Male,19-Feb-1992,manas.bose408@gmail.com,+91 82037 18395,Guwahati,Assam,2026-03-15,Gold,N,2026-03-15
+C07052,riya ghosh,F,1997-02-13,riya.ghosh906@gmail.com ,8718708751,KOLKATA,WB,2026-03-15,-,Y,2026-03-15
+C07053,Anusha Naidu,F,15/10/1990,anusha.naidu157@gmail.com,9498978684,Bengaluru,Karnataka,2026-03-15,,Yes,2026-03-15
+C07054,Pranab Sinha,Male,1966-05-30,pranab.sinha117@gmail.com,9443964446,BBSR,OD,2026-03-15,Gold,Y,2026-03-15
+C07055,Tejas Parekh,Male,23-10-1978,tejas.parekh103@outlook.com,6419727178,Nagpur,Maharashtra,2026-03-16,None,N,2026-03-16
+C07056,Priya Pillai,f,26-09-2001,priya.pillai768@gmail.com,+916862054564,Mysore,Karnataka,2026-03-16,,Yes,2026-03-16
+C07057,krupa desai,F,23-Mar-1998,krupa.desai210@icloud.com,72991-02234,Indore,Madhya Pradesh,2026-03-16,Gold,Y,2026-03-16
+C07058,Deepak Malhotra,male,30-Mar-1979,deepak.malhotra730@gmail.com,+91 91594 71258,Chandigarh,CH,2026-03-16,-,Y,2026-03-16
+C07059,"Menon, Haritha",,25-12-1966,haritha.menon802@icloud.com,7100869165,Chennai,TN,2026-03-16,None,No,2026-03-16
+C07060,Siddharth Pawar,M,03/06/1989,siddharth.pawar402@yahoo.co.in,9051941022,MUMBAI,Maharashtra,2026-03-16,Gold,Yes,2026-03-16
+C07061,Aditya Patel,Male,2001-03-14,aditya.patel482@rediffmail.com,8059301648,Poona,Maharashtra,2026-03-16,,TRUE,2026-03-16
+C07062,Nandini Raghavan,F,1986-07-20,nandini.raghavan798@rediffmail.com,08564414239,Bangalore,Karnataka,2026-03-16,None,Yes,2026-03-16
+C07063,Ms. Kavitha Raghavan,Female,1970-07-30,kavitha.raghavan114@outlook.com,09008607131,Chennai,TN,2026-03-16,Silver,N,2026-03-16
+C07064,Naveen Shetty,M,07/02/1977,naveen.shetty365@yahoo.co.in,804621254,CHENNAI,Tamil Nadu,2026-03-16,Silver,Yes,2026-03-16
+C07065,Krupa Bhatt,F,25-05-2001,KRUPA.BHATT331@GMAIL.COM,8800853577,Bombay,MH,2026-03-16,Silver,No,2026-03-16
+C07066,Ritesh Mahato,M,03-04-1968,ritesh.mahato317@icloud.com,+91 87694 38619,Bhubaneswar,OD,2026-03-16,,Yes,2026-03-16
+C07067,Hardik Thakkar,Male,31-05-1989,hardik.thakkar425@gmail.com,9388109190,Indore,Madhya Pradesh,2026-03-16,Silver,Y,2026-03-16
+C07068,deepak pandey,,1985-11-17,deepak.pandey785@yahoo.co.in,8194197548,N. Delhi,DL,2026-03-16,None,N,2026-03-16
+C07069,Ankit Malhotra,M,1967-09-20,ankit.malhotra442@outlook.com,8449130841,JAIPUR,Rajasthan,2026-03-17,gold ,Y,2026-03-17
+C07070,Karthik Raghavan,M,15-Jul-2000,,7665366129,Bengaluru,Karnataka,2026-03-17,,0,2026-03-17
+C07071, Harish  Nair ,MALE,30/10/05,harish.nair790@gmail.com,7345555137,HYDERABAD,TS,2026-03-17,None,FALSE,2026-03-17
+C07072,Suresh Raghavan,male,26/10/1966,suresh.raghavan120@gmail.com,+918884279978,BLR,Karnataka,2026-03-17,gold ,0,2026-03-17
+C07073,Divya Hegde,,24-03-1974,divya.hegde937@gmail.com,6924985864,Mysuru,Karnataka,2026-03-17,None,N,2026-03-17
+C07074, Neha  Tiwari ,Other,22/12/1969,neha.tiwari814@hotmail.com,+91 96673 69726,Noida,Uttar Pradesh,2026-03-17,,Yes,2026-03-17
+C07075,Venkatesh Nair,m,22-04-1977,VENKATESH.NAIR956@GMAIL.COM,+916339603350,bangalore,KA,2026-03-17,None,N,2026-03-17
+C07076,Ayesha Agarwal,female,27-09-2003,AYESHA.AGARWAL738@OUTLOOK.COM,+919909132196,JAIPUR,RAJASTHAN,2026-03-17,Gold,Y,2026-03-17
+C05658,Rahul Saxena,M,03/04/02,RAHUL.SAXENA318@GMAIL.COM,7845001436,N. Delhi,DL,2025-09-14,Silver,No,2026-03-17
+C07077,Naveen Varma,Male,06-12-1972,naveen.varma965@rediffmail.com ,+91 95827 91075,Kovai,Tamil Nadu,2026-03-18,Silver,Yes,2026-03-18
+C07078,Tejas Kulkarni,,26-04-1966,tejas.kulkarni712@hotmail.com,+917595559102,Bombay,Maharashtra,2026-03-18,Silver,Y,2026-03-18
+C07079,kavya arora,Prefer not to say,1988-06-28,KAVYA.ARORA590@GMAIL.COM,+91 99255 71507,Chandigarh,Chandigarh,2026-03-18,silver,Y,2026-03-18
+C07080,Shruthi Kumar,F,28-04-1969,shruthi.kumar37@hotmail.com,9577842486,Madras,Tamil Nadu,2026-03-18,Platinum,Y,2026-03-18
+C07081,Sneha Shetty,Female,13/03/1993,sneha.shetty230@gmail.com,9220582006,Hyderabad,Telangana,2026-03-18,None,Yes,2026-03-18
+C07082,BARNALI SAIKIA,female,05-02-1963,barnali.saikia390@gmail.com,+916370413917,Kolkata,WB,2026-03-18,Gold,N,2026-03-18
+C07083,VIGNESH IYER,Male,1983-06-06,vignesh.iyer67@gmail.com ,+919364415893,Bangalore,Karnataka,2026-03-18,SILVER,TRUE,2026-03-18
+C07084,Moumita Patnaik,F,1965-01-17,MOUMITA.PATNAIK834@GMAIL.COM,8270388543,Kolkata,West Bengal,2026-03-18,,Yes,2026-03-18
+C07085,Tanushree Sinha,Female,24/07/63,tanushree.sinha638@outlook.com,6577486636,KOLKATA,West Bengal,2026-03-19,Silver,1,2026-03-19
+C07086,Imran Yadav,Male,13-10-1979,imran.yadav799@outlook.com,6895024665,NOIDA,uttar pradesh,2026-03-19,Bronze,N,2026-03-19
+C07087,Yash Shinde,Male,06-Jan-1967,yash.shinde726@gmail.com,66528-64917,Ahmedabad,Gujarat,2026-03-19,Gold,1,2026-03-19
+C07088,Fathima Krishnan,female,31-12-1977,fathima.krishnan509@gmail.com,99621-58974,Cochin,KL,2026-03-19,Gold,Yes,2026-03-19
+C07089,Saurabh Khan,Male,06-09-2002,SAURABH.KHAN268@GMAIL.COM,6754941645,NOIDA,Uttar Pradesh,2026-03-19,None,N,2026-03-19
+C07090,Mr. Harsh Joshi,M,01-01-1900,harsh.joshi144@yahoo.co.in,6664083317,Bombay,MAHARASHTRA,2026-03-19,Silver,N,2026-03-19
+C00603,Simran Kapoor,F,10-08-1999,simran.kapoor138@outlook.com,+916664550683,JAIPUR,Rajasthan,2021-01-16,Silver,TRUE,2026-03-19
+C01811,"Verma, Harpreet",MALE,1977-11-25,harpreet.verma455@yahoo.co.in,8964939509,Chandigarh,Chandigarh,2022-08-31,Silver,N,2026-03-19
+C07091,Parth Patel,M,1985-05-02,parth.patel340@yahoo.co.in,8363504907,Bombay,Maharashtra,2026-03-20,Silver,1,2026-03-20
+C07092,Sai Subramanian,male,1987-06-30,sai.subramanian176@gmail.com,+918491288227,Mysore,KA,2026-03-20,Silver,Y,2026-03-20
+C07093,Mr. Hardik Mehta,M,01-04-2004,hardik.mehta238@gmail.com,8291959174,Poona,Maharashtra,2026-03-20,Gold,1,2026-03-20
+C07094,Kavya Yadav,female,06-Jul-1996,kavya.yadav359@gmail.com,+91 99410 39041,DELHI,Delhi,2026-03-20,-,Y,2026-03-20
+C07095,DEEPA PILLAI,Female,28-01-1989,deepa.pillai150@gmail.com,8525193415,bangalore,Karnataka,2026-03-20,SILVER,Y,2026-03-20
+C07096,NANDINI RAGHAVAN,FEMALE,08/09/1973,nandini.raghavan235@icloud.com,8449450963,Kochi,Kerala,2026-03-20,,TRUE,2026-03-20
+C07097,Debashis Prasad,Male,27-05-1970,debashis.prasad322@gmail.com,9744526959,Kolkata,West Bengal,2026-03-20,None,N,2026-03-20
+C07098, Rimi  Mahato ,Female,17-07-1998,rimi.mahato470@gmail.com,8483802854,Calcutta,West Bengal,2026-03-20,Silver,TRUE,2026-03-20
+C07099,arjun hegde,U,15-02-2000,arjun.hegde834@gmail.com,9483237395,CHENNAI,Tamil Nadu,2026-03-20,,No,2026-03-20
+C07100,Meera Chandran,,11/04/1971,meera.chandran924@gmail.com,9535012009,CHENNAI,TN,2026-03-20,None,Y,2026-03-20
+C07101,Fathima Gowda,F,17-12-1994,,+91 91460 60474,bangalore,Karnataka,2026-03-20,,Yes,2026-03-20
+C07102,rajib patnaik,MALE,2004-11-06,rajib.patnaik143@outlook.com,6533249754,Ranchi,Jharkhand,2026-03-20,SILVER,TRUE,2026-03-20
+C07103,Deepa Hegde,Female,27-Apr-1985,deepa.hegde104@gmail.com,7699867605,Bengaluru,Karnataka,2026-03-20,,,2026-03-20
+C07104,RUTUJA SHAH,F,1989-01-13,RUTUJA.SHAH650@GMAIL.COM,+91 73955 55394,Indore,Madhya Pradesh,2026-03-21,-,No,2026-03-21
+C07105, Meera  Nair ,F,08-08-1979,meera.nair887@gmail.com,7673887040,bangalore,Karnataka,2026-03-21,None,1,2026-03-21
+C07106,Faisal Shah,M,23-02-1966,faisal.shah42@gmail.com,9920534592,MUMBAI,Maharashtra,2026-03-21,GOLD,Y,2026-03-21
+C07107,Naveen Rao,M,21-Feb-1986,naveen.rao114@gmail.com,7526708288,Bengaluru,Karnataka,2026-03-21,None,TRUE,2026-03-21
+C07108,Mohit Mishra,,1964-10-22,mohit.mishra232@outlook.com,+918245272720,JAIPUR,Rajasthan,2026-03-21,-,N,2026-03-21
+C07109,Priya Chauhan,F,10-03-1982,priya.chauhan50@hotmail.com,968897575,JAIPUR,Rajasthan,2026-03-21,,Yes,2026-03-21
+C07110,aniket jadhav,M,1962-09-29,aniket.jadhav887@gmail.com,9862588740,Bombay,MH,2026-03-22,None,Yes,2026-03-22
+C07111,Komal Bhatt,F,22/10/1969,komal.bhatt921@gmail.com,+91 90036 45079,Nagpur,MH,2026-03-22,Bronze,Y,2026-03-22
+C07112, Divya  Reddy ,F,1990-06-29,DIVYA.REDDY525@YAHOO.CO.IN,9310519112,Kovai,Tamil Nadu,2026-03-22,Silver,N,2026-03-22
+C07113,Bikash Sen,M,1995-09-20,BIKASH.SEN705@GMAIL.COM,+917318929355,Bhubaneswar,Odisha,2026-03-22,Silver,Y,2026-03-22
+C07114,Manish Jain,male,1999-07-13,manish.jain62@gmail.com,8813485314,DELHI,Delhi,2026-03-22,Platinum,1,2026-03-22
+C07115,Pratik Mehta,male,20-11-1982,pratik.mehta684@gmail.com,9046308941,Poona,MAHARASHTRA,2026-03-22,Silver,TRUE,2026-03-22
+C07116,jaspreet verma,FEMALE,04/05/2001,jaspreet.verma130@yahoo.co.in,9554301043,Jaipur,Rajasthan,2026-03-22,SILVER,TRUE,2026-03-22
+C07117,Subhash Roy,Male,25-11-1962,subhash.roy743@outlook.com,+91 66603 67300,Calcutta,West Bengal,2026-03-22,Plat.,N,2026-03-22
+C07118,Lakshmi Varma,Female,13-08-2003,lakshmi.varma878@gmail.com,6095429577,Cochin,KL,2026-03-22,Silver,No,2026-03-22
+C07119,Kiran Subramanian,Male,29-07-2006,kiran.subramanian423@gmail.com,7290925470,Bengaluru,Karnataka,2026-03-22,Silver,y,2026-03-22
+C07120,Priyanka Dutta,F,05-02-2004,priyanka.dutta718@gmail.com,8118387852,Ranchi,Jharkhand,2026-03-22,,Y,2026-03-22
+C07121,Simran Arora,F,02-02-1989,simran.arora793@gmail.com,9754916259,Jaipur,Rajasthan,2026-03-22,SILVER,Y,2026-03-22
+C07122,HEENA DESAI,female,19-06-1988,HEENA.DESAI120@HOTMAIL.COM,7750804137,PUNE,MH,2026-03-22,Gold,y,2026-03-22
+C07123,AARTI SHARMA,female,03-07-1965,aarti.sharma669@outlook.com,+91 63371 21209,Noida,Uttar Pradesh,2026-03-23,Silver,Y,2026-03-23
+C07124,Rimi Mohanty,Female,24-09-1972,rimi.mohanty10@yahoo.co.in,08715998866,Calcutta,West Bengal,2026-03-23,Silver,Yes,2026-03-23
+C07125,Ms. Priyanka Sen,FEMALE,25-02-1973,,8572489826,Guwahati,AS,2026-03-23,silver,Y,2026-03-23
+C07126,Ayesha Malhotra,F,08-07-1986,ayesha.malhotra877@outlook.com,7265452998,Lko,Uttar Pradesh,2026-03-23,None,TRUE,2026-03-23
+C07127, Deepak  Mishra ,M,22/02/67,deepak.mishra661@yahoo.co.in,06066344661,Gurgaon,Haryana,2026-03-23,Silver,0,2026-03-23
+C07128,priya reddy,f,2006-06-23,priya.reddy300@outlook.com,9653003428,Hyd,telangana,2026-03-23,Silver,N,2026-03-23
+C07129,Mr. Karthik Pillai,M,23-05-1980,karthik.pillai107@gmail.com,8469573337,BLR,KA,2026-03-23,Gold,Yes,2026-03-23
+C07130,Mansi Desai,f,28-Feb-2003,mansi.desai153@gmail.com,8308804594,AHMEDABAD,Gujarat,2026-03-23,Silver,1,2026-03-23
+C07131,SWATHI NAIDU,Other,06-03-1973,swathi.naidu735@gmail.com,7381610582,Kovai,TN,2026-03-23,,Yes,2026-03-23
+C07132,Tanvi Agarwal,F,06-01-1996,tanvi.agarwal806@outlook.com,7197341412,Lko,UTTAR PRADESH,2026-03-23,None,FALSE,2026-03-23
+C07133, Suresh  Gowda ,,07/10/81,suresh.gowda12@outlook.com,+91 84833 34101,Cochin,Kerala,2026-03-23,GOLD,Y,2026-03-23
+C07134,Prasenjit Sen,Male,1995-08-14,prasenjit.sen306@icloud.com,6225412070,BBSR,odisha,2026-03-23,GOLD,FALSE,2026-03-23
+C07135,Gurpreet Saxena,Male,05-03-1985,gurpreet.saxena963@yahoo.co.in,7734559742,Delhi,Delhi,2026-03-23,Gold,FALSE,2026-03-23
+C07136,Faisal Gokhale,M,1983-07-02,faisal.gokhale186@gmail.com,+91 77566 00915,Indore,Madhya Pradesh,2026-03-23,Gold,Yes,2026-03-23
+C03384,Swathi Menon,F,,swathi.menon993@gmail.com,8335482076,Mysuru,Karnataka,2024-03-16,Silver,N,2026-03-23
+C07137,Pooja Jadhav,FEMALE,16/01/96,pooja.jadhav905@gmail.com,7699582674,Mumbai,Maharashtra,2026-03-24,SILVER,Y,2026-03-24
+C07138,"Varma, Divya",Female,2031-05-01,divya.varma95@hotmail.com,8846803985,Madras,Tamil Nadu,2026-03-24,Silver,Y,2026-03-24
+C07139,Priya Reddy,,21-08-1976,priya.reddy220@gmail.com,6151868171,Hyd,telangana,2026-03-24,Silver,Y,2026-03-24
+C07140,PRIYA PANDEY,f,25/05/77,priya.pandey451@yahoo.co.in,+919731922873,Lucknow,Uttar Pradesh,2026-03-24,Silver,Yes,2026-03-24
+C07141,Swathi Naidu,F,16-09-1992,swathi.naidu8@gmail.com,8865193790,Kochi,Kerala,2026-03-24,Gold,0,2026-03-24
+C07142, Anusha  Raghavan ,F,15-08-1999,ANUSHA.RAGHAVAN385@ICLOUD.COM,6299302850,Hyd,Telangana,2026-03-24,,TRUE,2026-03-24
+C07143,Rohit Khan,,1976-05-16,rohit.khan96@gmail.com,6070188572,Gurgaon,Haryana,2026-03-24,Silver,No,2026-03-24
+C07144,Mohit Gupta,MALE,30-09-2006,mohit.gupta233@rediffmail.com,9136455057,DELHI,Delhi,2026-03-25,Gold,TRUE,2026-03-25
+C07145,PRATIK THAKKAR,M,1991-03-02,pratik.thakkar231@gmail.com,08023035511,Poona,Maharashtra,2026-03-25,Silver,0,2026-03-25
+C07146,Karan Sethi,M,25-Aug-1988,KARAN.SETHI552@GMAIL.COM,+91 69063 35558,Gurugram,Haryana,2026-03-25,silver,TRUE,2026-03-25
+C07147,Naveen Shetty,Male,25/12/1998,naveen.shetty728@gmail.com,7854454889,Madras,Tamil Nadu,2026-03-25,,N,2026-03-25
+C07148,Rutuja Desai,f,27/07/05,RUTUJA.DESAI912@YAHOO.CO.IN,8169499256,Mumbai,Maharashtra,2026-03-25,PLATINUM,Y,2026-03-25
+C07149,Zoya Parekh,U,02-01-1986,zoya.parekh286@gmail.com,7307484709,Surat,Gujarat,2026-03-25,,Y,2026-03-25
+C07150,pooja malhotra,Female,05-04-1979,pooja.malhotra824@hotmail.com,9809032153,GURGAON,Haryana,2026-03-25,,Yes,2026-03-25
+C03951, Rohan  Patel ,Male,25-01-1972,rohan.patel901@gmail.com,8693908180,Mumbai,MH,2024-08-11,SILVER,0,2026-03-27
+C05574,Rutuja Jadhav,F,13/07/98,rutuja.jadhav533@yahoo.co.in,+916724178895,Nagpur,MH,2025-08-29,Silver,Yes,2026-03-28
+C05640,MOUMITA SINHA,F,2005-08-23,moumita.sinha261@gmail.com,79773-20059,Ranchi,Jharkhand,2025-09-11,Platinum,Yes,2026-03-28
+C01523,Prachi Gokhale,Female,1996-04-30,prachi.gokhale37@hotmail.com,+918117395095,Nagpur,Maharashtra,2022-05-05,Gold,Yes,2026-03-30

@@ -1,0 +1,18 @@
+store_code,store_name,city,state,region,store_type,opened_on
+N-DEL-01,KartNova Connaught Place,N. Delhi,Delhi,N,Flagship,2019-08-15
+N-GGN-02,KartNova Cyber Hub,Gurugram,Haryana,North,Express,01/03/2021
+N-JAI-03,KartNova MI Road,Jaipur,Rajasthan,North,Express,10/11/2022
+N-ONL-00,North Online Fulfilment Centre,N. Delhi,Delhi,North,Online FC,01/01/2019
+S-BLR-01,KartNova Indiranagar,Bangalore,Karnataka,S,Flagship,2018-06-01
+S-CHE-02,KartNova T. Nagar,CHENNAI,Tamil Nadu,South,Express,2020-01-20
+S-HYD-03,KartNova Banjara Hills,Hyderabad,Telangana,south,Express,2021-09-05
+S-ONL-00,South Online Fulfilment Centre,Bengaluru,Karnataka,south,Online FC,01/01/2018
+E-KOL-01,KartNova Park Street,Calcutta,West Bengal,East,Flagship,2020-10-02
+E-BBS-02,KartNova Saheed Nagar,BBSR,Odisha,East,Express,14/04/2023
+E-PAT-03,KartNova Boring Road,PATNA,Bihar,East,Express,26/01/2024
+E-ONL-00,East Online Fulfilment Centre,KOLKATA,West Bengal,east,Online FC,01/01/2020
+W-MUM-01,KartNova Bandra West,Mumbai,Maharashtra,West,Flagship,2018-12-01
+W-PUN-02 ,KartNova Koregaon Park,Pune,Maharashtra,West,Express,14/02/2020
+W-AHM-03,KartNova CG Road,Amdavad,Gujarat,west,Express,01/05/2022
+W-ONL-00,West Online Fulfilment Centre,Mumbai,Maharashtra,West,Online FC,2018-01-01
+QA-TEST,QA Test Store (do not use),Bengaluru,Karnataka,Test,Test,01/01/2025

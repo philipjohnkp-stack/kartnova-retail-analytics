@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KartNova Retail Analytics – 4-Day Data Bootcamp Capstone (MySQL · Excel · GitHub Copilot · GitHub)</title>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --ink:#0F172A; --ink2:#1E293B; --muted:#64748B; --line:#E2E8F0; --bg:#F8FAFC; --card:#fff;
+  --teal:#14B8A6; --violet:#8B5CF6; --amber:#F59E0B; --rose:#F43F5E; --green:#22C55E; --blue:#3B82F6;
+  --mysql:#00758F; --excel:#217346; --gh:#24292F; --copilot:#8957E5; --py:#3776AB;
+  --radius:14px; --shadow:0 8px 28px rgba(15,23,42,.08);
+  --mono:"Cascadia Code","Consolas","SFMono-Regular",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg)}
+a{color:#0D9488}
+code{font-family:var(--mono);font-size:.88em;background:#EEF2F7;padding:1px 6px;border-radius:5px}
+b,strong{font-weight:650}
+#scrollbar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--violet),var(--amber));z-index:70}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;color:#E2E8F0;background:radial-gradient(1200px 600px at 10% -10%,#1E3A8A55,transparent),radial-gradient(900px 500px at 100% 0%,#7C3AED44,transparent),#0B1120;padding:54px 20px 50px}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.08) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 30%,#000 40%,transparent 75%);animation:gridMove 30s linear infinite}
+@keyframes gridMove{to{background-position:44px 44px,44px 44px}}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;animation:float 14s ease-in-out infinite}
+.orb.o1{width:320px;height:320px;background:#14B8A6;top:-100px;right:8%}
+.orb.o2{width:260px;height:260px;background:#8B5CF6;bottom:-120px;left:-40px;animation-delay:-5s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,-18px) scale(1.06)}}
+.hero-inner{position:relative;z-index:1;max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#5EEAD4;background:rgba(20,184,166,.12);border:1px solid rgba(94,234,212,.35);padding:5px 12px;border-radius:999px}
+.tag .dot{width:8px;height:8px;border-radius:50%;background:#2DD4BF;box-shadow:0 0 0 0 rgba(45,212,191,.7);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+.hero h1{font-size:clamp(30px,4.4vw,50px);line-height:1.08;margin:16px 0 12px;color:#fff;letter-spacing:-.02em}
+.hero h1 .grad{background:linear-gradient(90deg,#5EEAD4,#A78BFA,#FBBF24);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.hero p.lead{font-size:17px;color:#CBD5E1;margin:0 0 18px;max-width:620px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tool{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:6px 12px;border-radius:9px;color:#fff;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);transition:transform .2s,background .2s}
+.tool:hover{transform:translateY(-2px);background:rgba(255,255,255,.12)}
+.tool i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-size:14px;font-weight:650;padding:10px 16px;border-radius:10px;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.btn.primary{background:linear-gradient(135deg,#14B8A6,#0EA5E9);color:#fff}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:6px 11px;font-size:13px}
+.load-up{opacity:0;transform:translateY(16px);animation:loadUp .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes loadUp{to{opacity:1;transform:none}}
+
+.term{background:#0F172A;border:1px solid #334155;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden;font-family:var(--mono);font-size:13px}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 12px;background:#111827;border-bottom:1px solid #1F2937}
+.term-bar i{width:11px;height:11px;border-radius:50%}
+.term-bar span{margin-left:8px;color:#94A3B8;font-size:12px}
+.term-body{padding:14px 16px;min-height:270px;color:#E2E8F0;white-space:pre-wrap;line-height:1.55}
+.term-body .p{color:#5EEAD4}.term-body .c{color:#94A3B8}.term-body .ok{color:#4ADE80}.term-body .w{color:#FBBF24}
+.cursor{display:inline-block;width:8px;height:15px;background:#5EEAD4;vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;max-width:1160px;margin:34px auto 0;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;color:#fff;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:#94A3B8}
+
+/* ---------- nav ---------- */
+nav.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top .wrap{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:0 12px}
+nav.top ul{list-style:none;margin:0;padding:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.top ul::-webkit-scrollbar{display:none}
+nav.top a{display:block;white-space:nowrap;padding:14px 9px;font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;position:relative}
+nav.top a::after{content:"";position:absolute;left:9px;right:9px;bottom:8px;height:2px;background:var(--teal);transform:scaleX(0);transition:transform .3s}
+nav.top a.active,nav.top a:hover{color:var(--ink)}
+nav.top a.active::after{transform:scaleX(1)}
+.nav-prog{flex:none;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);font-weight:600}
+.mini-ring{width:30px;height:30px}
+.mini-ring circle{fill:none;stroke-width:4}
+.mini-ring .bg{stroke:#E2E8F0}.mini-ring .fg{stroke:var(--teal);stroke-linecap:round;stroke-dasharray:81.7;stroke-dashoffset:81.7;transition:stroke-dashoffset .8s;transform:rotate(-90deg);transform-origin:50% 50%}
+
+/* ---------- sections ---------- */
+main{padding-bottom:30px}
+.section{max-width:1160px;margin:0 auto;padding:54px 20px 8px}
+.section h2{display:flex;align-items:center;gap:12px;font-size:28px;margin:0 0 6px;letter-spacing:-.01em;flex-wrap:wrap}
+.section h2 .num{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--ink2),#334155);color:#5EEAD4;font-size:16px;font-family:var(--mono);display:grid;place-items:center}
+.section .lead{color:var(--muted);margin:0 0 22px;max-width:860px}
+h3.sub{font-size:19px;margin:28px 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card h3{margin:0 0 8px;font-size:18px}
+.grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+.g-kit{grid-template-columns:1.35fr .65fr}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.p-mysql{background:var(--mysql)}.p-excel{background:var(--excel)}.p-gh{background:var(--gh)}.p-copilot{background:var(--copilot)}.p-py{background:var(--py)}.p-docs{background:#64748B}
+.note{font-size:14px;color:var(--muted)}
+.callout{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border-radius:12px;border:1px solid #FDE68A;background:#FFFBEB;font-size:15px;margin:14px 0}
+.callout.info{border-color:#BFDBFE;background:#EFF6FF}
+.callout.ok{border-color:#BBF7D0;background:#F0FDF4}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- brief ---------- */
+.mail{overflow:hidden;padding:0}
+.mail-head{padding:14px 18px;border-bottom:1px solid var(--line);background:#F8FAFC;font-size:14px}
+.mail-head b{display:block;font-size:16px}
+.mail-body{padding:16px 18px;font-size:15px}
+.mail-body ol{margin:8px 0;padding-left:22px}
+.people{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.person{text-align:center;padding:14px 8px}
+.avatar{width:52px;height:52px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px}
+.person b{display:block;font-size:14px}.person span{font-size:12.5px;color:var(--muted)}
+
+/* ---------- checklists ---------- */
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+.checklist li:first-child{border-top:0}
+.chk{position:relative;flex:none;width:22px;height:22px;margin-top:2px;cursor:pointer}
+.chk input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chk .box{position:absolute;inset:0;border:2px solid #94A3B8;border-radius:6px;background:#fff;display:grid;place-items:center;pointer-events:none;transition:background .2s,border-color .2s,transform .2s}
+.chk svg{width:14px;height:14px}
+.chk path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s}
+.chk input:checked + .box{background:var(--teal);border-color:var(--teal);animation:pop .3s}
+.chk input:checked + .box path{stroke-dashoffset:0}
+.chk input:focus-visible + .box{outline:2px solid var(--violet);outline-offset:2px}
+@keyframes pop{50%{transform:scale(1.2)}}
+.checklist li.done .t{color:#94A3B8;text-decoration:line-through}
+.checklist .t{flex:1}
+.checklist .t small{display:block;color:var(--muted);font-size:13px}
+.verify{font-family:var(--mono);font-size:12.5px;background:#0F172A;color:#A5F3FC;padding:2px 8px;border-radius:6px;white-space:nowrap}
+
+/* ---------- folder tree ---------- */
+.tree{font-family:var(--mono);font-size:13.5px;padding:16px 18px}
+.tree ul{list-style:none;margin:0;padding-left:20px;border-left:1px dashed #CBD5E1}
+.tree>ul{padding-left:0;border-left:0}
+.tree li{margin:2px 0}
+.node{display:flex;gap:8px;align-items:baseline;padding:3px 6px;border-radius:7px;cursor:default}
+.node:hover{background:#F1F5F9}
+.node.dir{cursor:pointer;font-weight:700}
+.node .ic{width:18px;text-align:center}
+.node .chev{display:inline-block;transition:transform .25s;color:#94A3B8;width:10px}
+.dir-li.closed>.node .chev{transform:rotate(-90deg)}
+.kids{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s ease}
+.dir-li.closed>.kids{grid-template-rows:0fr}
+.kids>ul{overflow:hidden}
+.node .desc{font-family:"Segoe UI",system-ui,sans-serif;font-weight:400;font-size:13px;color:var(--muted);margin-left:auto;padding-left:14px;text-align:right}
+.node a{color:inherit;text-decoration:none;border-bottom:1px dotted #94A3B8}
+.node a:hover{color:#0D9488}
+
+/* ---------- raw data ---------- */
+.src{display:flex;flex-direction:column;gap:8px;transition:transform .25s,box-shadow .25s}
+.src:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(15,23,42,.12)}
+.src .top{display:flex;align-items:center;gap:10px}
+.src .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:21px;background:#F1F5F9}
+.src h4{margin:0;font-size:16px}
+.src .meta{display:flex;flex-wrap:wrap;gap:6px}
+.src .meta span{font-size:12px;font-family:var(--mono);background:#F1F5F9;border-radius:6px;padding:1px 7px}
+.src .big{font-size:24px;font-weight:750;font-variant-numeric:tabular-nums}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px}
+table.t th{background:#F1F5F9;text-align:left;padding:9px 10px;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--line)}
+table.t td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t tr:hover td{background:#FAFCFF}
+.tscroll{overflow-x:auto}
+.rawclean{font-family:var(--mono);font-size:13px}
+.rawclean td{white-space:nowrap;transition:background .4s,color .4s}
+.rawclean td.bad{background:#FFE4E6;color:#9F1239}
+.rawclean td.fixed{background:#DCFCE7;color:#14532D;animation:flipIn .5s ease}
+@keyframes flipIn{0%{transform:rotateX(90deg)}100%{transform:none}}
+.bingo{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.bcell{position:relative;min-height:84px;padding:10px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;transition:transform .2s,background .3s,color .3s,box-shadow .2s;user-select:none}
+.bcell:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.bcell .n{position:absolute;top:6px;left:8px;font-size:11px;color:#94A3B8;font-family:var(--mono)}
+.bcell.on{background:linear-gradient(135deg,#14B8A6,#0EA5E9);color:#fff;border-color:transparent;animation:stamp .45s ease}
+.bcell.on .n{color:#CCFBF1}
+@keyframes stamp{0%{transform:scale(.85) rotate(-3deg)}60%{transform:scale(1.07) rotate(1deg)}100%{transform:none}}
+.bingo-bar{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-weight:600}
+.bar{flex:1;height:10px;border-radius:999px;background:#E2E8F0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--violet));border-radius:999px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+
+/* ---------- day plan ---------- */
+.days-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.dtab{flex:1 1 200px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden}
+.dtab:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.dtab b{display:block;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.dtab span{display:block;font-weight:700;font-size:16px}
+.dtab .dp{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--c);transition:width .6s}
+.dtab.on{border-color:var(--c);box-shadow:0 10px 26px rgba(15,23,42,.1)}
+.dtab.on::before{content:"";position:absolute;inset:0;background:var(--c);opacity:.07}
+.day-panel{animation:panelIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px)}}
+.day-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.day-head h3{margin:0;font-size:22px}
+.day-head .goal{color:var(--muted);flex:1 1 300px}
+.sched{position:relative;padding-left:22px}
+.sched::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--c),#E2E8F0)}
+.slot{position:relative;padding:8px 0 12px}
+.slot::before{content:"";position:absolute;left:-21px;top:14px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--c)}
+.slot .time{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.slot .what{font-weight:650}
+.slot .how{font-size:14px;color:#475569}
+.dod{border-left:4px solid var(--c);background:#F8FAFC}
+.dod ul{margin:6px 0 0;padding-left:20px;font-size:14.5px}
+.commit{font-family:var(--mono);font-size:13px;background:#0F172A;color:#E2E8F0;border-radius:10px;padding:10px 12px;margin-top:10px}
+.commit .p{color:#5EEAD4}
+
+/* ---------- code blocks ---------- */
+.code{position:relative;background:#0F172A;color:#E2E8F0;border-radius:12px;font-family:var(--mono);font-size:12.8px;line-height:1.55;overflow:hidden}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;white-space:pre}
+.code .lbl{position:absolute;top:8px;right:72px;font-size:11px;color:#64748B;font-family:"Segoe UI",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.copy{position:absolute;top:6px;right:8px;border:1px solid #334155;background:#1E293B;color:#CBD5E1;font-size:11.5px;border-radius:7px;padding:3px 9px;cursor:pointer;transition:background .2s}
+.copy:hover{background:#334155}
+.copy.done{background:#14B8A6;color:#fff;border-color:#14B8A6}
+.k{color:#C084FC}.s{color:#FCD34D}.cm{color:#64748B;font-style:italic}.fn{color:#5EEAD4}.nm{color:#FDA4AF}
+.play{display:grid;grid-template-columns:1fr;gap:16px}
+.pcard{padding:0;overflow:hidden}
+.pcard .ph{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.pcard .ph .id{font-family:var(--mono);font-size:12px;background:#F1F5F9;border-radius:6px;padding:2px 8px}
+.pcard .ph h4{margin:0;font-size:16px;flex:1}
+.pcard .why{padding:10px 18px 0;font-size:14.5px;color:#475569}
+.pcard .seg{display:inline-flex;background:#F1F5F9;border-radius:10px;padding:3px;margin:10px 18px}
+.pcard .seg button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:650;padding:5px 12px;border-radius:8px;cursor:pointer;color:var(--muted);transition:background .2s,color .2s}
+.pcard .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pcard .panes{padding:0 18px 16px}
+.pane{display:none;animation:panelIn .35s ease}
+.pane.on{display:block}
+.pane .steps{margin:0 0 10px;padding-left:20px;font-size:14.5px}
+
+/* ---------- diagrams ---------- */
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:0;align-items:stretch;position:relative}
+.pnode{position:relative;text-align:center;padding:14px 8px;margin:0 8px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);font-size:13.5px}
+.pnode .ic{font-size:24px;display:block}
+.pnode b{display:block;font-size:14px}
+.pnode small{color:var(--muted);font-size:12px}
+.pnode:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:18px;height:2px;background:repeating-linear-gradient(90deg,var(--teal) 0 5px,transparent 5px 9px);background-size:18px 2px;animation:flow 1s linear infinite}
+@keyframes flow{to{background-position:18px 0}}
+.band{margin-top:12px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.band span{font-size:13px;font-weight:650;padding:6px 14px;border-radius:999px;border:1px dashed #CBD5E1;background:#fff}
+.erd{width:100%;height:auto;display:block}
+.erd .box{fill:#fff;stroke:#CBD5E1;stroke-width:1.5}
+.erd .hd{font:700 15px "Segoe UI",sans-serif;fill:#fff}
+.erd .fl{font:12.5px "Cascadia Code",Consolas,monospace;fill:#334155}
+.erd .pk{fill:#B45309;font-weight:700}
+.erd .lk{fill:none;stroke:#94A3B8;stroke-width:2;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset 1.6s ease}
+.erd .lk.dash{stroke-dasharray:6 6;stroke-dashoffset:0;opacity:0;transition:opacity 1s 1.2s}
+.in .erd .lk{stroke-dashoffset:0}
+.in .erd .lk.dash{opacity:1}
+.erd g.tbl{opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s;transition-delay:var(--d,0ms)}
+.in .erd g.tbl{opacity:1;transform:none}
+html:not(.js) .erd g.tbl{opacity:1}
+html:not(.js) .erd .lk{stroke-dashoffset:0}
+
+/* ---------- excel mock ---------- */
+.xl{border-radius:12px;overflow:hidden;border:1px solid #CBD5E1;box-shadow:var(--shadow);background:#fff}
+.xl-bar{background:var(--excel);color:#fff;font-size:13px;font-weight:650;padding:8px 12px;display:flex;gap:10px;align-items:center}
+.xl-body{padding:14px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.kpi{border-radius:10px;padding:10px;background:#F0FDF4;border:1px solid #BBF7D0;text-align:center}
+.kpi small{display:block;font-size:11.5px;color:#166534;font-weight:700;text-transform:uppercase}
+.kpi b{font-size:20px;color:#14532D;font-variant-numeric:tabular-nums}
+.chartbox{grid-column:span 3;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:170px;display:flex;flex-direction:column}
+.chartbox small{font-weight:700;font-size:12px;color:#334155}
+.bars{flex:1;display:flex;align-items:flex-end;gap:5px;margin-top:8px}
+.bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#34D399,#217346);height:0;transition:height 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.in .bars i{height:var(--h)}
+.bars i.hl{background:linear-gradient(180deg,#FCD34D,#D97706)}
+.hbars{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:6px;margin-top:8px}
+.hbars div{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;font-size:12px}
+.hbars span{display:block;height:12px;border-radius:4px;background:linear-gradient(90deg,#60A5FA,#2563EB);width:0;transition:width 1s;transition-delay:var(--d,0ms)}
+.in .hbars span{width:var(--w)}
+.slicers{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.slicers span{font-size:12px;border:1px solid #CBD5E1;border-radius:7px;padding:3px 10px;background:#F8FAFC}
+
+/* ---------- copilot demo ---------- */
+.editor{background:#1E1E1E;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3);font-family:var(--mono);font-size:13px}
+.ed-tabs{display:flex;background:#252526;font-size:12.5px}
+.ed-tabs span{padding:8px 14px;color:#9CA3AF}
+.ed-tabs span.on{background:#1E1E1E;color:#fff;border-top:2px solid var(--copilot)}
+.ed-body{padding:12px 0;min-height:250px;position:relative}
+.ln{display:flex;white-space:pre}
+.ln .no{width:40px;text-align:right;padding-right:12px;color:#6B7280;user-select:none}
+.ln .tx{color:#D4D4D4}
+.ln .tx .cmt{color:#6A9955}.ln .tx .kw{color:#569CD6}.ln .tx .st{color:#CE9178}
+.ghost .tx,.ghost .tx *{color:#6B7280!important;font-style:italic}
+.accept .tx{animation:acceptIn .5s ease}
+@keyframes acceptIn{from{background:rgba(137,87,229,.35)}}
+.ed-status{display:flex;justify-content:space-between;background:var(--copilot);color:#fff;font-size:12px;padding:4px 12px}
+.keycap{display:inline-block;font-family:var(--mono);font-size:12px;border:1px solid #CBD5E1;border-bottom-width:3px;border-radius:6px;padding:1px 7px;background:#fff;color:var(--ink)}
+.keycap.press{animation:press .5s}
+@keyframes press{50%{transform:translateY(2px);border-bottom-width:1px;background:#EDE9FE}}
+.toast{position:absolute;right:14px;bottom:14px;background:#14532D;color:#DCFCE7;font-size:12.5px;padding:8px 12px;border-radius:9px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.toast.show{opacity:1;transform:none}
+
+/* ---------- git graph ---------- */
+.git{width:100%;height:auto}
+.git .main{stroke:#24292F;stroke-width:4;fill:none}
+.git .br{stroke-width:3.5;fill:none;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.4s ease;transition-delay:var(--d,0ms)}
+.in .git .br{stroke-dashoffset:0}
+.git circle{stroke:#fff;stroke-width:2.5}
+.git text{font:12.5px "Segoe UI",sans-serif;fill:#334155}
+.git .tagb{fill:#F59E0B}
+
+/* ---------- questions / rubric / faq ---------- */
+.qfilters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.qf{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.qf.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.q{display:grid;grid-template-columns:auto 52px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);animation:panelIn .35s ease}
+.q:last-child{border-bottom:0}
+.q .qid{font-family:var(--mono);font-weight:700;color:#0D9488}
+.q .qt{font-size:15px}
+.q .qt small{display:block;color:var(--muted);font-size:12.5px}
+.q.done .qt{color:#94A3B8}
+.lvl{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.lvl.c{background:#DCFCE7;color:#166534}.lvl.i{background:#FEF3C7;color:#92400E}.lvl.a{background:#FCE7F3;color:#9D174D}
+.rub{display:grid;grid-template-columns:260px 1fr 60px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.rub:last-child{border-bottom:0}
+.rub .track{height:14px;background:#F1F5F9;border-radius:999px;overflow:hidden}
+.rub .track i{display:block;height:100%;width:0;border-radius:999px;background:var(--c);transition:width 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.in .rub .track i{width:var(--w)}
+.rub b{text-align:right;font-variant-numeric:tabular-nums}
+.faq details{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:10px;overflow:hidden}
+.faq summary{cursor:pointer;padding:13px 16px;font-weight:650;list-style:none;display:flex;gap:10px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";flex:none;width:22px;height:22px;border-radius:6px;background:#F1F5F9;display:grid;place-items:center;font-weight:700;transition:transform .3s}
+.faq details[open] summary::before{content:"–";background:var(--teal);color:#fff}
+.faq .ans{padding:0 16px 14px 48px;font-size:15px;color:#334155;animation:panelIn .3s ease}
+
+footer{margin-top:50px;background:#0B1120;color:#94A3B8;text-align:center;padding:30px 20px;font-size:14px}
+footer b{color:#E2E8F0}
+.fab{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.25);opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s;z-index:50}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.confetti{position:fixed;width:8px;height:13px;border-radius:2px;pointer-events:none;z-index:100;animation:conf 1.4s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes conf{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .people{grid-template-columns:repeat(3,1fr)}
+  .bingo{grid-template-columns:repeat(3,1fr)}
+  .pipe{grid-template-columns:repeat(3,1fr);row-gap:16px}
+  .pnode:nth-child(3)::after{display:none}
+  .xl-body{grid-template-columns:repeat(3,1fr)}
+  .chartbox{grid-column:span 3}
+}
+@media (max-width:680px){
+  .g2,.g3,.g4,.g-kit{grid-template-columns:1fr}
+  .checklist li{flex-wrap:wrap}
+  .verify{white-space:normal;margin-left:34px}
+  .tree{overflow-x:auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .people{grid-template-columns:repeat(2,1fr)}
+  .bingo{grid-template-columns:repeat(2,1fr)}
+  .pipe{grid-template-columns:1fr 1fr}
+  .pnode::after{display:none}
+  .xl-body{grid-template-columns:repeat(2,1fr)}
+  .chartbox{grid-column:1/-1}
+  .rub{grid-template-columns:1fr 50px}
+  .rub .track{grid-column:1/-1;grid-row:2}
+  .q{grid-template-columns:auto 1fr;}
+  .q .qid,.q .lvl{grid-row:1}
+  .node .desc{display:none}
+  .section h2{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+@page{size:A4;margin:12mm}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  #scrollbar,nav.top,.fab,.btns,.term,.orb,.grid-bg,.copy,.qfilters,.bingo-bar button{display:none!important}
+  .hero{background:#0B1120!important;padding:20px}
+  .hero-inner{grid-template-columns:1fr}
+  .js .reveal,.load-up{opacity:1!important;transform:none!important}
+  .erd g.tbl{opacity:1!important;transform:none!important}.erd .lk{stroke-dashoffset:0!important;opacity:1!important}
+  .git .br{stroke-dashoffset:0!important}
+  .bars i{height:var(--h)!important}.hbars span{width:var(--w)!important}.rub .track i{width:var(--w)!important}
+  .pane{display:block!important}.pcard .seg{display:none}
+  .day-panel{display:block!important}
+  .kids{grid-template-rows:1fr!important}
+  .card,.pcard,.q,.slot{break-inside:avoid}
+  .section{padding:14px 0 0}
+  footer{background:#fff;color:#334155}
+}
+</style>
+</head>
+<body>
+<div id="scrollbar"></div>
+
+<!-- ============================== HERO ============================== -->
+<header class="hero" id="top">
+  <div class="grid-bg"></div><span class="orb o1"></span><span class="orb o2"></span>
+  <div class="hero-inner">
+    <div>
+      <span class="tag load-up" style="--d:.05s"><i class="dot"></i>Bootcamp Capstone · 4 days · Intermediate</span>
+      <h1 class="load-up" style="--d:.15s">KartNova Retail<br><span class="grad">Sales &amp; Operations Analytics</span></h1>
+      <p class="lead load-up" style="--d:.25s">Fifty-four messy raw files from five systems, spread across folders. Clean them, model them in <b>MySQL</b>, analyse them, build an <b>Excel</b> dashboard, pair-program with <b>GitHub Copilot</b>, and ship everything as a professional <b>GitHub</b> repository – in four days.</p>
+      <div class="tools load-up" style="--d:.35s">
+        <span class="tool"><i style="background:#00758F"></i>MySQL 8</span>
+        <span class="tool"><i style="background:#217346"></i>Excel 365 + Power Query</span>
+        <span class="tool"><i style="background:#8957E5"></i>GitHub Copilot</span>
+        <span class="tool"><i style="background:#F0F6FC"></i>Git &amp; GitHub</span>
+        <span class="tool"><i style="background:#3776AB"></i>Python (stretch)</span>
+      </div>
+      <div class="btns load-up" style="--d:.45s">
+        <a class="btn primary" href="#plan">🚀 Start Day 1</a>
+        <a class="btn ghost" href="KartNova_Retail_Bootcamp_Kit/README.md">📁 Open the project kit</a>
+        <button class="btn ghost" type="button" onclick="window.print()">🖨️ Print guide</button>
+      </div>
+    </div>
+    <div class="term load-up" style="--d:.5s" aria-label="Animated terminal showing the project pipeline">
+      <div class="term-bar"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i><span>kartnova-analytics — bash</span></div>
+      <div class="term-body" id="term"></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat load-up" style="--d:.55s"><b data-count="4">4</b><span>days</span></div>
+    <div class="stat load-up" style="--d:.6s"><b data-count="54">54</b><span>raw files in 9 folders</span></div>
+    <div class="stat load-up" style="--d:.65s"><b data-count="27178">27,178</b><span>raw order rows</span></div>
+    <div class="stat load-up" style="--d:.7s"><b data-count="25" data-suffix="+">25+</b><span>data-quality issue types</span></div>
+    <div class="stat load-up" style="--d:.75s"><b data-count="20">20</b><span>business questions</span></div>
+    <div class="stat load-up" style="--d:.8s"><b data-count="100">100</b><span>point rubric</span></div>
+  </div>
+</header>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <ul>
+      <li><a href="#brief">01 Brief</a></li>
+      <li><a href="#setup">02 Setup</a></li>
+      <li><a href="#kit">03 Kit</a></li>
+      <li><a href="#data">04 Raw Data</a></li>
+      <li><a href="#plan">05 Day Plan</a></li>
+      <li><a href="#clean">06 Cleaning</a></li>
+      <li><a href="#mysql">07 MySQL</a></li>
+      <li><a href="#excel">08 Excel</a></li>
+      <li><a href="#copilot">09 Copilot</a></li>
+      <li><a href="#github">10 GitHub</a></li>
+      <li><a href="#questions">11 Questions</a></li>
+      <li><a href="#python">12 Python</a></li>
+      <li><a href="#rubric">13 Rubric</a></li>
+      <li><a href="#faq">14 FAQ</a></li>
+    </ul>
+    <div class="nav-prog" title="Your overall progress (setup + day tasks + questions)">
+      <svg class="mini-ring" viewBox="0 0 30 30"><circle class="bg" cx="15" cy="15" r="13"/><circle class="fg" id="navRing" cx="15" cy="15" r="13"/></svg>
+      <span id="navPct">0%</span>
+    </div>
+  </div>
+</nav>
+
+<main>
+<!-- ============================== 01 BRIEF ============================== -->
+<section class="section" id="brief">
+  <h2 class="reveal"><span class="num">01</span>The Business Brief</h2>
+  <p class="lead reveal">KartNova Retail Pvt. Ltd. is a <b>fictional</b> Indian omnichannel retailer (Website, App and 12 stores across North, South, East and West). Leadership wants one trusted view of <b>FY 2025-26</b> (1 Apr 2025 – 31 Mar 2026) before next week's strategy offsite. You are the analytics team.</p>
+  <div class="grid g2">
+    <div class="card mail reveal">
+      <div class="mail-head"><b>FY 2025-26 performance deep-dive – need it by Friday</b>From: Ananya Rao, Head of Sales &amp; Growth · To: Analytics Bootcamp Team · Mon 07 Dec 2026</div>
+      <div class="mail-body">
+        <p style="margin-top:0">"Every team quotes different numbers, so I need <b>ONE version of the truth</b>. Don't trust the raw exports blindly – the regional systems are all different."</p>
+        <ol>
+          <li>Real net sales by month and region – did each region hit its <b>target</b>?</li>
+          <li>Which categories make money, and where do <b>discounts eat margin</b>?</li>
+          <li>Who are our best customers? Does the <b>loyalty programme</b> work?</li>
+          <li>Returns and failed deliveries – where, why, how much? Is the <b>East</b> a logistics problem?</li>
+          <li>Is <b>cash-on-delivery</b> worth it?</li>
+          <li>3–5 recommendations for FY 2026-27, <b>with numbers</b>.</li>
+        </ol>
+        <p style="margin-bottom:0" class="note">Full email + kick-off notes: <a href="KartNova_Retail_Bootcamp_Kit/docs/00_stakeholder_inputs/2026-12-07_email_head_of_sales.txt">docs/00_stakeholder_inputs/</a></p>
+      </div>
+    </div>
+    <div class="card reveal" style="--d:120ms">
+      <h3>What you will deliver by Day 4, 17:00</h3>
+      <ul class="checklist" style="font-size:15px">
+        <li>🗂️ <span class="t">A <b>GitHub repository</b> with the kit structure, a rewritten README, 8+ commits and 1 merged PR</span></li>
+        <li>🐬 <span class="t">A clean <b>MySQL star schema</b> built only from numbered scripts</span></li>
+        <li>🧹 <span class="t">A <b>cleaning log</b> with 20+ issues, each with rule, tool and rows affected</span></li>
+        <li>❓ <span class="t">Answers to <b>15+ business questions</b> with a one-line insight each</span></li>
+        <li>📊 <span class="t">An <b>Excel dashboard</b>: 6 KPI cards, 5 charts, 4 slicers</span></li>
+        <li>📝 <span class="t">A <b>report</b> with 3–5 recommendations in ₹ and a <b>Copilot prompt log</b></span></li>
+        <li>🎤 <span class="t">A <b>7-minute demo</b> to the "leadership team"</span></li>
+      </ul>
+    </div>
+  </div>
+  <h3 class="sub reveal">The stakeholders</h3>
+  <div class="people">
+    <div class="card person reveal" style="--d:0ms"><div class="avatar" style="background:#0D9488">AR</div><b>Ananya Rao</b><span>Head of Sales · sponsor</span></div>
+    <div class="card person reveal" style="--d:70ms"><div class="avatar" style="background:#7C3AED">VM</div><b>Vikram Mehta</b><span>CFO · margin &amp; targets</span></div>
+    <div class="card person reveal" style="--d:140ms"><div class="avatar" style="background:#D97706">SD</div><b>Sourav Das</b><span>Supply chain · returns</span></div>
+    <div class="card person reveal" style="--d:210ms"><div class="avatar" style="background:#DB2777">FK</div><b>Fatima Khan</b><span>CRM · customers</span></div>
+    <div class="card person reveal" style="--d:280ms"><div class="avatar" style="background:#2563EB">RI</div><b>Ravi Iyer</b><span>IT · data sources</span></div>
+  </div>
+</section>
+
+<!-- ============================== 02 SETUP ============================== -->
+<section class="section" id="setup">
+  <h2 class="reveal"><span class="num">02</span>Setup Checklist <small class="note" style="font-weight:500">(Day 1 morning – tick as you go, progress is saved in this browser)</small></h2>
+  <div class="grid g2">
+    <div class="card reveal"><ul class="checklist" id="setupList"></ul></div>
+    <div class="reveal" style="--d:120ms">
+      <div class="callout info"><span>💡</span><div><b>Allow LOAD DATA LOCAL once.</b> In MySQL run <code>SET GLOBAL local_infile = 1;</code> as an admin. In Workbench open <i>Database › Manage Connections › your connection › Advanced</i> and add <code>OPT_LOCAL_INFILE=1</code> to the <i>Others</i> box, then reconnect.</div></div>
+      <div class="code"><span class="lbl">sql</span><button class="copy" type="button">Copy</button><pre data-lang="sql">-- Verify your MySQL is ready
+SELECT VERSION();                       -- 8.0 or newer
+SHOW GLOBAL VARIABLES LIKE 'local_infile';  -- must be ON
+SELECT @@sql_mode;                       -- strict mode is fine</pre></div>
+      <div class="callout ok"><span>🧭</span><div>Work in <b>pairs</b>: one "driver" types, one "navigator" checks the data and the cleaning log. Swap every 45 minutes.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 03 KIT ============================== -->
+<section class="section" id="kit">
+  <h2 class="reveal"><span class="num">03</span>The Project Kit <small class="note" style="font-weight:500">(this folder becomes your GitHub repository)</small></h2>
+  <p class="lead reveal">Everything lives in <code>KartNova_Retail_Bootcamp_Kit/</code>. Click folders to open them; click a file name to open it. Documents, scripts and outputs each have a fixed home – a reviewer should find anything in 10 seconds.</p>
+  <div class="grid g-kit">
+    <div class="card tree reveal" id="tree"></div>
+    <div class="grid" style="align-content:start">
+      <div class="card reveal" style="--d:80ms;border-left:4px solid var(--rose)"><h3>🔒 raw_data/ is read-only</h3><p class="note" style="margin:0">Never edit or re-save a raw file. Every fix happens in Power Query, SQL or Python – and is logged.</p></div>
+      <div class="card reveal" style="--d:160ms;border-left:4px solid var(--mysql)"><h3>🐬 sql/ runs in order</h3><p class="note" style="margin:0">00 → 05. Anyone can rebuild your database by running the scripts top to bottom.</p></div>
+      <div class="card reveal" style="--d:240ms;border-left:4px solid var(--violet)"><h3>📄 docs/ tells the story</h3><p class="note" style="margin:0">Brief, data dictionary, cleaning log, report, Copilot log, presentation guide.</p></div>
+      <div class="card reveal" style="--d:320ms;border-left:4px solid var(--teal)"><h3>📤 outputs/ holds what you produce</h3><p class="note" style="margin:0">Staging CSVs (Day 1), view exports (Day 3), charts and the final report (Day 4).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 04 RAW DATA ============================== -->
+<section class="section" id="data">
+  <h2 class="reveal"><span class="num">04</span>The Raw Data</h2>
+  <p class="lead reveal">Five source systems, nine folders, four different order-file layouts. All synthetic, all realistically broken. Learn the <b>structure</b> here – the quirks inside are yours to discover on Day 1.</p>
+  <div class="grid g3">
+    <div class="card src reveal" style="--d:0ms"><div class="top"><div class="ic">🧾</div><h4>Orders</h4></div><div class="big" data-count="48">48</div><div class="note">monthly files · 4 regional systems · 27,178 raw rows</div><div class="meta"><span>orders/north</span><span>orders/south</span><span>orders/east</span><span>orders/west</span></div></div>
+    <div class="card src reveal" style="--d:80ms"><div class="top"><div class="ic">👥</div><h4>Customers</h4></div><div class="big" data-count="7248">7,248</div><div class="note">raw rows · CRM master (.xlsx, 02 Jan 2026) + Q1 2026 delta (.csv)</div><div class="meta"><span>customers/</span><span>customers/delta/</span></div></div>
+    <div class="card src reveal" style="--d:160ms"><div class="top"><div class="ic">📦</div><h4>Products</h4></div><div class="big" data-count="252">252</div><div class="note">catalogue rows for 240 SKUs · 8 categories · cost and MRP</div><div class="meta"><span>products/</span><span>.xlsx</span></div></div>
+    <div class="card src reveal" style="--d:240ms"><div class="top"><div class="ic">↩️</div><h4>Returns</h4></div><div class="big" data-count="1426">1,426</div><div class="note">raw rows from 4 warehouses · free-text reasons</div><div class="meta"><span>returns/</span><span>pipe | delimited</span></div></div>
+    <div class="card src reveal" style="--d:320ms"><div class="top"><div class="ic">🏬</div><h4>Stores</h4></div><div class="big" data-count="17">17</div><div class="note">rows · 12 stores + 4 online fulfilment centres + 1 surprise</div><div class="meta"><span>reference/</span><span>.csv</span></div></div>
+    <div class="card src reveal" style="--d:400ms"><div class="top"><div class="ic">🎯</div><h4>Targets</h4></div><div class="big" data-count="48">48</div><div class="note">region × month targets · wide layout · units to check</div><div class="meta"><span>reference/</span><span>.xlsx</span></div></div>
+  </div>
+
+  <h3 class="sub reveal">Order files: same data, four layouts</h3>
+  <div class="card reveal tscroll" style="padding:0">
+    <table class="t">
+      <thead><tr><th>Region folder</th><th>File name pattern</th><th>Delimiter</th><th>Encoding</th><th>Line ending</th><th>Header</th><th>Date style</th></tr></thead>
+      <tbody>
+        <tr><td><b>north/</b></td><td><code>orders_north_2025-04.csv</code></td><td>comma</td><td>UTF-8</td><td>CRLF</td><td>standard</td><td>✎ discover</td></tr>
+        <tr><td><b>south/</b></td><td><code>SOUTH_SALES_EXPORT_APR2025.csv</code></td><td>comma</td><td>UTF-8 + BOM</td><td>CRLF</td><td><b>different names &amp; order</b></td><td>✎ discover</td></tr>
+        <tr><td><b>east/</b></td><td><code>kn_east_orders_202504.csv</code></td><td><b>semicolon</b></td><td>UTF-8</td><td><b>LF</b></td><td>standard</td><td>✎ discover</td></tr>
+        <tr><td><b>west/</b></td><td><code>orders_west_2025-04.csv</code></td><td>comma</td><td>UTF-8</td><td>CRLF</td><td>standard</td><td>✎ discover</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub reveal">Raw → clean, one real-looking row</h3>
+  <div class="card reveal">
+    <div class="tscroll">
+      <table class="t rawclean" id="rawclean">
+        <thead><tr><th>order_id</th><th>order_date</th><th>customer_id</th><th>store_code</th><th>channel</th><th>sku</th><th>unit_price</th><th>discount</th><th>payment_mode</th><th>order_status</th></tr></thead>
+        <tbody><tr></tr></tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">
+      <button class="btn light" type="button" id="cleanBtn">✨ Clean this row</button>
+      <span class="note" id="cleanNote">Red cells are broken. Can you say what is wrong with each one before you click?</span>
+    </div>
+  </div>
+
+  <h3 class="sub reveal">Issue Bingo – find all 25 <small class="note" style="font-weight:500">(click a square when your team has found and logged it)</small></h3>
+  <div class="reveal">
+    <div class="bingo-bar"><span id="bingoTxt">0 / 25 found</span><div class="bar"><i id="bingoBar"></i></div><button class="btn light small" type="button" id="bingoReset">Reset</button></div>
+    <div class="bingo" id="bingo"></div>
+    <p class="note">Bonus: there are at least five more issue types that are not on this card. Log them too.</p>
+  </div>
+</section>
+<!-- ============================== 05 DAY PLAN ============================== -->
+<section class="section" id="plan">
+  <h2 class="reveal"><span class="num">05</span>The 4-Day Plan</h2>
+  <p class="lead reveal">Each day has a theme, a timed schedule, a checklist, a <b>Definition of Done</b> and the commit you should push before you leave. 09:30–17:30 with a 16:00 stand-up.</p>
+  <div class="days-tabs reveal" id="dayTabs" role="tablist"></div>
+  <div class="card reveal" id="dayPanel"></div>
+</section>
+
+<!-- ============================== 06 CLEANING PLAYBOOK ============================== -->
+<section class="section" id="clean">
+  <h2 class="reveal"><span class="num">06</span>Cleaning Playbook <small class="note" style="font-weight:500">(Excel / Power Query vs MySQL)</small></h2>
+  <p class="lead reveal">Ten patterns that cover most of the 25+ issues. Each card shows the Excel way (great for exploring on Day 1) and the MySQL way (the official pipeline on Day 2). <b>One rule, one place:</b> once a rule lives in SQL, do not re-implement it differently in Excel.</p>
+  <div class="play" id="playbook"></div>
+</section>
+
+<!-- ============================== 07 MYSQL ============================== -->
+<section class="section" id="mysql">
+  <h2 class="reveal"><span class="num">07</span>The MySQL Path</h2>
+  <p class="lead reveal">Raw text lands in <b>staging</b> tables exactly as it is. SQL turns it into a <b>star schema</b>. Views hand clean, business-ready data to Excel.</p>
+  <div class="pipe reveal">
+    <div class="pnode"><span class="ic">🗂️</span><b>raw_data/</b><small>54 files</small></div>
+    <div class="pnode"><span class="ic">🔎</span><b>Power Query</b><small>profile · staging CSVs</small></div>
+    <div class="pnode"><span class="ic">📥</span><b>stg_* tables</b><small>all VARCHAR</small></div>
+    <div class="pnode"><span class="ic">⭐</span><b>dim_* / fact_*</b><small>typed · keyed</small></div>
+    <div class="pnode"><span class="ic">🪟</span><b>vw_* views</b><small>business-ready</small></div>
+    <div class="pnode"><span class="ic">📊</span><b>Excel dashboard</b><small>KPIs · slicers</small></div>
+  </div>
+  <div class="band reveal"><span>🐙 Git commit after every step</span><span>🤖 Copilot as pair programmer</span><span>📝 Every rule logged as DQ-xx</span></div>
+
+  <h3 class="sub reveal">Target star schema</h3>
+  <div class="card reveal tscroll"><svg class="erd" id="erd" viewBox="0 0 1000 520" role="img" aria-label="Star schema: fact_order_line linked to dim_date, dim_product, dim_customer, dim_store, with fact_return and fact_target"></svg></div>
+
+  <h3 class="sub reveal">Scripts in <code>sql/</code></h3>
+  <div class="card reveal tscroll" style="padding:0">
+    <table class="t">
+      <thead><tr><th>Script</th><th>What it does</th><th>Status in the kit</th><th>Day</th></tr></thead>
+      <tbody>
+        <tr><td><a href="KartNova_Retail_Bootcamp_Kit/sql/00_create_database.sql"><code>00_create_database.sql</code></a></td><td>Creates <code>kartnova</code> and 7 staging tables (all text)</td><td><span class="pill p-gh">given</span></td><td>2</td></tr>
+        <tr><td><a href="KartNova_Retail_Bootcamp_Kit/sql/01_load_raw_data.sql"><code>01_load_raw_data.sql</code></a></td><td>54 <code>LOAD DATA LOCAL INFILE</code> statements, one per file, with the right delimiter, line ending and column mapping; prints the load check</td><td><span class="pill p-gh">given</span> edit the folder path</td><td>2</td></tr>
+        <tr><td><a href="KartNova_Retail_Bootcamp_Kit/sql/02_cleaning_TODO.sql"><code>02_cleaning_TODO.sql</code></a></td><td>Date-parsing function, clean schema, worked <code>dim_store</code> + <code>dim_date</code>, guided TODOs for products, customers, orders, returns, targets</td><td><span class="pill p-copilot">worked + TODO</span></td><td>2</td></tr>
+        <tr><td><a href="KartNova_Retail_Bootcamp_Kit/sql/03_validation_checks.sql"><code>03_validation_checks.sql</code></a></td><td>Control totals, PK uniqueness, code lists, orphans, date sanity, target scale</td><td><span class="pill p-gh">given</span></td><td>2</td></tr>
+        <tr><td><a href="KartNova_Retail_Bootcamp_Kit/sql/04_analysis_questions.sql"><code>04_analysis_questions.sql</code></a></td><td>20 business questions (Q1 worked)</td><td><span class="pill p-copilot">worked + TODO</span></td><td>3</td></tr>
+        <tr><td><a href="KartNova_Retail_Bootcamp_Kit/sql/05_views_for_excel.sql"><code>05_views_for_excel.sql</code></a></td><td><code>vw_sales_lines</code> (worked) + 4 views to build for the dashboard</td><td><span class="pill p-copilot">worked + TODO</span></td><td>3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card reveal">
+      <h3>🎯 Control totals – your finish line for Day 2</h3>
+      <table class="t">
+        <tbody>
+          <tr><td>Staged order rows (all 48 files)</td><td><b>27,178</b></td></tr>
+          <tr><td>Clean order lines (unique order_id + line_no)</td><td><b>24,175</b></td></tr>
+          <tr><td>Distinct orders</td><td><b>15,036</b></td></tr>
+          <tr><td>Products · Stores (excl. QA)</td><td><b>240 · 16</b></td></tr>
+          <tr><td>Customer IDs · real people after de-duplication</td><td><b>7,150 · 7,020</b></td></tr>
+          <tr><td>Returns after removing duplicates &amp; orphans</td><td><b>1,383</b></td></tr>
+          <tr><td>Net sales excl. cancelled &amp; RTO, before refunds</td><td><b>≈ ₹469.5 lakh</b> (±1%)</td></tr>
+          <tr><td>Refunds</td><td><b>≈ ₹30.1 lakh</b> (±1%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card reveal" style="--d:120ms">
+      <h3>⚙️ SQL techniques you will use</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span class="pill p-mysql">LOAD DATA LOCAL INFILE</span><span class="pill p-mysql">TRIM / UPPER / LPAD</span><span class="pill p-mysql">REGEXP_LIKE / REGEXP_REPLACE / REGEXP_SUBSTR</span>
+        <span class="pill p-mysql">STR_TO_DATE</span><span class="pill p-mysql">CASE mapping</span><span class="pill p-mysql">CTEs</span><span class="pill p-mysql">Recursive CTE</span>
+        <span class="pill p-mysql">ROW_NUMBER()</span><span class="pill p-mysql">LAG() / AVG() OVER</span><span class="pill p-mysql">NTILE()</span><span class="pill p-mysql">UNION ALL unpivot</span>
+        <span class="pill p-mysql">LEFT JOIN … IS NULL</span><span class="pill p-mysql">Stored function</span><span class="pill p-mysql">Views</span><span class="pill p-mysql">COLLATE utf8mb4_bin</span>
+      </div>
+      <div class="callout" style="margin-bottom:0"><span>⚠️</span><div>The default collation is <b>case-insensitive</b>, so <code>SELECT DISTINCT city</code> hides <code>CHENNAI</code> vs <code>Chennai</code>. To see every raw variant: <code>SELECT DISTINCT city COLLATE utf8mb4_bin FROM stg_customers_master;</code></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 08 EXCEL ============================== -->
+<section class="section" id="excel">
+  <h2 class="reveal"><span class="num">08</span>The Excel Path</h2>
+  <p class="lead reveal">Excel bookends the project: <b>Day 1</b> Power Query to combine folders and profile every column; <b>Day 3</b> a dashboard on top of the MySQL views. Template: <a href="KartNova_Retail_Bootcamp_Kit/excel/KartNova_Dashboard_TEMPLATE.xlsx">excel/KartNova_Dashboard_TEMPLATE.xlsx</a>.</p>
+  <div class="grid g2">
+    <div class="card reveal">
+      <h3>Day 1 · Combine a folder with Power Query</h3>
+      <ol class="checklist" style="list-style:decimal;padding-left:20px">
+        <li style="display:list-item"><b>Data › Get Data › From File › From Folder</b> → pick <code>raw_data/orders/north</code> → <b>Combine &amp; Transform Data</b>.</li>
+        <li style="display:list-item">Repeat for <code>west</code>. For <code>east</code>, set the delimiter to <b>Semicolon</b> in the sample-file step.</li>
+        <li style="display:list-item"><code>south</code>: rename its columns to the standard names (Append matches columns by <b>name</b>, not position).</li>
+        <li style="display:list-item"><b>Home › Append Queries as New</b> → <code>orders_all</code>. Keep <code>Source.Name</code> – it tells you the file month.</li>
+        <li style="display:list-item">Set every column to <b>Text</b> first. Turn on <b>View › Column quality / Column distribution / Column profile</b> and switch profiling to the <b>entire data set</b> (status bar), not the top 1,000 rows.</li>
+        <li style="display:list-item"><b>Close &amp; Load To… › Only Create Connection</b>. Record what you see in the <i>Profiling_Day1</i> sheet and the cleaning log.</li>
+        <li style="display:list-item">Save the three <code>.xlsx</code> sources as <b>CSV UTF-8</b> into <code>outputs/staging_csv/</code> (header row + data only) for MySQL.</li>
+      </ol>
+    </div>
+    <div class="reveal" style="--d:120ms">
+      <div class="xl">
+        <div class="xl-bar">📗 KartNova_Dashboard.xlsx — Dashboard <span style="margin-left:auto;font-weight:400;opacity:.85">illustrative layout</span></div>
+        <div class="xl-body">
+          <div class="kpi"><small>Net sales</small><b>₹ ? L</b></div>
+          <div class="kpi"><small>Orders</small><b>?</b></div>
+          <div class="kpi"><small>AOV</small><b>₹ ?</b></div>
+          <div class="kpi"><small>Margin</small><b>? %</b></div>
+          <div class="kpi"><small>Returns</small><b>? %</b></div>
+          <div class="kpi"><small>vs Target</small><b>? %</b></div>
+          <div class="chartbox"><small>Monthly net sales vs target</small><div class="bars">
+            <i style="--h:42%;--d:0ms"></i><i style="--h:48%;--d:60ms"></i><i style="--h:52%;--d:120ms"></i><i style="--h:46%;--d:180ms"></i><i style="--h:55%;--d:240ms"></i><i style="--h:50%;--d:300ms"></i>
+            <i class="hl" style="--h:88%;--d:360ms"></i><i style="--h:62%;--d:420ms"></i><i style="--h:58%;--d:480ms"></i><i style="--h:60%;--d:540ms"></i><i style="--h:47%;--d:600ms"></i><i style="--h:53%;--d:660ms"></i></div></div>
+          <div class="chartbox"><small>Net sales by region</small><div class="hbars">
+            <div>Region A<span style="--w:85%;--d:100ms"></span></div><div>Region B<span style="--w:72%;--d:200ms"></span></div>
+            <div>Region C<span style="--w:64%;--d:300ms"></span></div><div>Region D<span style="--w:38%;--d:400ms"></span></div></div></div>
+          <div class="slicers"><span>Region ▾</span><span>Month ▾</span><span>Channel ▾</span><span>Category ▾</span></div>
+        </div>
+      </div>
+      <div class="code" style="margin-top:14px"><span class="lbl">excel</span><button class="copy" type="button">Copy</button><pre data-lang="excel">=XLOOKUP(A2, Products[SKU], Products[Category], "NOT FOUND")
+=SUMIFS(Sales[net_amount], Sales[region], $B$1, Sales[counts_as_sale], 1)
+=IF(A2="", 0, LET(d, VALUE(SUBSTITUTE(A2, "%", "")), IF(d &lt; 1, d*100, d)))
+=GETPIVOTDATA("net_amount", Calc!$A$3, "region", "East")
+=TEXT(B2/100000, "₹ #,##0.0") &amp; " L"</pre></div>
+    </div>
+  </div>
+  <div class="callout info"><span>📐</span><div><b>Dashboard quality bar:</b> every chart title states the insight ("&lt;Month&gt; was the peak, 2× an average month"), every number matches your SQL answer, all slicers are connected to all pivots, no 3-D charts, and a screenshot goes to <code>outputs/charts/dashboard.png</code> for the README.</div></div>
+</section>
+<!-- ============================== 09 COPILOT ============================== -->
+<section class="section" id="copilot">
+  <h2 class="reveal"><span class="num">09</span>GitHub Copilot – your pair programmer</h2>
+  <p class="lead reveal">Copilot writes first drafts of SQL, Power Query M, Excel formulas, pandas code, docs and commit messages. <b>You stay the analyst:</b> every suggestion is read, run on a sample, checked against a count, and logged.</p>
+  <div class="grid g2">
+    <div class="reveal">
+      <div class="editor" id="editor">
+        <div class="ed-tabs"><span class="on">02_cleaning_TODO.sql</span><span>03_Data_Cleaning_Log.md</span></div>
+        <div class="ed-body" id="edBody"></div>
+        <div class="ed-status"><span>🤖 Copilot: <span id="edState">ready</span></span><span>MySQL · UTF-8</span></div>
+      </div>
+      <p class="note" style="margin-top:8px">Write a precise comment → Copilot proposes grey "ghost text" → press <span class="keycap" id="tabKey">Tab</span> to accept → <b>verify</b> with a count.</p>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card reveal" style="--d:80ms">
+        <h3>Ways to ask</h3>
+        <table class="t"><tbody>
+          <tr><td><b>Inline</b></td><td>Write a comment such as <code>-- DQ-07: map payment modes to 8 values</code> and accept with <span class="keycap">Tab</span>; <span class="keycap">Alt</span>+<span class="keycap">]</span> shows the next suggestion.</td></tr>
+          <tr><td><b>Chat</b></td><td><span class="keycap">Ctrl</span>+<span class="keycap">Alt</span>+<span class="keycap">I</span> (VS Code). Add context with <code>#file</code>, ask about the repo with <code>@workspace</code>.</td></tr>
+          <tr><td><b>Inline chat</b></td><td><span class="keycap">Ctrl</span>+<span class="keycap">I</span> on selected code: "make this handle 'Rs. 1299'".</td></tr>
+          <tr><td><b>Slash commands</b></td><td><code>/explain</code> · <code>/fix</code> · <code>/doc</code> · <code>/tests</code></td></tr>
+          <tr><td><b>Commit messages</b></td><td>Source Control › ✨ Generate commit message – then edit it.</td></tr>
+        </tbody></table>
+      </div>
+      <div class="card reveal" style="--d:160ms">
+        <h3>Project memory: <code>.github/copilot-instructions.md</code></h3>
+        <p class="note" style="margin:0">The kit already contains this file. Copilot reads it automatically and learns the project rules: MySQL 8.4 syntax, FY Apr–Mar, ₹ lakh, "latest file wins", reference DQ-IDs in comments. <a href="KartNova_Retail_Bootcamp_Kit/.github/copilot-instructions.md">Open it</a> · <a href="KartNova_Retail_Bootcamp_Kit/copilot/Prompt_Library.md">Prompt library (18 prompts)</a></p>
+      </div>
+    </div>
+  </div>
+  <h3 class="sub reveal">Responsible-AI rules for this project</h3>
+  <div class="grid g4">
+    <div class="card reveal" style="--d:0ms;border-top:4px solid var(--copilot)"><h3>🧠 Understand</h3><p class="note" style="margin:0">Never commit code you cannot explain line by line. Use <code>/explain</code>.</p></div>
+    <div class="card reveal" style="--d:80ms;border-top:4px solid var(--teal)"><h3>🔢 Verify</h3><p class="note" style="margin:0">Every query is checked with a row count, a control total or 10 sample rows.</p></div>
+    <div class="card reveal" style="--d:160ms;border-top:4px solid var(--amber)"><h3>🚫 No invented facts</h3><p class="note" style="margin:0">Numbers in the report come from your queries – never from a chat answer.</p></div>
+    <div class="card reveal" style="--d:240ms;border-top:4px solid var(--rose)"><h3>📒 Log it</h3><p class="note" style="margin:0">10+ entries in <code>docs/05_Copilot_Prompt_Log.md</code>, including where Copilot was wrong.</p></div>
+  </div>
+</section>
+
+<!-- ============================== 10 GITHUB ============================== -->
+<section class="section" id="github">
+  <h2 class="reveal"><span class="num">10</span>GitHub Workflow</h2>
+  <p class="lead reveal">One branch per day, a pull request to merge it, and a <b>v1.0 release</b> on Day 4. Reviewers judge the repo before they open a single file – make the history tell the story.</p>
+  <div class="card reveal">
+    <svg class="git" viewBox="0 0 1000 190" role="img" aria-label="Git history: main branch with four daily feature branches merged back, tagged v1.0">
+      <line class="main" x1="20" y1="150" x2="975" y2="150"/>
+      <path class="br" style="stroke:#14B8A6;--d:0ms" d="M50,150 C85,150 80,70 120,70 L210,70 C250,70 245,150 280,150"/>
+      <path class="br" style="stroke:#00758F;--d:300ms" d="M290,150 C325,150 320,70 360,70 L450,70 C490,70 485,150 520,150"/>
+      <path class="br" style="stroke:#217346;--d:600ms" d="M530,150 C565,150 560,70 600,70 L690,70 C730,70 725,150 760,150"/>
+      <path class="br" style="stroke:#8B5CF6;--d:900ms" d="M770,150 C805,150 800,70 840,70 L880,70 C915,70 910,150 940,150"/>
+      <circle cx="50" cy="150" r="8" fill="#24292F"/><text x="20" y="178">init kit</text>
+      <circle cx="140" cy="70" r="7" fill="#14B8A6"/><circle cx="190" cy="70" r="7" fill="#14B8A6"/><circle cx="280" cy="150" r="8" fill="#24292F"/>
+      <circle cx="380" cy="70" r="7" fill="#00758F"/><circle cx="415" cy="70" r="7" fill="#00758F"/><circle cx="450" cy="70" r="7" fill="#00758F"/><circle cx="520" cy="150" r="8" fill="#24292F"/>
+      <circle cx="620" cy="70" r="7" fill="#217346"/><circle cx="670" cy="70" r="7" fill="#217346"/><circle cx="760" cy="150" r="8" fill="#24292F"/>
+      <circle cx="850" cy="70" r="7" fill="#8B5CF6"/><circle cx="940" cy="150" r="8" fill="#24292F"/>
+      <text x="112" y="45">day-1-profiling</text><text x="352" y="45">day-2-cleaning</text><text x="590" y="45">day-3-analysis</text><text x="810" y="45">day-4-report</text>
+      <rect class="tagb" x="948" y="118" width="44" height="20" rx="5"/><text x="955" y="132" style="fill:#fff;font-weight:700">v1.0</text>
+      <text x="250" y="178">PR #1</text><text x="490" y="178">PR #2</text><text x="730" y="178">PR #3</text><text x="905" y="178">PR #4</text>
+    </svg>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="code reveal"><span class="lbl">bash</span><button class="copy" type="button">Copy</button><pre data-lang="bash"># Day 1 – turn the kit folder into a repository
+cd KartNova_Retail_Bootcamp_Kit
+git init -b main
+git add .
+git commit -m "chore: add bootcamp kit (raw data, docs, sql templates)"
+git remote add origin https://github.com/&lt;you&gt;/kartnova-retail-analytics.git
+git push -u origin main
+
+# Every day – work on a branch, then open a Pull Request on GitHub
+git switch -c day-2-cleaning
+git add sql/02_cleaning_TODO.sql docs/03_Data_Cleaning_Log.md
+git commit -m "feat(sql): build fact_order_line - 24,175 rows reconciled"
+git push -u origin day-2-cleaning
+
+# Day 4 – release
+git switch main
+git pull
+git tag -a v1.0 -m "FY 2025-26 analysis - final submission"
+git push origin v1.0</pre></div>
+    <div class="grid" style="align-content:start">
+      <div class="card reveal" style="--d:80ms">
+        <h3>Commit message convention</h3>
+        <table class="t"><tbody>
+          <tr><td><code>data:</code></td><td>profiling, staging CSVs, data notes</td></tr>
+          <tr><td><code>feat:</code></td><td>new SQL, views, dashboard, notebook</td></tr>
+          <tr><td><code>fix:</code></td><td>a cleaning rule or query that was wrong</td></tr>
+          <tr><td><code>docs:</code></td><td>README, cleaning log, report, prompt log</td></tr>
+          <tr><td><code>chore:</code></td><td>structure, .gitignore, housekeeping</td></tr>
+        </tbody></table>
+      </div>
+      <div class="card reveal" style="--d:160ms">
+        <h3>Final README must have</h3>
+        <ul class="checklist" style="font-size:14.5px">
+          <li>✅ <span class="t">One-line summary + business problem</span></li>
+          <li>✅ <span class="t">Dashboard screenshot and 3–5 key insights with numbers</span></li>
+          <li>✅ <span class="t">How to reproduce (MySQL version, script order, path edit)</span></li>
+          <li>✅ <span class="t">Data-quality summary linking to the cleaning log</span></li>
+          <li>✅ <span class="t">Tools, team, and "synthetic data" disclaimer</span></li>
+        </ul>
+        <p class="note" style="margin:8px 0 0">Never commit passwords or <code>.env</code> files – the kit's <code>.gitignore</code> already excludes them. GitHub blocks files over 100 MB; this kit is ~4 MB.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 11 QUESTIONS ============================== -->
+<section class="section" id="questions">
+  <h2 class="reveal"><span class="num">11</span>20 Business Questions</h2>
+  <p class="lead reveal">Answer at least 15 in SQL (<a href="KartNova_Retail_Bootcamp_Kit/sql/04_analysis_questions.sql">sql/04_analysis_questions.sql</a>), each with a one-line insight that contains a number. Tick them off as you go.</p>
+  <div class="qfilters reveal" id="qFilters"></div>
+  <div class="card reveal" style="padding:4px 6px" id="qList"></div>
+</section>
+
+<!-- ============================== 12 PYTHON ============================== -->
+<section class="section" id="python">
+  <h2 class="reveal"><span class="num">12</span>Python Stretch <small class="note" style="font-weight:500">(optional, +5 bonus points)</small></h2>
+  <div class="grid g2">
+    <div class="card reveal">
+      <h3>Rebuild the order pipeline in pandas</h3>
+      <p class="note">Notebook: <a href="KartNova_Retail_Bootcamp_Kit/python/stretch_pandas_pipeline.ipynb">python/stretch_pandas_pipeline.ipynb</a> · <code>pip install -r python/requirements.txt</code></p>
+      <ol style="padding-left:20px;font-size:15px;margin:0">
+        <li>Read all 48 files with the right separator and encoding, <code>dtype=str</code>.</li>
+        <li>Remove junk rows; parse dates (incl. Pune's US format); keep the latest file per order line.</li>
+        <li>Fix numbers and codes; compute net sales.</li>
+        <li>Reconcile with <code>vw_sales_lines</code> exported from MySQL – explain every difference.</li>
+        <li>One matplotlib chart saved to <code>outputs/charts/</code>.</li>
+      </ol>
+    </div>
+    <div class="card reveal" style="--d:120ms">
+      <h3>Built-in checkpoints</h3>
+      <table class="t"><tbody>
+        <tr><td>Raw rows read by pandas</td><td><b>27,159</b> <span class="note">(MySQL staged 27,178 – why?)</span></td></tr>
+        <tr><td>Clean order lines</td><td><b>24,175</b></td></tr>
+        <tr><td>Distinct orders</td><td><b>15,036</b></td></tr>
+        <tr><td>Net sales (lakh)</td><td><b>469.48 ± 1%</b></td></tr>
+      </tbody></table>
+      <p class="note" style="margin:10px 0 0">Every checkpoint is an <code>assert</code> in the notebook – green means your pandas pipeline agrees with your SQL pipeline.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 13 RUBRIC ============================== -->
+<section class="section" id="rubric">
+  <h2 class="reveal"><span class="num">13</span>Rubric &amp; Demo Day</h2>
+  <div class="grid g2">
+    <div class="card reveal">
+      <h3>How you are scored (100 points)</h3>
+      <div class="rub" style="--c:#14B8A6"><span>Data cleaning &amp; cleaning log</span><div class="track"><i style="--w:100%;--d:0ms"></i></div><b>25</b></div>
+      <div class="rub" style="--c:#00758F"><span>SQL quality (schema, keys, correctness, views)</span><div class="track"><i style="--w:80%;--d:120ms"></i></div><b>20</b></div>
+      <div class="rub" style="--c:#F59E0B"><span>Analysis &amp; insights (15+ questions)</span><div class="track"><i style="--w:80%;--d:240ms"></i></div><b>20</b></div>
+      <div class="rub" style="--c:#217346"><span>Excel dashboard</span><div class="track"><i style="--w:60%;--d:360ms"></i></div><b>15</b></div>
+      <div class="rub" style="--c:#24292F"><span>GitHub repo &amp; README</span><div class="track"><i style="--w:40%;--d:480ms"></i></div><b>10</b></div>
+      <div class="rub" style="--c:#8957E5"><span>Copilot use &amp; prompt log</span><div class="track"><i style="--w:20%;--d:600ms"></i></div><b>5</b></div>
+      <div class="rub" style="--c:#F43F5E"><span>Presentation &amp; recommendations</span><div class="track"><i style="--w:20%;--d:720ms"></i></div><b>5</b></div>
+      <div class="rub" style="--c:#3776AB"><span>Bonus: Python reconciliation</span><div class="track"><i style="--w:20%;--d:840ms"></i></div><b>+5</b></div>
+    </div>
+    <div class="card reveal" style="--d:120ms">
+      <h3>Demo day (Day 4, 15:30)</h3>
+      <table class="t"><tbody>
+        <tr><td><b>7 min</b></td><td>Presentation: data challenge → pipeline → KPIs → 3 insights → live dashboard → recommendations (<a href="KartNova_Retail_Bootcamp_Kit/docs/06_Presentation_Guide.md">guide</a>)</td></tr>
+        <tr><td><b>3 min</b></td><td>Q&amp;A from the "leadership team" (instructor + another team)</td></tr>
+        <tr><td><b>5 min</b></td><td>Peer review of another team's repo with this rubric</td></tr>
+      </tbody></table>
+      <div class="callout ok" style="margin-bottom:0"><span>🏁</span><div><b>Submission = a link to your GitHub release v1.0</b>, containing the README, <code>sql/</code>, <code>docs/</code>, the dashboard workbook, <code>outputs/charts/dashboard.png</code> and the report.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 14 FAQ ============================== -->
+<section class="section" id="faq">
+  <h2 class="reveal"><span class="num">14</span>Troubleshooting &amp; FAQ</h2>
+  <div class="faq reveal" id="faqList"></div>
+</section>
+</main>
+
+<footer>
+  <div><b>KartNova Retail Analytics · 4-Day Data Bootcamp Capstone</b></div>
+  <div style="margin-top:6px">KartNova Retail Pvt. Ltd., its people, brands and data are fictional and generated for teaching. Checklist progress is saved in this browser only.</div>
+</footer>
+<button class="fab" id="toTop" type="button" aria-label="Back to top">↑</button>
+<script>
+/* =====================================================================
+   DATA
+   ===================================================================== */
+var TERM = [
+  ["p", "$ ls raw_data/orders"], ["", "east  north  south  west"],
+  ["p", "$ head -2 raw_data/orders/east/kn_east_orders_202510.csv"],
+  ["c", "order_id;line_no;order_date;customer_id;store_code;channel;…"],
+  ["c", "KNE250900095;2;2025-09-17;C00291;E-ONL-00;Website;…"],
+  ["p", "mysql> SOURCE sql/01_load_raw_data.sql"], ["ok", "Query OK · 27,178 order rows staged from 48 files"],
+  ["p", "mysql> SELECT COUNT(*) FROM fact_order_line;"], ["", "24175"], ["ok", "✓ control total matched"],
+  ["p", "$ git commit -m \"feat(sql): clean star schema\""], ["c", "[day-2-cleaning 3f9c2a1] 6 files changed"],
+  ["w", "🤖 Copilot suggestion accepted · verified with COUNT(*)"]
+];
+
+var SETUP = [
+  ["mysql", "MySQL Server 8.x and MySQL Workbench installed", "You can connect as a user that may CREATE DATABASE.", "SELECT VERSION();"],
+  ["infile", "LOCAL INFILE enabled on server and client", "SET GLOBAL local_infile = 1; plus OPT_LOCAL_INFILE=1 in the Workbench connection.", "SHOW GLOBAL VARIABLES LIKE 'local_infile';"],
+  ["excel", "Excel 365 (or 2021) with Power Query", "Data › Get Data › From File › From Folder is available.", "Data › Get Data"],
+  ["vscode", "VS Code with GitHub Copilot and Copilot Chat, signed in", "Open a .sql file, type a comment and watch for grey ghost text.", "Ctrl+Alt+I opens Chat"],
+  ["git", "Git installed and configured", "git config --global user.name \"…\" and user.email \"…\".", "git --version"],
+  ["github", "GitHub account and an empty repo: kartnova-retail-analytics", "Public or private, as your instructor says.", "git ls-remote <repo-url>"],
+  ["kit", "Kit copied to a short local path (not a synced cloud folder)", "e.g. C:/bootcamp/KartNova_Retail_Bootcamp_Kit – short paths avoid LOAD DATA errors.", "dir C:\\bootcamp"],
+  ["py", "(Optional) Python 3.10+ with pandas, openpyxl, matplotlib, jupyter", "pip install -r python/requirements.txt", "python --version"]
+];
+
+var K = "KartNova_Retail_Bootcamp_Kit/";
+var TREE = {n: "KartNova_Retail_Bootcamp_Kit/", d: "your GitHub repository", open: true, kids: [
+  {n: "README.md", f: "README.md", d: "start here · control totals", i: "📘"},
+  {n: ".gitignore", f: ".gitignore", d: "keeps temp files & secrets out", i: "🙈"},
+  {n: ".github/", d: "GitHub + Copilot config", kids: [
+    {n: "copilot-instructions.md", f: ".github/copilot-instructions.md", d: "project rules for Copilot", i: "🤖"},
+    {n: "pull_request_template.md", f: ".github/pull_request_template.md", d: "PR checklist", i: "🔀"}]},
+  {n: "docs/", d: "the story of the project", open: true, kids: [
+    {n: "00_stakeholder_inputs/", d: "email + kick-off notes", kids: [
+      {n: "2026-12-07_email_head_of_sales.txt", f: "docs/00_stakeholder_inputs/2026-12-07_email_head_of_sales.txt", d: "the ask", i: "✉️"},
+      {n: "2026-12-07_kickoff_meeting_notes.md", f: "docs/00_stakeholder_inputs/2026-12-07_kickoff_meeting_notes.md", d: "hints from IT, Finance, CRM", i: "🗒️"}]},
+    {n: "01_Project_Brief.md", f: "docs/01_Project_Brief.md", d: "scope, deliverables, definitions", i: "📄"},
+    {n: "02_Data_Dictionary.md", f: "docs/02_Data_Dictionary.md", d: "every column, clean types", i: "📖"},
+    {n: "03_Data_Cleaning_Log.md", f: "docs/03_Data_Cleaning_Log.md", d: "you fill this · DQ-IDs", i: "🧹"},
+    {n: "04_Analysis_Report_TEMPLATE.md", f: "docs/04_Analysis_Report_TEMPLATE.md", d: "final report skeleton", i: "📝"},
+    {n: "05_Copilot_Prompt_Log.md", f: "docs/05_Copilot_Prompt_Log.md", d: "responsible-AI log", i: "🤖"},
+    {n: "06_Presentation_Guide.md", f: "docs/06_Presentation_Guide.md", d: "7-minute demo plan", i: "🎤"}]},
+  {n: "raw_data/", d: "READ-ONLY · 54 files", open: true, kids: [
+    {n: "README.md", f: "raw_data/README.md", d: "formats of every source", i: "📘"},
+    {n: "orders/", d: "48 monthly exports", open: true, kids: [
+      {n: "north/", d: "12 × comma CSV", kids: [{n: "orders_north_2025-04.csv", f: "raw_data/orders/north/orders_north_2025-04.csv", i: "🧾"}, {n: "… 10 more …", i: "⋯"}, {n: "orders_north_2026-03.csv", f: "raw_data/orders/north/orders_north_2026-03.csv", i: "🧾"}]},
+      {n: "south/", d: "12 × different headers", kids: [{n: "SOUTH_SALES_EXPORT_APR2025.csv", f: "raw_data/orders/south/SOUTH_SALES_EXPORT_APR2025.csv", i: "🧾"}, {n: "… 10 more …", i: "⋯"}, {n: "SOUTH_SALES_EXPORT_MAR2026.csv", f: "raw_data/orders/south/SOUTH_SALES_EXPORT_MAR2026.csv", i: "🧾"}]},
+      {n: "east/", d: "12 × semicolon CSV", kids: [{n: "kn_east_orders_202504.csv", f: "raw_data/orders/east/kn_east_orders_202504.csv", i: "🧾"}, {n: "… 10 more …", i: "⋯"}, {n: "kn_east_orders_202603.csv", f: "raw_data/orders/east/kn_east_orders_202603.csv", i: "🧾"}]},
+      {n: "west/", d: "12 × comma CSV", kids: [{n: "orders_west_2025-04.csv", f: "raw_data/orders/west/orders_west_2025-04.csv", i: "🧾"}, {n: "… 10 more …", i: "⋯"}, {n: "orders_west_2026-03.csv", f: "raw_data/orders/west/orders_west_2026-03.csv", i: "🧾"}]}]},
+    {n: "customers/", d: "CRM", kids: [
+      {n: "crm_customer_master_2026-01-02.xlsx", f: "raw_data/customers/crm_customer_master_2026-01-02.xlsx", d: "full export", i: "📗"},
+      {n: "delta/", d: "Q1 2026 changes", kids: [{n: "crm_delta_2026Q1.csv", f: "raw_data/customers/delta/crm_delta_2026Q1.csv", d: "new + updated", i: "👥"}]}]},
+    {n: "products/", d: "PIM", kids: [{n: "product_catalogue_FY2025-26.xlsx", f: "raw_data/products/product_catalogue_FY2025-26.xlsx", d: "240 SKUs", i: "📗"}]},
+    {n: "returns/", d: "warehouses", kids: [{n: "returns_log_FY2025-26.txt", f: "raw_data/returns/returns_log_FY2025-26.txt", d: "pipe-delimited", i: "↩️"}]},
+    {n: "reference/", d: "stores + targets", kids: [
+      {n: "stores_master.csv", f: "raw_data/reference/stores_master.csv", d: "17 rows", i: "🏬"},
+      {n: "regional_sales_targets_FY2025-26.xlsx", f: "raw_data/reference/regional_sales_targets_FY2025-26.xlsx", d: "₹ lakh, wide", i: "🎯"}]}]},
+  {n: "sql/", d: "run 00 → 05", open: true, kids: [
+    {n: "00_create_database.sql", f: "sql/00_create_database.sql", d: "staging tables", i: "🐬"},
+    {n: "01_load_raw_data.sql", f: "sql/01_load_raw_data.sql", d: "54 LOAD DATA statements", i: "🐬"},
+    {n: "02_cleaning_TODO.sql", f: "sql/02_cleaning_TODO.sql", d: "worked examples + TODOs", i: "🐬"},
+    {n: "03_validation_checks.sql", f: "sql/03_validation_checks.sql", d: "control totals", i: "✅"},
+    {n: "04_analysis_questions.sql", f: "sql/04_analysis_questions.sql", d: "20 questions", i: "❓"},
+    {n: "05_views_for_excel.sql", f: "sql/05_views_for_excel.sql", d: "hand-over to Excel", i: "🪟"}]},
+  {n: "excel/", d: "dashboard", kids: [{n: "KartNova_Dashboard_TEMPLATE.xlsx", f: "excel/KartNova_Dashboard_TEMPLATE.xlsx", d: "wireframe + profiling sheet", i: "📗"}]},
+  {n: "python/", d: "optional stretch", kids: [
+    {n: "stretch_pandas_pipeline.ipynb", f: "python/stretch_pandas_pipeline.ipynb", d: "with asserts", i: "🐍"},
+    {n: "requirements.txt", f: "python/requirements.txt", i: "📄"}]},
+  {n: "copilot/", d: "prompts", kids: [{n: "Prompt_Library.md", f: "copilot/Prompt_Library.md", d: "18 prompts + red flags", i: "🤖"}]},
+  {n: "outputs/", d: "what you produce", kids: [
+    {n: "staging_csv/", d: "Day 1 · CSVs from .xlsx", kids: []}, {n: "cleaned_data/", d: "Day 3 · view exports", kids: []},
+    {n: "charts/", d: "dashboard.png", kids: []}, {n: "report/", d: "Day 4 · report + slides", kids: []}]}
+]};
+
+var RAWCLEAN = [
+  [" knw250900155", "KNW250900155", "space + lower case"], ["09/14/2025", "2025-09-14", "US date (Pune store)"],
+  ["CUST-01523", "C01523", "wrong ID format"], ["w-pun-02 ", "W-PUN-02", "case + trailing space"],
+  ["POS", "Store", "synonym"], ["knfa0012", "KN-FA-0012", "missing hyphens"],
+  ["₹3,099", "3099.00", "symbol + separator"], ["0.4", "40.00", "fraction, not %"],
+  ["CC", "Credit Card", "abbreviation"], ["delivered", "Delivered", "case"]
+];
+
+var BINGO = ["Title rows above the header", "Header repeated mid-file", "Footer & TOTAL rows", "Blank rows", "QA test orders",
+  "Exact duplicate rows", "Same order in two monthly files", "Different column names", "Semicolon delimiter", "Mixed date formats",
+  "Excel serial dates", "US dates from one store", "Two-digit year trap", "₹ symbols & commas in numbers", "Discount in 3 scales",
+  "Quantity as text / 0 / negative", "Many spellings of one code", "Spaces & case in IDs", "SKU without hyphens", "City aliases",
+  "Orphan keys", "Customer registered twice", "Catalogue price-revision rows", "Cost > MRP or missing cost", "Targets wide & in lakh"];
+
+var DAYS = [
+  {c: "#14B8A6", name: "Day 1", title: "Understand · Set up · Profile", goal: "Know the business ask and every raw file. Log 20+ data-quality issues before writing any SQL.",
+   slots: [["09:30", "Kick-off & business brief", "Read the email and meeting notes; agree success criteria and team roles.", "docs"],
+           ["10:00", "Setup & repository", "Finish the setup checklist, create the GitHub repo, push the kit as the first commit.", "gh"],
+           ["11:00", "Tour the raw folders", "Open one file from every folder; fill the 'Observed issues' column of the data dictionary.", "excel"],
+           ["12:00", "Power Query: combine & profile", "From Folder per region, rename South, semicolon for East, append; turn on column profiling.", "excel"],
+           ["13:00", "Lunch", "", ""],
+           ["14:00", "Issue hunt", "Log every issue with an ID, example and row count in docs/03_Data_Cleaning_Log.md. Play Issue Bingo.", "docs"],
+           ["15:30", "Staging CSVs", "Save customers, products and targets as CSV UTF-8 into outputs/staging_csv/.", "excel"],
+           ["16:00", "Stand-up & push", "3 things learned, 1 blocker. Commit and push branch day-1-profiling; open a PR.", "gh"]],
+   tasks: ["Setup checklist complete (section 02)", "GitHub repo created and kit pushed", "Brief summarised in 5 lines in the README",
+           "All 4 region folders combined in Power Query", "Profiling_Day1 sheet filled for every source", "20+ issues in the cleaning log with DQ-IDs",
+           "3 staging CSVs saved in outputs/staging_csv/", "Branch day-1-profiling pushed, PR opened"],
+   dod: ["Repo live with the kit and a day-1 branch", "20+ logged issues with real example values", "3 staging CSVs ready for MySQL", "Team decision principles agreed in the log"],
+   commit: "data: profile 54 raw files and log 22 data-quality issues",
+   tip: "Ask @workspace to compare the South and North order headers side by side – then check it against the files yourself."},
+  {c: "#00758F", name: "Day 2", title: "Load & Clean in MySQL", goal: "Turn 27,178 raw rows into a typed, keyed star schema that hits every control total.",
+   slots: [["09:30", "Create & load", "Edit the folder path, run 00 and 01, compare staged counts with the expected numbers printed by the script.", "mysql"],
+           ["10:15", "Study the worked examples", "fn_parse_date, map_city_alias, dim_store and dim_date in 02_cleaning_TODO.sql.", "mysql"],
+           ["10:45", "dim_product & dim_customer", "Latest catalogue row wins; the delta beats the master; duplicate people share one master_customer_id.", "mysql"],
+           ["13:00", "Lunch", "", ""],
+           ["14:00", "fact_order_line", "Steps G1–G8: junk → keys → dates → de-duplicate → numbers → codes → amounts → flags. Count after every step.", "mysql"],
+           ["16:00", "Returns, targets, validation", "Finish fact_return and fact_target; run 03_validation_checks.sql until every total matches.", "mysql"],
+           ["17:00", "PR & merge", "Paste the validation output into the PR description and merge day-2-cleaning.", "gh"]],
+   tasks: ["00 + 01 run; 27,178 order rows staged", "dim_store (16) and dim_date (365) built", "dim_product = 240 rows", "dim_customer = 7,150 IDs · 7,020 people",
+           "fact_order_line = 24,175 rows · 15,036 orders", "fact_return = 1,383 · fact_target = 48", "03_validation_checks.sql all green", "Cleaning-log summary filled; PR merged"],
+   dod: ["Running 02 top-to-bottom rebuilds every clean table", "All control totals within tolerance", "Every rule has a DQ-ID comment"],
+   commit: "feat(sql): clean star schema - 24,175 order lines reconciled",
+   tip: "Paste a MySQL error into Copilot Chat with /fix – then re-run your count to prove the fix really worked."},
+  {c: "#217346", name: "Day 3", title: "Analyse & Visualise", goal: "Answer the business questions with numbers and build the interactive dashboard.",
+   slots: [["09:30", "Sales & product questions", "Q1–Q9: KPIs, trend, regions vs targets, channels, top SKUs, margin, discounts.", "mysql"],
+           ["11:15", "Customer & operations questions", "Q10–Q18: Pareto, loyalty, repeat rate, returns, COD, delivery time, refunds.", "mysql"],
+           ["13:00", "Lunch", "", ""],
+           ["14:00", "Views → Excel", "Build the 4 TODO views, export to outputs/cleaned_data/, load with Power Query into the Data Model.", "excel"],
+           ["15:00", "Dashboard v1", "6 KPI cards, 5 charts, 4 slicers connected to every pivot. Every title states the insight.", "excel"],
+           ["16:30", "Stretch & insight notes", "Python reconciliation (optional); write a one-line insight under every SQL answer.", "py"]],
+   tasks: ["Q1–Q9 answered with insights", "Q10–Q18 answered with insights", "4 views created and exported", "Dashboard: KPI cards + 5 charts + slicers",
+           "Dashboard numbers match the SQL answers", "(Optional) Python notebook asserts pass", "Branch day-3-analysis pushed, PR opened"],
+   dod: ["15+ questions answered with a number in every insight", "Dashboard v1 and screenshot in outputs/charts/", "Views documented in 05_views_for_excel.sql"],
+   commit: "feat: answer 18 business questions and build dashboard v1",
+   tip: "Ask Copilot for the window-function skeleton (LAG, NTILE), then recalculate two rows by hand before you trust it."},
+  {c: "#8B5CF6", name: "Day 4", title: "Insights · Document · Demo", goal: "Turn analysis into decisions, publish a professional repo, and present it.",
+   slots: [["09:30", "Synthesis", "Pick the top 5 insights; turn them into 3–5 recommendations with ₹ impact and an owner.", "docs"],
+           ["11:00", "Report & docs", "Fill the report template, finish the cleaning log and the Copilot reflection.", "docs"],
+           ["12:30", "Repo polish & release", "Rewrite the README, add the screenshot, merge the last PR, tag v1.0, publish a GitHub release.", "gh"],
+           ["13:30", "Lunch", "", ""],
+           ["14:30", "Rehearse", "Two full run-throughs of the 7-minute demo, including one live slicer moment.", "docs"],
+           ["15:30", "Demo day", "Present, take questions, peer-review another team's repo with the rubric.", "docs"]],
+   tasks: ["3–5 recommendations quantified in ₹", "Report saved in outputs/report/", "README rewritten (screenshot, insights, how to reproduce)",
+           "Copilot prompt log: 10+ entries + reflection", "Release v1.0 published on GitHub", "Demo delivered; peer review submitted"],
+   dod: ["Release v1.0 link submitted", "Report and slides in outputs/report/", "A newcomer can rerun everything from the README"],
+   commit: "docs: final report, README and release notes for v1.0",
+   tip: "Let Copilot draft the README structure – but type every number yourself, straight from your queries."}
+];
+var TOOL = {docs: ["p-docs", "Docs"], gh: ["p-gh", "GitHub"], excel: ["p-excel", "Excel"], mysql: ["p-mysql", "MySQL"], py: ["p-py", "Python"]};
+
+var PLAY = [
+  {id: "Junk", t: "Rows that are not data", w: "Headers repeated mid-file, footers, West TOTAL rows, blank lines and QA test orders. Remove them first – and count what you removed.",
+   x: ["Filter order_id: untick (blanks), order_id, Order No and values starting with --- or ***.", "Filter customer_id ≠ TEST001 and store ≠ QA-TEST.", "Power Query: Home › Remove Rows › Remove Blank Rows."], xc: "", xl: "excel",
+   s: `WITH base AS (
+  SELECT *
+  FROM stg_orders
+  WHERE TRIM(order_id) <> ''                                   -- blank lines, West TOTAL rows
+    AND UPPER(TRIM(order_id)) NOT IN ('ORDER_ID', 'ORDER NO')  -- repeated headers
+    AND TRIM(order_id) NOT LIKE '---%'                         -- North footer
+    AND TRIM(order_id) NOT LIKE '***%'                         -- South footer
+    AND UPPER(TRIM(customer_id)) <> 'TEST001'                  -- QA test orders
+)
+SELECT COUNT(*) AS rows_kept FROM base;`},
+  {id: "Keys", t: "IDs with spaces, case and different formats", w: "' knw250900155', 'w-pun-02 ', 'knfa0012', 'CUST-01523' – joins fail silently until keys are normalised.",
+   x: ["Trim and upper-case codes; rebuild SKUs without hyphens; rebuild customer IDs to C + 5 digits."],
+   xc: `=UPPER(TRIM(A2))
+=IF(ISNUMBER(SEARCH("-", A2)), UPPER(TRIM(A2)), "KN-" & MID(UPPER(TRIM(A2)), 3, 2) & "-" & RIGHT(TRIM(A2), 4))
+=IF(B2="", "", "C" & TEXT(VALUE(SUBSTITUTE(SUBSTITUTE(UPPER(B2), "CUST-", ""), "C", "")), "00000"))`, xl: "excel",
+   s: `SELECT
+  UPPER(TRIM(order_id))                                                     AS order_id,
+  UPPER(TRIM(store_code))                                                   AS store_code,
+  REGEXP_REPLACE(UPPER(TRIM(sku)), '^KN([A-Z]{2})([0-9]{4})$', 'KN-$1-$2')  AS sku,
+  CASE WHEN TRIM(customer_id) = '' THEN NULL                                -- guest checkout
+       ELSE CONCAT('C', LPAD(REGEXP_SUBSTR(customer_id, '[0-9]+'), 5, '0'))
+  END                                                                       AS customer_id
+FROM stg_orders;`},
+  {id: "Dates", t: "Seven date layouts in one column", w: "Excel serials (45762), 2025-10-31, 31-Oct-25, 31/10/25, 31-10-2025, 31/10/2025 … plus two-digit years that land in the wrong century.",
+   x: ["Power Query: Change Type › Using Locale › Date › English (India) for day-first text.", "Formula 1 below turns dd/mm/yyyy text into a real date; formula 2 turns an Excel serial number into a date.", "Check DOBs: a '62' year may become 2062 – subtract 100 years when the date is in the future."],
+   xc: `=DATE(RIGHT(A2, 4), MID(A2, 4, 2), LEFT(A2, 2))
+=DATE(1899, 12, 30) + A2`, xl: "excel",
+   s: `-- fn_parse_date() is GIVEN in 02_cleaning_TODO.sql and recognises every layout above
+SELECT order_date,
+       fn_parse_date(order_date, FALSE) AS parsed
+FROM stg_orders
+WHERE region = 'North'
+LIMIT 20;`},
+  {id: "Pune", t: "One store, US dates", w: "IT says the Pune terminal exported month/day/year in the Aug-2025 to Jan-2026 files. 09/10/2025 is a valid date either way – only the business rule can save you.",
+   x: ["Add a Conditional Column: store = W-PUN-02 and file month between 2025-08 and 2026-01 → parse with Locale English (United States); otherwise English (India)."], xc: "", xl: "excel",
+   s: `SELECT order_id, store_code, file_month, order_date,
+       fn_parse_date(order_date,
+                     UPPER(TRIM(store_code)) = 'W-PUN-02'
+                     AND file_month BETWEEN '2025-08' AND '2026-01') AS order_date_clean
+FROM stg_orders
+WHERE UPPER(TRIM(store_code)) = 'W-PUN-02';`},
+  {id: "Dedup", t: "Duplicates and \"latest file wins\"", w: "Every monthly file repeats last month's orders whose status changed, and some files were exported twice. Keep exactly one row per order line: the newest.",
+   x: ["Sort by file month descending, wrap the step in Table.Buffer(), then Remove Duplicates on order_id + line_no – without the buffer Power Query may not keep the first row."],
+   xc: `Sorted  = Table.Buffer(Table.Sort(Source, {{"file_month", Order.Descending}})),
+Deduped = Table.Distinct(Sorted, {"order_id", "line_no"})`, xl: "m",
+   s: `WITH ranked AS (
+  SELECT s.*,
+         ROW_NUMBER() OVER (PARTITION BY UPPER(TRIM(order_id)), TRIM(line_no)
+                            ORDER BY file_month DESC, stg_id DESC) AS rn
+  FROM stg_orders AS s
+)
+SELECT COUNT(*) FROM ranked WHERE rn = 1;   -- after junk removal this must be 24,175`},
+  {id: "Numbers", t: "Numbers stored as text", w: "'₹1,299', 'Rs. 1299', '1,299.00', '2 pcs', '' – CAST fails or, worse, silently produces the wrong value.",
+   x: ["Remove symbols and separators, then convert. Excel 365's TEXTBEFORE handles '2 pcs'."],
+   xc: `=VALUE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(A2, "₹", ""), "Rs.", ""), ",", ""))
+=VALUE(TEXTBEFORE(A2 & " ", " "))`, xl: "excel",
+   s: `SELECT unit_price,
+       CAST(NULLIF(REGEXP_REPLACE(REPLACE(unit_price, 'Rs.', ''), '[^0-9.]', ''), '') AS DECIMAL(10,2)) AS price,
+       quantity,
+       CAST(REGEXP_SUBSTR(quantity, '-?[0-9]+') AS SIGNED)                                       AS qty
+FROM stg_orders;
+-- Why remove 'Rs.' first? Stripping non-digits from 'Rs. 1299' leaves '.1299'`},
+  {id: "Scale", t: "One column, three scales", w: "Finance: \"I've seen 10%, 0.1 and 10 all meaning ten percent.\" Pick a rule, prove it, flag the impossible values.",
+   x: ["Strip the % sign, convert, and multiply fractions by 100."], xc: `=IF(A2="", 0, LET(d, VALUE(SUBSTITUTE(A2, "%", "")), IF(d < 1, d*100, d)))`, xl: "excel",
+   s: `SELECT discount,
+       CASE
+         WHEN d IS NULL THEN 0          -- blank = no discount
+         WHEN d < 1     THEN d * 100    -- 0.1 -> 10
+         WHEN d > 100   THEN NULL       -- 110% -> flag it
+         ELSE d                         -- 10 or 10% -> 10
+       END AS discount_pct
+FROM (SELECT discount,
+             CAST(NULLIF(REPLACE(TRIM(discount), '%', ''), '') AS DECIMAL(6,3)) AS d
+      FROM stg_orders) AS x;`},
+  {id: "Codes", t: "Many spellings, one value", w: "Channel, payment mode, status, tier, gender, city, category … map every raw spelling to a short official list.",
+   x: ["Keep a two-column mapping table (raw → clean) on a sheet and XLOOKUP into it, or Merge it in Power Query."], xc: `=XLOOKUP(LOWER(TRIM(A2)), Map[raw], Map[clean], "UNMAPPED")`, xl: "excel",
+   s: `SELECT payment_mode,
+       CASE LOWER(TRIM(payment_mode))
+         WHEN 'upi'              THEN 'UPI'
+         WHEN 'cc'               THEN 'Credit Card'
+         WHEN 'credit card'      THEN 'Credit Card'
+         WHEN 'cash on delivery' THEN 'COD'
+         -- ... finish the list, then prove it
+       END AS payment_clean
+FROM stg_orders;
+-- Proof: GROUP BY payment_clean -> exactly 8 values and no NULL`},
+  {id: "Unpivot", t: "Targets: wide, and in lakh", w: "One column per month, values in ₹ lakh. Analysis needs one row per region and month, in rupees.",
+   x: ["Power Query: select Region → Transform › Unpivot Other Columns → rename Attribute = month, Value = target_lakh → add target_inr = target_lakh × 100000."], xc: "", xl: "excel",
+   s: `SELECT region, DATE('2025-04-01') AS month_start, CAST(apr_25 AS DECIMAL(10,2)) AS target_lakh FROM stg_targets_wide
+UNION ALL
+SELECT region, DATE('2025-05-01'), CAST(may_25 AS DECIMAL(10,2)) FROM stg_targets_wide
+-- ... 10 more months
+-- target_inr = target_lakh * 100000   (1 lakh = 1,00,000)`},
+  {id: "Orphans", t: "Orphans and duplicate people", w: "Orders for customer IDs that exist in no CRM file, returns for orders that do not exist, and customers who registered twice.",
+   x: ["=COUNTIFS(Customers[email], [@email]) > 1 flags shared emails.", "=ISNA(XLOOKUP(...)) finds order customer IDs missing from the CRM."], xc: "", xl: "excel",
+   s: `-- Orders whose customer is in no CRM file (keep the sale, flag the customer)
+SELECT f.customer_id, COUNT(*) AS order_lines
+FROM fact_order_line AS f
+LEFT JOIN dim_customer AS c ON c.customer_id = f.customer_id
+WHERE f.customer_id IS NOT NULL AND c.customer_id IS NULL
+GROUP BY f.customer_id;
+
+-- Same person, two IDs
+SELECT email, COUNT(*) AS ids, MIN(customer_id) AS keep_id
+FROM dim_customer
+WHERE email IS NOT NULL
+GROUP BY email
+HAVING COUNT(*) > 1;`}
+];
+
+var ERD = {
+  tables: [
+    {n: "fact_target", x: 390, y: 8, w: 220, c: "#F59E0B", f: ["*region", "*month_start", "target_inr"], d: 600},
+    {n: "dim_date", x: 30, y: 20, w: 230, c: "#3B82F6", f: ["*date_key", "month_start", "fiscal_quarter", "fiscal_month"], d: 150},
+    {n: "dim_product", x: 740, y: 20, w: 230, c: "#3B82F6", f: ["*sku", "category", "sub_category", "mrp · cost_price"], d: 250},
+    {n: "fact_order_line", x: 370, y: 136, w: 260, c: "#0F172A", f: ["*order_id", "*line_no", "order_date →", "customer_id →", "store_code →", "sku →", "quantity", "unit_price", "discount_pct", "net_amount", "order_status"], d: 0},
+    {n: "dim_customer", x: 30, y: 300, w: 230, c: "#3B82F6", f: ["*customer_id", "master_customer_id", "loyalty_tier", "city · region", "signup_date"], d: 350},
+    {n: "dim_store", x: 740, y: 300, w: 230, c: "#3B82F6", f: ["*store_code", "region", "city", "store_type"], d: 450},
+    {n: "fact_return", x: 390, y: 400, w: 220, c: "#F43F5E", f: ["*return_id", "order_id · sku →", "return_reason", "refund_amount"], d: 550}
+  ],
+  links: [["M260,80 C320,80 310,215 370,215", ""], ["M740,80 C690,80 680,265 630,265", ""], ["M260,360 C320,360 310,265 370,265", ""],
+          ["M740,355 C690,355 680,305 630,305", ""], ["M500,400 L500,370", ""], ["M500,96 L500,136", "dash"]]
+};
+
+var QUESTIONS = [
+  ["Q1", "sales", "Headline KPIs: net sales, orders, AOV, units, gross margin %", "SUM · COUNT DISTINCT (worked example)", "c"],
+  ["Q2", "sales", "Monthly net sales trend – which month peaked, and by how much?", "GROUP BY month · AVG() OVER ()", "c"],
+  ["Q3", "sales", "Net sales by region, H1 vs H2 – which region grew fastest?", "conditional aggregation", "i"],
+  ["Q4", "sales", "Target vs actual by region and month (after refunds)", "join fact_target · CTEs", "i"],
+  ["Q5", "sales", "Channel mix by fiscal quarter – is the App growing?", "% of total with SUM() OVER", "i"],
+  ["Q6", "products", "Top 10 SKUs by net sales and by units", "ORDER BY … LIMIT · RANK()", "c"],
+  ["Q7", "products", "Category net sales, gross margin and margin %", "joins · ratios", "c"],
+  ["Q8", "products", "Order lines sold below cost, by category and month", "CASE · filters", "i"],
+  ["Q9", "products", "Discount bands vs margin % – where does margin turn negative?", "CASE banding", "i"],
+  ["Q10", "customers", "Share of net sales from the top 10% of customers", "NTILE(10)", "a"],
+  ["Q11", "customers", "Loyalty tiers: customers, frequency, AOV, revenue share", "GROUP BY · ratios", "i"],
+  ["Q12", "customers", "Repeat purchase rate (customers with 2+ orders)", "subquery · HAVING", "c"],
+  ["Q13", "customers", "New customers per month by region", "MIN() first order", "i"],
+  ["Q14", "ops", "Return rate by category and the top 2 reasons", "ROW_NUMBER per group", "i"],
+  ["Q15", "ops", "Return reasons by warehouse – is the East different?", "pivot with CASE", "i"],
+  ["Q16", "ops", "Cancellation + RTO rate by payment mode; the cost of COD", "conditional rates", "i"],
+  ["Q17", "ops", "Average delivery days by region and channel", "DATEDIFF", "c"],
+  ["Q18", "ops", "Refunds as % of net sales by region", "join returns to orders", "i"],
+  ["Q19", "stretch", "Month-over-month growth % and 3-month moving average", "LAG · AVG() OVER ROWS", "a"],
+  ["Q20", "stretch", "RFM segmentation of customers", "NTILE(5) × 3", "a"]
+];
+var QAREAS = [["all", "All"], ["sales", "Sales"], ["products", "Products & margin"], ["customers", "Customers"], ["ops", "Returns & operations"], ["stretch", "Stretch"]];
+
+var FAQ = [
+  ["Error 3948: Loading local data is disabled", "Run <code>SET GLOBAL local_infile = 1;</code> as an admin user, then reconnect. Both the server and the client must allow LOCAL INFILE."],
+  ["Error 2068 in MySQL Workbench (LOAD DATA LOCAL INFILE rejected)", "Database › Manage Connections › your connection › Advanced › add <code>OPT_LOCAL_INFILE=1</code> to the <i>Others</i> box › reconnect. On the command line use <code>mysql --local-infile=1 -u root -p</code>."],
+  ["\"File not found\" from LOAD DATA", "Use forward slashes in the path (<code>C:/bootcamp/…</code>), make sure you replaced the folder path everywhere in 01, and keep the kit in a short, local folder."],
+  ["I see â‚¹ instead of ₹", "The file was read with the wrong encoding. The load script uses <code>CHARACTER SET utf8mb4</code>; in Excel import CSVs with Data › From Text/CSV and File Origin <b>65001: Unicode (UTF-8)</b>."],
+  ["Error 1418 when creating fn_parse_date", "Binary logging is on. Run once as admin: <code>SET GLOBAL log_bin_trust_function_creators = 1;</code> and re-run the CREATE FUNCTION block."],
+  ["Error 1292 / 1366: Truncated incorrect DECIMAL value", "You are casting text that still contains symbols (₹, commas, 'pcs'). Clean the text first, and use <code>NULLIF(…, '')</code> before <code>CAST</code>."],
+  ["Error 1062: Duplicate entry when inserting fact_return", "Around 100 orders contain the same SKU on two lines, so the join on (order_id, sku) matches twice. Keep one line per return with <code>ROW_NUMBER()</code>."],
+  ["My clean order count is not 24,175", "Check, in this order: junk rows removed? keys normalised before de-duplication (case and spaces)? de-duplicated on (order_id, line_no) keeping the latest file_month? test orders excluded?"],
+  ["Power Query only shows 1,000 rows in the column profile", "Click the status bar text <i>Column profiling based on top 1000 rows</i> and switch it to <i>entire data set</i>."],
+  ["Excel turned my dates into the wrong day/month", "Never let Excel guess. Import as Text, then Change Type › Using Locale and pick English (India) for day-first dates."],
+  ["Copilot shows no suggestions", "Check you are signed in (Copilot icon in the status bar), the file has a known extension (.sql, .py, .md), and Copilot is enabled for that language. Write a more specific comment."],
+  ["git push is rejected", "Pull first (<code>git pull</code>), resolve conflicts, then push. For authentication use Git Credential Manager (installed with Git for Windows) or <code>gh auth login</code>."]
+];
+</script>
+<script>
+(function () {
+  "use strict";
+  var STORE = "knBootcamp2026";
+  var st;
+  try { st = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { st = {}; }
+  ["setup", "tasks", "bingo", "q"].forEach(function (k) { st[k] = st[k] || {}; });
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(st)); } catch (e) {} }
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  var CHECK = '<span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+  function chk(group, id, label) {
+    return '<label class="chk"><input type="checkbox" data-g="' + group + '" data-id="' + id + '" aria-label="' + esc(label) + '"' +
+      (st[group][id] ? " checked" : "") + ">" + CHECK + "</label>";
+  }
+
+  /* ---------------- syntax highlighting + copy ---------------- */
+  var KW = "SELECT|FROM|WHERE|AND|OR|NOT|IN|AS|CASE|WHEN|THEN|ELSE|END|WITH|JOIN|LEFT|ON|GROUP|BY|ORDER|HAVING|LIMIT|UNION|ALL|INSERT|INTO|CREATE|VIEW|OVER|PARTITION|DESC|ASC|NULL|IS|LIKE|BETWEEN|DISTINCT|SHOW|GLOBAL|VARIABLES|COUNT|SUM|MIN|MAX|AVG|CAST|DECIMAL|SIGNED|DATE|TRIM|UPPER|LOWER|REPLACE|NULLIF|CONCAT|LPAD|REGEXP_REPLACE|REGEXP_SUBSTR|ROW_NUMBER|VERSION|FALSE|TRUE";
+  var SQL_RE = new RegExp("(--[^\\n]*)|('[^'\\n]*')|\\b(\\d+(?:\\.\\d+)?)\\b|\\b(" + KW + ")\\b", "g");
+  function hl(code, lang) {
+    var s = esc(code);
+    if (lang === "sql") {
+      return s.replace(SQL_RE, function (m, c, str, num, kw) {
+        if (c) return '<span class="cm">' + c + "</span>";
+        if (str) return '<span class="s">' + str + "</span>";
+        if (num) return '<span class="nm">' + num + "</span>";
+        return '<span class="k">' + kw + "</span>";
+      });
+    }
+    if (lang === "bash") {
+      return s.replace(/(#[^\n]*)|("[^"\n]*")|^(\s*)(git|cd|pip|python)\b/gm, function (m, c, str, sp, cmd) {
+        if (c) return '<span class="cm">' + c + "</span>";
+        if (str) return '<span class="s">' + str + "</span>";
+        return sp + '<span class="k">' + cmd + "</span>";
+      });
+    }
+    return s.replace(/("[^"\n]*")|\b([A-Z][A-Za-z0-9.]*)(?=\()/g, function (m, str, fn) {
+      return str ? '<span class="s">' + str + "</span>" : '<span class="fn">' + fn + "</span>";
+    });
+  }
+  function codeBlock(code, lang) {
+    var d = document.createElement("div");
+    d.className = "code";
+    d.innerHTML = '<span class="lbl">' + lang + '</span><button class="copy" type="button">Copy</button><pre></pre>';
+    $("pre", d).innerHTML = hl(code, lang);
+    return d;
+  }
+  $$("pre[data-lang]").forEach(function (p) { p.innerHTML = hl(p.textContent, p.getAttribute("data-lang")); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".copy");
+    if (!b) return;
+    var text = b.parentNode.querySelector("pre").textContent;
+    var done = function () { b.textContent = "Copied ✓"; b.classList.add("done"); setTimeout(function () { b.textContent = "Copy"; b.classList.remove("done"); }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+    else { var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (x) {} t.remove(); done(); }
+  });
+
+  /* ---------------- setup ---------------- */
+  $("#setupList").innerHTML = SETUP.map(function (s) {
+    return '<li class="' + (st.setup[s[0]] ? "done" : "") + '">' + chk("setup", s[0], s[1]) +
+      '<span class="t"><b>' + esc(s[1]) + "</b><small>" + esc(s[2]) + '</small></span><span class="verify">' + esc(s[3]) + "</span></li>";
+  }).join("");
+
+  /* ---------------- folder tree ---------------- */
+  function treeNode(n) {
+    if (n.kids) {
+      return '<li class="dir-li' + (n.open ? "" : " closed") + '"><div class="node dir" tabindex="0" role="button"><span class="chev">▾</span><span class="ic">📁</span>' +
+        esc(n.n) + (n.d ? '<span class="desc">' + esc(n.d) + "</span>" : "") + '</div><div class="kids"><ul>' + n.kids.map(treeNode).join("") + "</ul></div></li>";
+    }
+    var name = n.f ? '<a href="' + K + n.f + '">' + esc(n.n) + "</a>" : '<span class="note">' + esc(n.n) + "</span>";
+    return '<li><div class="node"><span class="chev"></span><span class="ic">' + (n.i || "📄") + "</span>" + name + (n.d ? '<span class="desc">' + esc(n.d) + "</span>" : "") + "</div></li>";
+  }
+  $("#tree").innerHTML = "<ul>" + treeNode(TREE) + "</ul>";
+  $$("#tree .node.dir").forEach(function (d) {
+    function t() { d.parentNode.classList.toggle("closed"); }
+    d.addEventListener("click", t);
+    d.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
+  });
+
+  /* ---------------- raw -> clean demo ---------------- */
+  var rcRow = $("#rawclean tbody tr");
+  function showRaw() { rcRow.innerHTML = RAWCLEAN.map(function (c) { return '<td class="bad" title="' + esc(c[2]) + '">' + esc(c[0]).replace(/ /g, "␣") + "</td>"; }).join(""); }
+  showRaw();
+  var cleaned = false;
+  $("#cleanBtn").addEventListener("click", function () {
+    cleaned = !cleaned;
+    if (!cleaned) { showRaw(); this.textContent = "✨ Clean this row"; $("#cleanNote").textContent = "Red cells are broken. Can you say what is wrong with each one before you click?"; return; }
+    $$("td", rcRow).forEach(function (td, i) {
+      setTimeout(function () { td.className = "fixed"; td.textContent = RAWCLEAN[i][1]; td.title = "Fixed: " + RAWCLEAN[i][2]; }, reduce ? 0 : i * 140);
+    });
+    this.textContent = "↺ Show raw again";
+    $("#cleanNote").textContent = "Fixes: " + RAWCLEAN.map(function (c) { return c[2]; }).join(" · ");
+  });
+
+  /* ---------------- bingo ---------------- */
+  function renderBingo() {
+    var n = BINGO.filter(function (_, i) { return st.bingo[i]; }).length;
+    $("#bingoTxt").textContent = n + " / " + BINGO.length + " found";
+    $("#bingoBar").style.width = (n / BINGO.length * 100) + "%";
+  }
+  $("#bingo").innerHTML = BINGO.map(function (b, i) {
+    return '<div class="bcell' + (st.bingo[i] ? " on" : "") + '" data-i="' + i + '" role="button" tabindex="0" aria-pressed="' + !!st.bingo[i] + '"><span class="n">' + (i + 1) + "</span>" + esc(b) + "</div>";
+  }).join("");
+  $$("#bingo .bcell").forEach(function (c) {
+    function t() {
+      var i = c.getAttribute("data-i");
+      if (st.bingo[i]) delete st.bingo[i]; else st.bingo[i] = true;
+      c.classList.toggle("on", !!st.bingo[i]); c.setAttribute("aria-pressed", !!st.bingo[i]);
+      save(); renderBingo(); progress();
+      if (Object.keys(st.bingo).length === BINGO.length) { var r = c.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 90); }
+    }
+    c.addEventListener("click", t);
+    c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t(); } });
+  });
+  $("#bingoReset").addEventListener("click", function () { st.bingo = {}; save(); $$("#bingo .bcell").forEach(function (c) { c.classList.remove("on"); }); renderBingo(); progress(); });
+  renderBingo();
+
+  /* ---------------- day plan ---------------- */
+  var activeDay = 0;
+  function dayDone(di) { return DAYS[di].tasks.filter(function (_, ti) { return st.tasks["d" + di + "-" + ti]; }).length; }
+  function renderTabs() {
+    $("#dayTabs").innerHTML = DAYS.map(function (d, i) {
+      return '<button class="dtab' + (i === activeDay ? " on" : "") + '" style="--c:' + d.c + '" data-d="' + i + '" role="tab" aria-selected="' + (i === activeDay) + '"><b>' + d.name + "</b><span>" + esc(d.title) + '</span><i class="dp" style="width:' + (dayDone(i) / d.tasks.length * 100) + '%"></i></button>';
+    }).join("");
+    $$(".dtab").forEach(function (b) { b.addEventListener("click", function () { activeDay = +b.getAttribute("data-d"); renderTabs(); renderDay(); }); });
+  }
+  function renderDay() {
+    var d = DAYS[activeDay], p = $("#dayPanel");
+    p.style.setProperty("--c", d.c);
+    p.innerHTML = '<div class="day-panel"><div class="day-head"><span class="pill" style="background:' + d.c + '">' + d.name + "</span><h3>" + esc(d.title) + '</h3><span class="goal">' + esc(d.goal) + '</span></div>' +
+      '<div class="grid g2"><div><div class="sched">' + d.slots.map(function (s) {
+        var t = TOOL[s[3]];
+        return '<div class="slot"><span class="time">' + s[0] + "</span> " + (t ? '<span class="pill ' + t[0] + '">' + t[1] + "</span>" : "") + '<div class="what">' + esc(s[1]) + "</div>" + (s[2] ? '<div class="how">' + esc(s[2]) + "</div>" : "") + "</div>";
+      }).join("") + '</div></div><div><ul class="checklist">' + d.tasks.map(function (t, ti) {
+        var id = "d" + activeDay + "-" + ti;
+        return '<li class="' + (st.tasks[id] ? "done" : "") + '">' + chk("tasks", id, t) + '<span class="t">' + esc(t) + "</span></li>";
+      }).join("") + '</ul><div class="card dod" style="margin-top:12px;box-shadow:none"><b>Definition of Done</b><ul>' + d.dod.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
+      '</ul></div><div class="commit"><span class="p">$</span> git commit -m "' + esc(d.commit) + '"</div>' +
+      '<div class="callout" style="border-color:#DDD6FE;background:#F5F3FF"><span>🤖</span><div><b>Copilot tip:</b> ' + esc(d.tip) + "</div></div></div></div></div>";
+  }
+  renderTabs(); renderDay();
+
+  /* ---------------- playbook ---------------- */
+  PLAY.forEach(function (c, i) {
+    var card = document.createElement("div");
+    card.className = "card pcard reveal";
+    card.innerHTML = '<div class="ph"><span class="id">P' + (i + 1 < 10 ? "0" : "") + (i + 1) + " · " + esc(c.id) + "</span><h4>" + esc(c.t) + '</h4></div><p class="why">' + esc(c.w) +
+      '</p><div class="seg" role="tablist"><button type="button" class="on" data-p="sql">🐬 MySQL</button><button type="button" data-p="xl">📗 Excel / Power Query</button></div><div class="panes"><div class="pane on" data-p="sql"></div><div class="pane" data-p="xl"><ul class="steps">' +
+      c.x.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul></div></div>";
+    $('.pane[data-p="sql"]', card).appendChild(codeBlock(c.s, "sql"));
+    if (c.xc) $('.pane[data-p="xl"]', card).appendChild(codeBlock(c.xc, c.xl));
+    $$(".seg button", card).forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$(".seg button", card).forEach(function (x) { x.classList.toggle("on", x === b); });
+        $$(".pane", card).forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-p") === b.getAttribute("data-p")); });
+      });
+    });
+    $("#playbook").appendChild(card);
+  });
+
+  /* ---------------- ERD ---------------- */
+  (function () {
+    var svg = "";
+    ERD.links.forEach(function (l) { svg += '<path class="lk ' + l[1] + '" d="' + l[0] + '"/>'; });
+    ERD.tables.forEach(function (t) {
+      var h = 32 + t.f.length * 18 + 8;
+      svg += '<g class="tbl" style="--d:' + t.d + 'ms"><rect class="box" x="' + t.x + '" y="' + t.y + '" width="' + t.w + '" height="' + h + '" rx="10"/>' +
+        '<rect x="' + t.x + '" y="' + t.y + '" width="' + t.w + '" height="30" rx="10" fill="' + t.c + '"/><rect x="' + t.x + '" y="' + (t.y + 16) + '" width="' + t.w + '" height="14" fill="' + t.c + '"/>' +
+        '<text class="hd" x="' + (t.x + 12) + '" y="' + (t.y + 21) + '">' + t.n + "</text>";
+      t.f.forEach(function (f, i) {
+        var pk = f.charAt(0) === "*";
+        svg += '<text class="fl' + (pk ? " pk" : "") + '" x="' + (t.x + 12) + '" y="' + (t.y + 48 + i * 18) + '">' + (pk ? "🔑 " + esc(f.slice(1)) : esc(f)) + "</text>";
+      });
+      svg += "</g>";
+    });
+    $("#erd").innerHTML = svg;
+  })();
+
+  /* ---------------- questions ---------------- */
+  var qArea = "all";
+  $("#qFilters").innerHTML = QAREAS.map(function (a) { return '<button type="button" class="qf' + (a[0] === qArea ? " on" : "") + '" data-a="' + a[0] + '">' + a[1] + "</button>"; }).join("");
+  function renderQ() {
+    var lv = {c: ["c", "core"], i: ["i", "intermediate"], a: ["a", "advanced"]};
+    $("#qList").innerHTML = QUESTIONS.filter(function (q) { return qArea === "all" || q[1] === qArea; }).map(function (q) {
+      return '<div class="q' + (st.q[q[0]] ? " done" : "") + '">' + chk("q", q[0], q[0] + " done") + '<span class="qid">' + q[0] + '</span><span class="qt">' + esc(q[2]) + "<small>" + esc(q[3]) + '</small></span><span class="lvl ' + lv[q[4]][0] + '">' + lv[q[4]][1] + "</span></div>";
+    }).join("");
+  }
+  $$(".qf").forEach(function (b) { b.addEventListener("click", function () { qArea = b.getAttribute("data-a"); $$(".qf").forEach(function (x) { x.classList.toggle("on", x === b); }); renderQ(); }); });
+  renderQ();
+
+  /* ---------------- FAQ ---------------- */
+  $("#faqList").innerHTML = FAQ.map(function (f) { return "<details><summary>" + esc(f[0]) + '</summary><div class="ans">' + f[1] + "</div></details>"; }).join("");
+
+  /* ---------------- checkbox handling + progress ---------------- */
+  var TOTAL = SETUP.length + DAYS.reduce(function (a, d) { return a + d.tasks.length; }, 0) + QUESTIONS.length;
+  function progress() {
+    var done = Object.keys(st.setup).length + Object.keys(st.tasks).length + Object.keys(st.q).length;
+    var pct = Math.round(done / TOTAL * 100);
+    $("#navPct").textContent = pct + "%";
+    $("#navRing").style.strokeDashoffset = 81.7 * (1 - done / TOTAL);
+  }
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (!t.matches || !t.matches("input[data-g]")) return;
+    var g = t.getAttribute("data-g"), id = t.getAttribute("data-id");
+    if (t.checked) st[g][id] = true; else delete st[g][id];
+    save();
+    var li = t.closest("li, .q");
+    if (li) li.classList.toggle("done", t.checked);
+    if (g === "tasks") {
+      renderTabs();
+      if (t.checked && dayDone(activeDay) === DAYS[activeDay].tasks.length) { var r = t.getBoundingClientRect(); burst(r.left, r.top, 90); }
+      else if (t.checked) { var r2 = t.getBoundingClientRect(); burst(r2.left + 10, r2.top + 10, 14); }
+    }
+    progress();
+  });
+  progress();
+
+  function burst(x, y, n) {
+    if (reduce) return;
+    var cols = ["#14B8A6", "#8B5CF6", "#F59E0B", "#3B82F6", "#F43F5E", "#22C55E"];
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement("span");
+      s.className = "confetti";
+      var a = Math.random() * Math.PI * 2, dist = 40 + Math.random() * (n > 30 ? 260 : 80);
+      s.style.left = x + "px"; s.style.top = y + "px"; s.style.background = cols[i % cols.length];
+      s.style.setProperty("--dx", Math.cos(a) * dist + "px");
+      s.style.setProperty("--dy", Math.sin(a) * dist + (n > 30 ? 160 : 50) + "px");
+      s.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+      document.body.appendChild(s);
+      setTimeout(function (el) { el.remove(); }.bind(null, s), 1500);
+    }
+  }
+
+  /* ---------------- terminal typing ---------------- */
+  (function () {
+    var box = $("#term");
+    if (reduce) { box.innerHTML = TERM.map(function (l) { return '<span class="' + l[0] + '">' + esc(l[1]) + "</span>"; }).join("\n"); return; }
+    function run() {
+      box.innerHTML = "";
+      var li = 0;
+      function next() {
+        if (li >= TERM.length) { setTimeout(run, 4200); return; }
+        var l = TERM[li++], span = document.createElement("span");
+        span.className = l[0];
+        box.appendChild(span);
+        var cur = document.createElement("span"); cur.className = "cursor";
+        if (l[0] === "p") {
+          var i = 0;
+          box.appendChild(cur);
+          (function type() {
+            span.textContent = l[1].slice(0, ++i);
+            if (i < l[1].length) setTimeout(type, 22 + Math.random() * 30);
+            else { cur.remove(); box.appendChild(document.createTextNode("\n")); setTimeout(next, 260); }
+          })();
+        } else {
+          span.textContent = l[1];
+          box.appendChild(document.createTextNode("\n"));
+          setTimeout(next, 380);
+        }
+      }
+      next();
+    }
+    setTimeout(run, 700);
+  })();
+
+  /* ---------------- Copilot ghost-text demo ---------------- */
+  (function () {
+    var body = $("#edBody"), state = $("#edState"), key = $("#tabKey");
+    var comment = "-- DQ-07: map every payment_mode spelling to 8 clean values";
+    var ghost = ["SELECT payment_mode,", "       CASE LOWER(TRIM(payment_mode))", "         WHEN 'upi'              THEN 'UPI'", "         WHEN 'cc'               THEN 'Credit Card'",
+                 "         WHEN 'cash on delivery' THEN 'COD'", "         WHEN 'netbanking'       THEN 'Net Banking'", "       END AS payment_clean", "FROM stg_orders;"];
+    var toast = document.createElement("div"); toast.className = "toast"; toast.textContent = "✓ verify: GROUP BY payment_clean → expect 8 values, 0 NULL";
+    function colour(t) {
+      return esc(t).replace(/('[^']*')|\b(SELECT|CASE|WHEN|THEN|END|AS|FROM|LOWER|TRIM)\b/g, function (m, s, k) { return s ? '<span class="st">' + s + "</span>" : '<span class="kw">' + k + "</span>"; });
+    }
+    function line(no, html, cls) { return '<div class="ln ' + (cls || "") + '"><span class="no">' + no + '</span><span class="tx">' + html + "</span></div>"; }
+    function cycle() {
+      body.innerHTML = ""; body.appendChild(toast); toast.classList.remove("show");
+      state.textContent = "ready";
+      var row = document.createElement("div"); body.insertBefore(row, toast);
+      var i = 0;
+      (function type() {
+        row.innerHTML = line(1, '<span class="cmt">' + esc(comment.slice(0, ++i)) + "</span>");
+        if (i < comment.length) { setTimeout(type, reduce ? 0 : 28); return; }
+        state.textContent = "suggesting…";
+        setTimeout(function () {
+          var g = document.createElement("div");
+          g.innerHTML = ghost.map(function (t, k) { return line(k + 2, colour(t), "ghost"); }).join("");
+          body.insertBefore(g, toast);
+          setTimeout(function () {
+            key.classList.remove("press"); void key.offsetWidth; key.classList.add("press");
+            $$(".ghost", g).forEach(function (l) { l.classList.remove("ghost"); l.classList.add("accept"); });
+            state.textContent = "accepted – now verify";
+            toast.classList.add("show");
+            setTimeout(cycle, 4200);
+          }, 1700);
+        }, 600);
+      })();
+    }
+    if (reduce) {
+      body.innerHTML = line(1, '<span class="cmt">' + esc(comment) + "</span>") + ghost.map(function (t, k) { return line(k + 2, colour(t)); }).join("");
+    } else cycle();
+  })();
+
+  /* ---------------- counters, reveal, nav, scrollbar ---------------- */
+  function countUp(el) {
+    var target = +el.getAttribute("data-count"), suffix = el.getAttribute("data-suffix") || "";
+    if (reduce) { el.textContent = target.toLocaleString("en-IN") + suffix; return; }
+    var t0 = null;
+    (function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 1300), v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      el.textContent = v.toLocaleString("en-IN") + (p === 1 ? suffix : "");
+      if (p < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+  setTimeout(function () { $$(".stats [data-count]").forEach(countUp); }, 600);
+  var reveals = $$(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("in");
+        $$("[data-count]", en.target).forEach(countUp);
+        io.unobserve(en.target);
+      });
+    }, {threshold: 0.08, rootMargin: "0px 0px -40px 0px"});
+    reveals.forEach(function (r) { io.observe(r); });
+    var links = $$("nav.top a");
+    var nio = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) {
+          var on = a.getAttribute("href") === "#" + en.target.id;
+          a.classList.toggle("active", on);
+          if (on && window.innerWidth < 900) a.parentNode.parentNode.scrollLeft = a.offsetLeft - 40;
+        });
+      });
+    }, {rootMargin: "-45% 0px -50% 0px"});
+    $$("main .section").forEach(function (s) { nio.observe(s); });
+  } else reveals.forEach(function (r) { r.classList.add("in"); });
+  var bar = $("#scrollbar"), fab = $("#toTop"), ticking = false;
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? h.scrollTop / max : 0) + ")";
+    fab.classList.toggle("show", h.scrollTop > 700);
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+  fab.addEventListener("click", function () { window.scrollTo({top: 0, behavior: reduce ? "auto" : "smooth"}); });
+  onScroll();
+  window.addEventListener("beforeprint", function () {
+    reveals.forEach(function (r) { r.classList.add("in"); });
+    $$("#tree .dir-li").forEach(function (d) { d.classList.remove("closed"); });
+    var all = "";
+    DAYS.forEach(function (_, i) { activeDay = i; renderDay(); all += $("#dayPanel").innerHTML; });
+    $("#dayPanel").innerHTML = all;
+  });
+  window.addEventListener("afterprint", function () { activeDay = 0; renderTabs(); renderDay(); });
+
+  /* On GitHub Pages, open kit files in the GitHub file viewer (rendered Markdown, downloadable .xlsx). */
+  if (/\.github\.io$/i.test(location.hostname)) {
+    var owner = location.hostname.split(".")[0], repo = location.pathname.split("/")[1];
+    if (repo) {
+      $$('a[href^="KartNova_Retail_Bootcamp_Kit/"]').forEach(function (a) {
+        a.href = "https://github.com/" + owner + "/" + repo + "/blob/main/" + a.getAttribute("href");
+        a.target = "_blank"; a.rel = "noopener";
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+From:    Ananya Rao <ananya.rao@kartnova.example>
+To:      Analytics Bootcamp Team <analytics-team@kartnova.example>
+Cc:      Vikram Mehta (CFO); Sourav Das (Head of Supply Chain); Fatima Khan (CRM Manager)
+Date:    Mon, 07 Dec 2026 09:40 IST
+Subject: FY 2025-26 performance deep-dive for the strategy offsite – need it by Friday
+
+Hi team,
+
+Our FY 2026-27 strategy offsite is next week and the board wants a proper, data-backed look at last
+financial year (FY 2025-26, April 2025 to March 2026). Right now every team quotes different numbers,
+so I need ONE version of the truth.
+
+I've asked IT to drop every raw export we have into a shared folder (raw_data). Please don't trust any of
+it blindly – the regional systems are all different and some of them are, frankly, a mess.
+
+What I need by Friday:
+  1. How much did we really sell (net of discounts, cancellations and returns), month by month and
+     region by region? Did each region hit its target?
+  2. Which categories and products make us money, and where are discounts eating our margin?
+  3. Who are our best customers? Does the loyalty programme actually work?
+  4. Returns and failed deliveries are hurting us. Where, why, and how much? Sourav thinks the East has a
+     logistics problem – please check.
+  5. Is cash-on-delivery worth it?
+  6. Three to five clear recommendations for FY 2026-27, with numbers.
+
+Please also give me an Excel dashboard I can play with (filters for region, month, channel, category)
+and keep all your work in a GitHub repo so the BI team can rerun it next year.
+
+Thanks,
+Ananya
+Head of Sales & Growth, KartNova Retail
+(KartNova Retail is a fictional company created for this training project.)

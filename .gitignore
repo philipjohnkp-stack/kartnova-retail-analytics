@@ -1,0 +1,29 @@
+# macOS / Windows clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Office lock / temp files (created while a workbook is open)
+~$*
+*.tmp
+
+# Secrets – never commit passwords or connection strings
+.env
+*.env
+.my.cnf
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Editors
+.vscode/
+.idea/
+
+# Logs (use .txt/.md for committed run logs)
+*.log
+__pycache__/
