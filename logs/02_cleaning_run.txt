@@ -1,0 +1,154 @@
+>>> sql/02_cleaning.sql
++------------+------------+------------+------------+------------+------------+
+| serial     | iso        | dmon       | dmy_dash   | dmy        | us         |
++------------+------------+------------+------------+------------+------------+
+| 2025-10-31 | 2025-10-31 | 2025-10-31 | 2025-10-31 | 2025-10-31 | 2025-10-31 |
++------------+------------+------------+------------+------------+------------+
++-----------+---------+---------+-------+------+--------------+-------------+
+| inr_comma | rs_dot  | commas  | pct   | pcs  | free_is_null | proper      |
++-----------+---------+---------+-------+------+--------------+-------------+
+|   1299.00 | 1299.00 | 1299.00 | 10.00 | 2.00 |         NULL | Sunil Kumar |
++-----------+---------+---------+-------+------+--------------+-------------+
++------------+--------------------------------+-------------+-------------+--------+------------+------------+
+| store_code | store_name                     | city        | state       | region | store_type | opened_on  |
++------------+--------------------------------+-------------+-------------+--------+------------+------------+
+| E-BBS-02   | KartNova Saheed Nagar          | Bhubaneswar | Odisha      | East   | Express    | 2023-04-14 |
+| E-KOL-01   | KartNova Park Street           | Kolkata     | West Bengal | East   | Flagship   | 2020-10-02 |
+| E-ONL-00   | East Online Fulfilment Centre  | Kolkata     | West Bengal | East   | Online FC  | 2020-01-01 |
+| E-PAT-03   | KartNova Boring Road           | Patna       | Bihar       | East   | Express    | 2024-01-26 |
+| N-DEL-01   | KartNova Connaught Place       | New Delhi   | Delhi       | North  | Flagship   | 2019-08-15 |
+| N-GGN-02   | KartNova Cyber Hub             | Gurugram    | Haryana     | North  | Express    | 2021-03-01 |
+| N-JAI-03   | KartNova MI Road               | Jaipur      | Rajasthan   | North  | Express    | 2022-11-10 |
+| N-ONL-00   | North Online Fulfilment Centre | New Delhi   | Delhi       | North  | Online FC  | 2019-01-01 |
+| S-BLR-01   | KartNova Indiranagar           | Bengaluru   | Karnataka   | South  | Flagship   | 2018-06-01 |
+| S-CHE-02   | KartNova T. Nagar              | Chennai     | Tamil Nadu  | South  | Express    | 2020-01-20 |
+| S-HYD-03   | KartNova Banjara Hills         | Hyderabad   | Telangana   | South  | Express    | 2021-09-05 |
+| S-ONL-00   | South Online Fulfilment Centre | Bengaluru   | Karnataka   | South  | Online FC  | 2018-01-01 |
+| W-AHM-03   | KartNova CG Road               | Ahmedabad   | Gujarat     | West   | Express    | 2022-05-01 |
+| W-MUM-01   | KartNova Bandra West           | Mumbai      | Maharashtra | West   | Flagship   | 2018-12-01 |
+| W-ONL-00   | West Online Fulfilment Centre  | Mumbai      | Maharashtra | West   | Online FC  | 2018-01-01 |
+| W-PUN-02   | KartNova Koregaon Park         | Pune        | Maharashtra | West   | Express    | 2020-02-14 |
++------------+--------------------------------+-------------+-------------+--------+------------+------------+
++----------------+---------------+---------------+----------+
+| fiscal_quarter | MIN(date_key) | MAX(date_key) | COUNT(*) |
++----------------+---------------+---------------+----------+
+| Q1             | 2025-04-01    | 2025-06-30    |       91 |
+| Q2             | 2025-07-01    | 2025-09-30    |       92 |
+| Q3             | 2025-10-01    | 2025-12-31    |       92 |
+| Q4             | 2026-01-01    | 2026-03-31    |       90 |
++----------------+---------------+---------------+----------+
++------------------+---------+------------+
+| dim_product_rows | flagged | categories |
++------------------+---------+------------+
+|              240 |       5 |          8 |
++------------------+---------+------------+
++--------------+-------------+------------+
+| customer_ids | real_people | from_delta |
++--------------+-------------+------------+
+|         7150 |        7020 |        880 |
++--------------+-------------+------------+
++----------------------+-----------------+----------------+
+| fact_order_line_rows | distinct_orders | net_sales_lakh |
++----------------------+-----------------+----------------+
+|                24175 |           15036 |         468.95 |
++----------------------+-----------------+----------------+
++------------------+--------------+
+| fact_return_rows | refunds_lakh |
++------------------+--------------+
+|             1383 |        30.36 |
++------------------+--------------+
++------------------+----------------+
+| fact_target_rows | fy_target_lakh |
++------------------+----------------+
+|               48 |         442.20 |
++------------------+----------------+
++-------+-----------------+---------------+------------------------------------------------------------------------------------------------------------+
+| dq_id | clean_table     | rows_affected | rule                                                                                                       |
++-------+-----------------+---------------+------------------------------------------------------------------------------------------------------------+
+| DQ-01 | fact_order_line |            24 | Delete footer rows (--- End of export / *** End of Report ***)                                             |
+| DQ-02 | fact_order_line |            12 | Delete West TOTAL rows                                                                                     |
+| DQ-03 | fact_order_line |             6 | Delete repeated header rows                                                                                |
+| DQ-04 | fact_order_line |            19 | Delete blank lines                                                                                         |
+| DQ-05 | fact_order_line |            17 | Delete QA test orders (TEST-0001 / TEST001 / QA-TEST)                                                      |
+| DQ-06 | fact_order_line |           649 | UPPER(TRIM(order_id))                                                                                      |
+| DQ-07 | fact_order_line |          2925 | De-duplicate to one row per (order_id, line_no): surplus rows removed                                      |
+| DQ-08 | fact_order_line |          2681 | ...lines present in two monthly files: latest file wins (distinct lines)                                   |
+| DQ-09 | fact_order_line |         14115 | Parse dd/mm/yyyy order dates                                                                               |
+| DQ-10 | fact_order_line |          7909 | Parse dd-mm-yyyy order dates                                                                               |
+| DQ-11 | fact_order_line |           605 | Parse dd-Mon-yy order dates                                                                                |
+| DQ-12 | fact_order_line |           140 | Convert Excel serial numbers to dates                                                                      |
+| DQ-13 | fact_order_line |           116 | Parse dd/mm/yy two-digit-year dates (2025/26)                                                              |
+| DQ-14 | fact_order_line |           162 | Read W-PUN-02 Aug-25..Jan-26 slash dates as MM/DD/YYYY (rows where the reading changes the date)           |
+| DQ-15 | fact_order_line |          3637 | Customer id -> C + 5 digits (CUST-01234, c1234 ...)                                                        |
+| DQ-16 | fact_order_line |           737 | Blank customer_id kept as NULL = guest checkout (clean lines)                                              |
+| DQ-17 | fact_order_line |           505 | UPPER(TRIM(store_code))                                                                                    |
+| DQ-18 | fact_order_line |          2146 | SKU -> KN-XX-0000                                                                                          |
+| DQ-19 | fact_order_line |          8708 | channel -> Website / App / Store                                                                           |
+| DQ-20 | fact_order_line |          6274 | payment_mode -> 8 standard values                                                                          |
+| DQ-21 | fact_order_line |          5927 | order_status -> 6 standard values                                                                          |
+| DQ-22 | fact_order_line |           275 | Quantity: strip unit / decimal (2 pcs, 1.0)                                                                |
+| DQ-23 | fact_order_line |            86 | Blank/zero quantity: from another copy, else 1 (clean lines flagged)                                       |
+| DQ-24 | fact_order_line |            87 | Negative quantity -> ABS (clean lines flagged)                                                             |
+| DQ-25 | fact_order_line |             4 | Bulk quantity kept and flagged                                                                             |
+| DQ-26 | fact_order_line |          5991 | unit_price: strip ₹ / Rs. / commas                                                                         |
+| DQ-27 | fact_order_line |           163 | Blank unit_price: other copy, else catalogue price on the order date (clean lines flagged)                 |
+| DQ-28 | fact_order_line |          9820 | discount -> percent (strip %, fraction x 100)                                                              |
+| DQ-29 | fact_order_line |          1611 | Blank discount -> 0 (clean lines flagged)                                                                  |
+| DQ-30 | fact_order_line |             9 | Discount > 100% -> 10 (clean lines flagged)                                                                |
+| DQ-31 | fact_order_line |          2671 | shipping_fee: Free -> 0, strip ₹                                                                           |
+| DQ-32 | fact_order_line |            17 | Shipping kept on line 1 only (surplus fee copies zeroed)                                                   |
+| DQ-33 | fact_order_line |           775 | ship_pincode: remove spaces; invalid -> NULL (clean lines flagged)                                         |
+| DQ-34 | fact_order_line |            12 | South files loaded with an explicit column map (files)                                                     |
+| DQ-35 | fact_order_line |            12 | East files loaded with ; delimiter (files)                                                                 |
+| DQ-36 | dim_customer    |             7 | Title rows skipped + blank rows dropped in the staging CSV export                                          |
+| DQ-37 | dim_customer    |            71 | UPPER(TRIM(customer_id))                                                                                   |
+| DQ-38 | dim_customer    |            38 | Duplicate customer_id in the master -> one row kept                                                        |
+| DQ-39 | dim_customer    |            60 | Delta record replaces the master record                                                                    |
+| DQ-40 | dim_customer    |           820 | Delta-only (new) customers appended                                                                        |
+| DQ-41 | dim_customer    |           354 | Name: trim and collapse spaces                                                                             |
+| DQ-42 | dim_customer    |           369 | Name: 'Last, First' -> 'First Last'                                                                        |
+| DQ-43 | dim_customer    |           356 | Name: remove Mr./Ms./Mrs./Dr.                                                                              |
+| DQ-44 | dim_customer    |          1098 | Name: proper-case ALL CAPS / lower case                                                                    |
+| DQ-45 | dim_customer    |          5053 | Gender -> Male / Female / Other / Unknown (rows whose spelling changed)                                    |
+| DQ-46 | dim_customer    |          5594 | DOB parsed from non-ISO layouts (incl. 2-digit years); future dates -100 years                             |
+| DQ-47 | dim_customer    |            71 | Placeholder DOB 1900-01-01 -> NULL (clean customers flagged)                                               |
+| DQ-48 | dim_customer    |           218 | Blank DOB kept NULL (clean customers flagged)                                                              |
+| DQ-49 | dim_customer    |           164 | Invalid e-mail -> NULL (clean customers flagged)                                                           |
+| DQ-50 | dim_customer    |           555 | E-mail lower-cased / trimmed                                                                               |
+| DQ-51 | dim_customer    |           226 | Blank e-mail kept NULL (clean customers flagged)                                                           |
+| DQ-52 | dim_customer    |          2849 | Mobile -> last 10 digits                                                                                   |
+| DQ-53 | dim_customer    |            63 | Invalid mobile -> NULL (clean customers flagged)                                                           |
+| DQ-54 | dim_customer    |          3751 | City -> canonical city via map_city_alias (rows whose spelling changed)                                    |
+| DQ-55 | dim_customer    |          2907 | State code / spelling -> full state name (rows changed)                                                    |
+| DQ-56 | dim_customer    |          3212 | Loyalty tier -> Platinum / Gold / Silver / None (rows changed)                                             |
+| DQ-57 | dim_customer    |          6214 | Marketing opt-in -> 1 / 0 (rows changed)                                                                   |
+| DQ-58 | dim_customer    |          3804 | Signup date parsed (dd-mm-yyyy layout)                                                                     |
+| DQ-59 | dim_customer    |           130 | Duplicate registrations linked: ids re-pointed to the earliest-signup master id                            |
+| DQ-60 | dim_customer    |           128 | Placeholder e-mail 'na' set to NULL (so it is not used to match customers)                                 |
+| DQ-61 | dim_product     |            14 | UPPER(TRIM(sku))                                                                                           |
+| DQ-62 | dim_product     |            12 | Price revisions: latest row kept, older rows in product_price_history                                      |
+| DQ-63 | dim_product     |            41 | Category derived from the SKU code                                                                         |
+| DQ-64 | dim_product     |            13 | Sub-category: canonical (most frequent) spelling                                                           |
+| DQ-65 | dim_product     |            76 | MRP: strip ₹ and commas                                                                                    |
+| DQ-66 | dim_product     |             3 | Blank cost price kept NULL and flagged NO_COST                                                             |
+| DQ-67 | dim_product     |             2 | Cost > MRP kept and flagged COST_GT_MRP                                                                    |
+| DQ-68 | dim_product     |           126 | launch_date parsed (dd-mm-yyyy layout)                                                                     |
+| DQ-69 | dim_product     |            32 | Status -> Active / Discontinued                                                                            |
+| DQ-70 | dim_product     |             6 | Blank brand kept NULL                                                                                      |
+| DQ-71 | fact_return     |             3 | Delete blank rows                                                                                          |
+| DQ-72 | fact_return     |            27 | Delete duplicate return_id rows (keep first)                                                               |
+| DQ-73 | fact_return     |           216 | order_ref: strip ORD#, UPPER                                                                               |
+| DQ-74 | fact_return     |           120 | SKU -> KN-XX-0000                                                                                          |
+| DQ-75 | fact_return     |           584 | return_date parsed (dd/mm/yyyy and dd-Mon-yyyy layouts)                                                    |
+| DQ-76 | fact_return     |          1132 | Free-text reason -> 6 standard reasons (rows changed)                                                      |
+| DQ-77 | fact_return     |           403 | refund_amt: strip ₹ and commas                                                                             |
+| DQ-78 | fact_return     |           271 | item_condition proper-cased                                                                                |
+| DQ-79 | dim_store       |             1 | Exclude QA test store                                                                                      |
+| DQ-80 | dim_store       |             6 | Region letter / case -> North South East West                                                              |
+| DQ-81 | dim_store       |             9 | City alias -> canonical city                                                                               |
+| DQ-82 | dim_store       |            10 | opened_on parsed (dd/mm/yyyy layout)                                                                       |
+| DQ-83 | fact_target     |            48 | Unpivot 12 month columns, lakh -> rupees (rows produced)                                                   |
+| DQ-84 | fact_order_line |            38 | Orphan customer ids (in no CRM file) kept and flagged ORPHAN_CUSTOMER (clean lines)                        |
+| DQ-85 | fact_return     |            13 | Orphan returns (order line not found) removed                                                              |
+| DQ-86 | fact_order_line |            67 | Orphan customer id on one line of an order whose other lines carry a valid customer -> order customer used |
++-------+-----------------+---------------+------------------------------------------------------------------------------------------------------------+
