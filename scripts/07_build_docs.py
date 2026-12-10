@@ -140,7 +140,7 @@ Raw exports from five systems (54 files, 27,178 order rows) were profiled, clean
 `FactSales` (one row per order line, {cnt['FactSales']:,}) → `DimCustomer` ({cnt['DimCustomer']:,} incl. `GUEST` and `UNKNOWN` members), `DimProduct` ({cnt['DimProduct']}), `DimDate` ({cnt['DimDate']}), `DimStore` ({cnt['DimStore']}); `FactReturn` ({cnt['FactReturn']:,}) and `FactTarget` ({cnt['FactTarget']}) support the dashboard.
 Revenue = `net_amount` of lines not Cancelled/RTO, before refunds; profit = revenue − cost on lines whose SKU has a cost price.
 
-## Dashboard (`KartNova_Dashboard_Final.xlsx`)
+## Dashboard (`dashboard/KartNova_Dashboard_Final.xlsx`)
 Executive Summary (8 KPI cards + insights + 3 dropdown filters: Region, Category, Channel), Monthly Trends, Top Products, Top Customers, Profit Analysis, Regional Performance – all driven by SUMIFS formulas over an Excel table and native Excel charts; recalculation verified in Excel against independent SQL totals.
 > **Not included:** native PivotTables, PivotCharts, slicers and Power Query connections (the generating tools cannot author them). Insert them in Excel from the `tblSales` table on the `Data` sheet if required.
 
@@ -165,7 +165,20 @@ python scripts/08_final_qa.py                    # reports/Final_QA_Report.xlsx
 ```
 
 ## Repository layout
-`raw_data/` (read-only) · `staging/` · `sql/` · `scripts/` · `docs/` · `reports/` · `exports/` · `dashboard/` · `logs/` · `outputs/` (kit folders) · analytics and dashboard workbooks also copied to the project root.
+```text
+kartnova_retail_analytics/
+├── README.md
+├── raw_data/      source exports (read-only, never edited)
+├── staging/       CSVs exported from the .xlsx sources
+├── sql/           00 create · 01 load · 02 cleaning · 03 validation · 04 model
+├── scripts/       Python build steps 01-08 and run_sql.sh
+├── docs/          profiling report, issue catalogue, cleaning log, PDF report, images/
+├── reports/       validation report and final QA report
+├── exports/       KartNova_Analytics_Final.xlsx
+├── dashboard/     KartNova_Dashboard_Final.xlsx
+├── logs/          SQL run logs
+└── outputs/       bootcamp kit folders (staging_csv, cleaned_data, charts, report, python)
+```
 
 ## Limitations & assumptions
 Quantities blank/zero → 1 (flagged), negative → absolute, blank price → catalogue price on the order date, 110 % discount → 10 %, 3 SKUs have no cost (excluded from margin), 38 order lines belong to customers absent from the CRM (flagged `ORPHAN_CUSTOMER`). Full list: `docs/03_Data_Cleaning_Log.md`.

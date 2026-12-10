@@ -66,7 +66,7 @@ rec("Control totals", "refunds within ±1% of 30.15 lakh", abs(ref - 30.15) <= .
 # ---- 3. output files
 FILES = ["README.md", "docs/Data_Profiling_Report.xlsx", "docs/Data_Quality_Issues.xlsx", "docs/03_Data_Cleaning_Log.md", "docs/Project_Report.pdf",
          "reports/Data_Validation_Report.xlsx", "sql/01_load.sql", "sql/02_cleaning.sql", "sql/03_validation.sql", "sql/04_model.sql",
-         "exports/KartNova_Analytics_Final.xlsx", "KartNova_Analytics_Final.xlsx", "dashboard/KartNova_Dashboard_Final.xlsx", "KartNova_Dashboard_Final.xlsx"]
+         "exports/KartNova_Analytics_Final.xlsx", "dashboard/KartNova_Dashboard_Final.xlsx"]
 for f in FILES:
     p = ROOT / f
     ok = p.exists() and p.stat().st_size > 0
@@ -80,8 +80,6 @@ for f in FILES:
         detail = f"{p.stat().st_size / 1024:,.0f} KB" if ok else "missing"
     rec("Output files", f, ok, detail)
 sha = lambda p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest()
-for a, b in (("exports/KartNova_Analytics_Final.xlsx", "KartNova_Analytics_Final.xlsx"), ("dashboard/KartNova_Dashboard_Final.xlsx", "KartNova_Dashboard_Final.xlsx")):
-    rec("Output files", f"both copies identical: {Path(a).name}", sha(a) == sha(b))
 wbx = openpyxl.load_workbook(ROOT / "exports/KartNova_Analytics_Final.xlsx", read_only=True)
 rec("Output files", "Analytics workbook sheets = FactSales, DimCustomer, DimProduct, DimDate, DataQualitySummary", wbx.sheetnames == ["FactSales", "DimCustomer", "DimProduct", "DimDate", "DataQualitySummary"], wbx.sheetnames); wbx.close()
 fs = pd.read_excel(ROOT / "exports/KartNova_Analytics_Final.xlsx", sheet_name="FactSales")
