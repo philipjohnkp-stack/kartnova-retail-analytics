@@ -1,89 +1,76 @@
 # KartNova Retail – FY 2025-26 Sales & Operations Analytics
 
-> **4-day bootcamp capstone** · MySQL · Excel (Power Query + Pivots) · GitHub Copilot · GitHub · *(optional)* Python/pandas
->
-> KartNova Retail Pvt. Ltd. is a **fictional** Indian omnichannel retailer. Every customer, order and amount in this kit is synthetic.
+> Bootcamp capstone · MySQL · Python · Excel · GitHub · KartNova Retail Pvt. Ltd. is a **fictional** Indian omnichannel retailer – all data is **synthetic**.
 
-## The business problem
+## Project overview
+Leadership needs a trustworthy review of **FY 2025-26 (1 Apr 2025 – 31 Mar 2026)**: where revenue came from, where margin leaked, why customers returned products and which regions hit target.
+Raw exports from five systems (54 files, 27,178 order rows) were profiled, cleaned in MySQL, modelled as a star schema and published as an analytics dataset and an Excel dashboard.
 
-KartNova's leadership meets for the **FY 2026-27 strategy offsite**. The Head of Sales needs a trustworthy, data-backed review of
-**FY 2025-26 (1 Apr 2025 – 31 Mar 2026)**: where revenue came from, where margin leaked, why customers returned products, and
-which regions hit their targets. The data arrives as **raw exports from five different systems, split across folders** – and it is messy.
-
-Your job: **clean it, model it in MySQL, analyse it, build an Excel dashboard, and publish everything as a professional GitHub repository.**
-
-Start with [`docs/00_stakeholder_inputs`](docs/00_stakeholder_inputs) and [`docs/01_Project_Brief.md`](docs/01_Project_Brief.md).
-
-## Repository structure
-
-```
-KartNova_Retail_Bootcamp_Kit/
-├── README.md                     ← you are here (rewrite it for your final submission)
-├── .github/
-│   ├── copilot-instructions.md   ← project context GitHub Copilot reads automatically
-│   └── pull_request_template.md
-├── docs/
-│   ├── 00_stakeholder_inputs/    ← email + kick-off meeting notes (read first!)
-│   ├── 01_Project_Brief.md
-│   ├── 02_Data_Dictionary.md
-│   ├── 03_Data_Cleaning_Log.md   ← fill in as you find issues
-│   ├── 04_Analysis_Report_TEMPLATE.md
-│   ├── 05_Copilot_Prompt_Log.md
-│   └── 06_Presentation_Guide.md
-├── raw_data/                     ← READ-ONLY. Never edit these files.
-│   ├── orders/{north,south,east,west}/   48 monthly exports, 4 different formats
-│   ├── customers/                CRM master (.xlsx) + delta/ (Q1 2026 changes, .csv)
-│   ├── products/                 product catalogue (.xlsx)
-│   ├── returns/                  warehouse returns log (pipe-delimited .txt)
-│   └── reference/                stores master (.csv) + regional targets (.xlsx)
-├── sql/                          ← run in order 00 → 05
-├── excel/                        ← dashboard template
-├── python/                       ← optional stretch notebook
-├── copilot/Prompt_Library.md
-└── outputs/
-    ├── staging_csv/              ← CSVs you export from the .xlsx sources (Day 1)
-    ├── cleaned_data/             ← view exports for Excel (Day 3)
-    ├── charts/                   ← dashboard screenshots
-    └── report/                   ← final report + slides
-```
-
-## 4-day plan (summary)
-
-| Day | Theme | Main tools | End-of-day deliverable |
+## Dataset description
+| Source | Files | Raw rows | Notes |
 |---|---|---|---|
-| 1 | Understand, set up & profile | Excel Power Query, GitHub | Repo live · 20+ issues logged · staging CSVs exported |
-| 2 | Load & clean | MySQL, Copilot | Clean star schema · control totals reconciled |
-| 3 | Analyse & visualise | MySQL, Excel, Copilot | 18 business questions answered · dashboard v1 |
-| 4 | Insights, docs & demo | GitHub, Excel, Markdown | Report · polished repo · release `v1.0` · 7-min demo |
+| Orders (North / South / East / West) | 48 monthly CSVs | 27,178 | 4 layouts; South has other headers, East uses `;` |
+| Customers | CRM master `.xlsx` + Q1-2026 delta `.csv` | 6,368 + 880 | duplicates, 5 date layouts, mixed codes |
+| Products | catalogue `.xlsx` | 252 | price-revision rows, 30 category spellings |
+| Returns | pipe-delimited `.txt` | 1,426 | duplicates, orphans, free-text reasons |
+| Reference | stores `.csv`, regional targets `.xlsx` | 17 + 4 | QA test store; targets wide and in ₹ lakh |
 
-The full day-by-day guide (with checklists, code patterns and the rubric) is in the HTML project guide shared by your instructor.
+## Cleaning methodology
+1. **Profile** every column (nulls, blanks, patterns, outliers, keys) → `docs/Data_Profiling_Report.xlsx`; **86 issues** catalogued in `docs/Data_Quality_Issues.xlsx`.
+2. **Load** raw files untouched into `stg_*` text tables (`sql/01_load.sql`).
+3. **Clean** with documented rules, each tagged `DQ-nn` (`sql/02_cleaning.sql`): trim/case, key normalisation, dates in 8 layouts (incl. Excel serials and one US-format store), numbers from text (`₹1,299`, `Rs. 1299`, `10%`/`0.1`/`10`), code lists (3 channels, 8 payment modes, 6 statuses), duplicates (latest file wins), customer de-duplication and orphan handling.
+4. **Never delete silently** – suspicious-but-real rows are kept and flagged in `dq_flag`; every rule's row count is in `dq_rule_log` and `docs/03_Data_Cleaning_Log.md`.
+5. Result: **56 issues fixed · 20 flagged & kept · 10 removal rules** (junk, duplicates, test rows, orphans).
 
-## Control totals (check your cleaned data against these)
+## Validation checks
+`sql/03_validation.sql` runs 72 checks → **62 PASS · 0 FAIL · 10 INFO** (`reports/Data_Validation_Report.xlsx`): control totals, unique keys, null keys, categories, code lists, orphans, duplicate transactions, future dates, negative amounts, region consistency.
+`sql/04_model.sql` adds 17 join checks (17 PASS): no row inflation, no missing relationships.
 
-| Check | Expected |
-|---|---|
-| Clean order lines (unique `order_id` + `line_no`) | **24,175** |
-| Distinct orders | **15,036** |
-| Products (unique SKUs) | **240** |
-| Stores (excluding the QA test store) | **16** |
-| Customer IDs after appending the Q1 2026 delta | **7,150** |
-| Returns after removing duplicates and orphan orders | **1,383** |
-| Net sales FY 2025-26, excl. cancelled & RTO lines, **before** refunds | **≈ ₹469.5 lakh** (±1%) |
-| Refunds | **≈ ₹30.1 lakh** (±1%) |
+| Control total | Expected | Result |
+|---|---|---|
+| Clean order lines / distinct orders | 24,175 / 15,036 | 24,175 / 15,036 |
+| Products / stores / customer ids / real people | 240 / 16 / 7,150 / 7,020 | 240 / 16 / 7,150 / 7,020 |
+| Returns / targets | 1,383 / 48 | 1,383 / 48 |
+| Net sales (excl. cancelled & RTO) | ≈ ₹469.5 lakh ±1% | ₹468.95 lakh |
+| Refunds | ≈ ₹30.1 lakh ±1% | ₹30.36 lakh |
 
-## How to run
+## Data model (star schema, `sql/04_model.sql`)
+`FactSales` (one row per order line, 24,175) → `DimCustomer` (7,152 incl. `GUEST` and `UNKNOWN` members), `DimProduct` (240), `DimDate` (365), `DimStore` (16); `FactReturn` (1,383) and `FactTarget` (48) support the dashboard.
+Revenue = `net_amount` of lines not Cancelled/RTO, before refunds; profit = revenue − cost on lines whose SKU has a cost price.
 
-1. **MySQL 8.x**: run `sql/00_create_database.sql`, then `sql/01_load_raw_data.sql` (replace the folder path first – see the file header).
-2. Clean with `sql/02_cleaning_TODO.sql`, check with `sql/03_validation_checks.sql`.
-3. Answer the questions in `sql/04_analysis_questions.sql`; create views with `sql/05_views_for_excel.sql`.
-4. Export the views to `outputs/cleaned_data/` and build the dashboard from `excel/KartNova_Dashboard_TEMPLATE.xlsx`.
-5. *(Optional)* `python/stretch_pandas_pipeline.ipynb` rebuilds the order pipeline in pandas and compares the totals.
+## Dashboard (`KartNova_Dashboard_Final.xlsx`)
+Executive Summary (8 KPI cards + insights + 3 dropdown filters: Region, Category, Channel), Monthly Trends, Top Products, Top Customers, Profit Analysis, Regional Performance – all driven by SUMIFS formulas over an Excel table and native Excel charts; recalculation verified in Excel against independent SQL totals.
+> **Not included:** native PivotTables, PivotCharts, slicers and Power Query connections (the generating tools cannot author them). Insert them in Excel from the `tblSales` table on the `Data` sheet if required.
 
-## Rules of the road
+![Monthly revenue vs target](docs/images/monthly_revenue_vs_target.png)
+![Regional performance](docs/images/regional_performance.png)
+![Category profit](docs/images/category_profit.png)
 
-- `raw_data/` is read-only. Every fix happens in SQL, Power Query or Python – and is written down in the cleaning log.
-- Commit at least **twice a day** with meaningful messages (`feat:`, `fix:`, `docs:`, `data:`).
-- Use GitHub Copilot as a pair programmer, not an oracle: **every** generated query is checked against the data, and logged in `docs/05_Copilot_Prompt_Log.md`.
+## Key insights
+1. **Revenue ₹468.9 lakh** from 14,141 orders and 4,686 buying customers; average order value ₹3,316. That is 106% of the ₹442.2 lakh FY target.
+2. **South is the largest region** (₹144.3 lakh, 31% of revenue); **North has the lowest target attainment** (97%).
+3. **October 2025 is the peak month** (₹68.8 lakh, 1.8x the monthly average).
+4. **Electronics leads revenue** (₹185.3 lakh); best margin is Beauty & Personal Care (49%), weakest Electronics (4%). Overall gross margin 19.7%.
+5. **Refunds ₹30.4 lakh = 6.5% of revenue** across 1,383 returns; the top reason is 'Size/fit issue' (466 returns).
+6. **Top products by revenue:** Zentro A15 5G (256GB), Voltix Fit 3 Smartwatch, Brewmate Induction Cooktop; 427 revenue orders (3%) were guest checkouts with no customer account.
 
----
-*Replace this README on Day 4 with your own: project summary, key insights, dashboard screenshot, how to reproduce, and credits.*
+## How to reproduce
+Requirements: MySQL 8.x, Python 3.9+ with `pandas openpyxl xlsxwriter matplotlib reportlab pymysql`. Run from the project folder (`scripts/run_sql.sh` substitutes the folder path into the SQL):
+```bash
+python scripts/01_export_staging_csv.py          # .xlsx sources -> staging/*.csv
+scripts/run_sql.sh sql/00_create_database.sql sql/01_load.sql sql/02_cleaning.sql sql/03_validation.sql sql/04_model.sql
+python scripts/02_profile_data.py                # profiling + issue catalogue
+python scripts/04_build_validation_report.py     # validation report + cleaning log
+python scripts/05_build_final_workbook.py        # KartNova_Analytics_Final.xlsx
+python scripts/06_build_dashboard.py             # KartNova_Dashboard_Final.xlsx
+python scripts/07_build_docs.py                  # README + docs/Project_Report.pdf
+python scripts/08_final_qa.py                    # reports/Final_QA_Report.xlsx
+```
+
+## Repository layout
+`raw_data/` (read-only) · `staging/` · `sql/` · `scripts/` · `docs/` · `reports/` · `exports/` · `dashboard/` · `logs/` · `outputs/` (kit folders) · analytics and dashboard workbooks also copied to the project root.
+
+## Limitations & assumptions
+Quantities blank/zero → 1 (flagged), negative → absolute, blank price → catalogue price on the order date, 110 % discount → 10 %, 3 SKUs have no cost (excluded from margin), 38 order lines belong to customers absent from the CRM (flagged `ORPHAN_CUSTOMER`). Full list: `docs/03_Data_Cleaning_Log.md`.
+
+*All customers, orders and amounts are synthetic.*
