@@ -128,4 +128,4 @@ CREATE TABLE stg_targets_wide (
   fy_total  VARCHAR(20)
 );
 
-SELECT 'Staging tables created. Next: 01_load_raw_data.sql' AS next_step;
+SELECT 'Staging tables created. Next: 01_load.sql' AS next_step;
