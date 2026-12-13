@@ -42,17 +42,20 @@ Revenue = `net_amount` of lines not Cancelled/RTO, before refunds; profit = reve
 Executive Summary (8 KPI cards + insights + 3 dropdown filters: Region, Category, Channel), Monthly Trends, Top Products, Top Customers, Profit Analysis, Regional Performance – all driven by SUMIFS formulas over an Excel table and native Excel charts; recalculation verified in Excel against independent SQL totals.
 > **Not included:** native PivotTables, PivotCharts, slicers and Power Query connections (the generating tools cannot author them). Insert them in Excel from the `tblSales` table on the `Data` sheet if required.
 
+![Dashboard](outputs/charts/dashboard.png)
+
 ![Monthly revenue vs target](docs/images/monthly_revenue_vs_target.png)
 ![Regional performance](docs/images/regional_performance.png)
 ![Category profit](docs/images/category_profit.png)
 
 ## Key insights
-1. **Revenue ₹468.9 lakh** from 14,141 orders and 4,686 buying customers; average order value ₹3,316. That is 106% of the ₹442.2 lakh FY target.
-2. **South is the largest region** (₹144.3 lakh, 31% of revenue); **North has the lowest target attainment** (97%).
+Answers to all 20 business questions, each with a one-line insight: `sql/04_analysis_questions.sql`.
+1. **Revenue ₹468.9 lakh** from 14,141 orders and 4,686 buying customers; average order value ₹3,316. After ₹30.4 lakh of refunds (6.5%), sales of ₹438.6 lakh reached **99.2% of the ₹442.2 lakh FY target** – just short.
+2. **North missed target in all 12 months** (90.3% for the year, after refunds); **East met target every month** (108.1%). South is the largest region (₹144.3 lakh, 31% of revenue).
 3. **October 2025 is the peak month** (₹68.8 lakh, 1.8x the monthly average).
-4. **Electronics leads revenue** (₹185.3 lakh); best margin is Beauty & Personal Care (49%), weakest Electronics (4%). Overall gross margin 19.7%.
-5. **Refunds ₹30.4 lakh = 6.5% of revenue** across 1,383 returns; the top reason is 'Size/fit issue' (466 returns).
-6. **Top products by revenue:** Zentro A15 5G (256GB), Voltix Fit 3 Smartwatch, Brewmate Induction Cooktop; 427 revenue orders (3%) were guest checkouts with no customer account.
+4. **Electronics leads revenue** (₹185.3 lakh) but earns a 4.1% margin; Fashion earns 45.8% of all gross margin. Overall gross margin 19.7%; lines discounted above 20% lose money.
+5. **East logistics is the weak link:** 'Damaged in transit' is 3.6x the rest of India per delivered line, delivery takes 6.1 days vs 4.1, and refunds are 10.3% of East sales.
+6. **Cash-on-delivery fails on 18.8% of online lines** (cancelled + RTO) vs 3.4–5.8% for prepaid modes – ₹10.1 lakh of sales lost beyond the prepaid failure rate.
 
 ## How to reproduce
 Requirements: MySQL 8.x, Python 3.9+ with `pandas openpyxl xlsxwriter matplotlib reportlab pymysql`. Run from the project folder (`scripts/run_sql.sh` substitutes the folder path into the SQL):
@@ -65,6 +68,7 @@ python scripts/05_build_final_workbook.py        # KartNova_Analytics_Final.xlsx
 python scripts/06_build_dashboard.py             # KartNova_Dashboard_Final.xlsx
 python scripts/07_build_docs.py                  # README + docs/Project_Report.pdf
 python scripts/08_final_qa.py                    # reports/Final_QA_Report.xlsx
+scripts/run_sql.sh sql/04_analysis_questions.sql # answers to the 20 business questions
 ```
 
 ## Repository layout
@@ -73,15 +77,19 @@ kartnova_retail_analytics/
 ├── README.md
 ├── raw_data/      source exports (read-only, never edited)
 ├── staging/       CSVs exported from the .xlsx sources
-├── sql/           00 create · 01 load · 02 cleaning · 03 validation · 04 model
+├── sql/           00 create · 01 load · 02 cleaning · 03 validation · 04 model · 04 analysis questions (Q1-Q20) · 05 views
 ├── scripts/       Python build steps 01-08 and run_sql.sh
-├── docs/          profiling report, issue catalogue, cleaning log, PDF report, images/
+├── docs/          profiling report, issue catalogue, cleaning log, prompt log, PDF report, images/
 ├── reports/       validation report and final QA report
 ├── exports/       KartNova_Analytics_Final.xlsx
 ├── dashboard/     KartNova_Dashboard_Final.xlsx
 ├── logs/          SQL run logs
-└── outputs/       bootcamp kit folders (staging_csv, cleaned_data, charts, report, python)
+└── outputs/       charts/dashboard.png · report/ (presentation, recommendations) · python/ · staging_csv/ · cleaned_data/
 ```
+
+## Tools & team
+- **Tools:** MySQL 8 (cleaning, star schema, analysis), Python 3 with pandas / openpyxl / matplotlib (staging, profiling, reconciliation, report builds), Microsoft Excel (dashboard), Git + GitHub, VS Code with an AI assistant (every prompt and correction logged in `docs/05_Copilot_Prompt_Log.md`).
+- **Team:** Philip John.
 
 ## Limitations & assumptions
 Quantities blank/zero → 1 (flagged), negative → absolute, blank price → catalogue price on the order date, 110 % discount → 10 %, 3 SKUs have no cost (excluded from margin), 38 order lines belong to customers absent from the CRM (flagged `ORPHAN_CUSTOMER`). Full list: `docs/03_Data_Cleaning_Log.md`.
