@@ -41,7 +41,9 @@ month = q("""select d.month_start, round(sum(f.net_revenue)/1e5,2) rev from Fact
 tgt_m = q("select month_start, sum(target_lakh) t from FactTarget group by month_start order by 1")
 reg = q("""select f.region, round(sum(f.net_revenue)/1e5,2) rev, count(distinct case when f.is_revenue=1 then f.order_id end) orders, round(sum(f.refund_amount)/1e5,2) refunds
  from FactSales f group by f.region""").merge(q("select region, sum(target_lakh) tgt from FactTarget group by region"), on="region")
-reg["att"] = reg.rev / reg.tgt
+reg["net"] = reg.rev - reg.refunds                        # target tracking = net sales after refunds (kickoff notes)
+reg["att"] = reg.net / reg.tgt
+reg_months = q("select region, sum(achievement_pct < 100) missed from vw_region_month_target group by region").set_index("region").missed
 cat = q("""select p.category, round(sum(f.net_revenue)/1e5,2) rev, round(sum(f.profit_revenue)/1e5,2) profit,
  round(sum(case when f.profit_revenue is not null and f.is_revenue=1 then f.net_revenue end)/1e5,2) costed
  from FactSales f join DimProduct p on p.sku=f.sku group by p.category order by rev desc""")
@@ -89,13 +91,32 @@ axs[1].barh(pay.payment_mode[::-1], pay.rev[::-1], color=TEAL); axs[1].set_title
 fig.tight_layout(); fig.savefig(IMG / "channel_payment.png", dpi=170); plt.close(fig)
 
 # ------------------------------------------------------------------------------------------------ insights
+# same rules as sql/04_analysis_questions.sql (Q4, Q7, Q9, Q15-Q18)
+net_after = float(S.rev) - float(S.refunds)
+reg_best = reg.loc[reg.att.idxmax()]
+elec, fash = cat.set_index("category").loc["Electronics"], cat.set_index("category").loc["Fashion"]
+disc20 = float(q("""select 100*sum(profit_revenue)/sum(case when profit_revenue is not null then net_revenue end) m
+ from FactSales where is_revenue=1 and discount_pct > 20""").m[0])
+east = q("""select f.region='East' east, count(*) n_lines, sum(r.return_reason='Damaged in transit') damaged,
+ avg(case when f.delivery_date >= f.order_date then datediff(f.delivery_date, f.order_date) end) days
+ from fact_order_line f left join fact_return r on r.order_id=f.order_id and r.line_no=f.line_no
+ where f.channel in ('App','Website') and f.order_status in ('Delivered','Returned') group by 1""").set_index("east")
+dmg_ratio = (east.damaged[1] / east.n_lines[1]) / (east.damaged[0] / east.n_lines[0])
+east_ref = reg.set_index("region").loc["East"]
+cod = q("""select payment_mode='COD' cod, sum(order_status in ('Cancelled','RTO'))/count(*) fail,
+ sum(net_amount) v_all, sum(case when order_status in ('Cancelled','RTO') then net_amount end) v_lost
+ from fact_order_line where channel in ('App','Website') group by 1""").set_index("cod")
+pay_fail = q("""select payment_mode, sum(order_status in ('Cancelled','RTO'))/count(*) fail
+ from fact_order_line where channel in ('App','Website') and payment_mode<>'COD' group by 1""").fail
+cod_excess = (cod.v_lost[1] - cod.v_all[1] * cod.v_lost[0] / cod.v_all[0]) / 1e5
+months_txt = lambda n, all12='all 12 months': all12 if n == 12 else f"{n} of 12 months"
 insights = [
-    f"**Revenue ₹{S.rev:,.1f} lakh** from {int(S.orders):,} orders and {int(S.customers):,} buying customers; average order value ₹{aov:,.0f}. That is {S.rev / tot_target:.0%} of the ₹{tot_target:,.1f} lakh FY target.",
-    f"**{reg_top.region} is the largest region** (₹{reg_top.rev:,.1f} lakh, {reg_top.rev / S.rev:.0%} of revenue); **{reg_low.region} has the lowest target attainment** ({reg_low.att:.0%}).",
+    f"**Revenue ₹{S.rev:,.1f} lakh** from {int(S.orders):,} orders and {int(S.customers):,} buying customers; average order value ₹{aov:,.0f}. After ₹{S.refunds:,.1f} lakh of refunds ({S.refunds / S.rev:.1%}), sales of ₹{net_after:,.1f} lakh reached **{net_after / tot_target:.1%} of the ₹{tot_target:,.1f} lakh FY target**{' – just short' if net_after < tot_target else ''}.",
+    f"**{reg_low.region} missed target in {months_txt(int(reg_months[reg_low.region]))}** ({reg_low.att:.1%} for the year, after refunds); **{reg_best.region} met target {months_txt(12 - int(reg_months[reg_best.region]), 'every month')}** ({reg_best.att:.1%}). {reg_top.region} is the largest region (₹{reg_top.rev:,.1f} lakh, {reg_top.rev / S.rev:.0%} of revenue).",
     f"**{pd.to_datetime(best_m.month_start):%B %Y} is the peak month** (₹{best_m.rev:,.1f} lakh, {best_m.rev / month.rev.mean():.1f}x the monthly average).",
-    f"**{cat.iloc[0].category} leads revenue** (₹{cat.iloc[0].rev:,.1f} lakh); best margin is {cat.loc[cat.margin.idxmax()].category} ({cat.margin.max():.0%}), weakest {cat.loc[cat.margin.idxmin()].category} ({cat.margin.min():.0%}). Overall gross margin {margin:.1%}.",
-    f"**Refunds ₹{S.refunds:,.1f} lakh = {S.refunds / S.rev:.1%} of revenue** across {int(ret.n):,} returns; the top reason is '{reasons.iloc[0].return_reason}' ({int(reasons.iloc[0].n):,} returns).",
-    f"**Top products by revenue:** {', '.join(top_sku.product_name.head(3))}; {guest_orders:,} revenue orders ({guest_orders / S.orders:.0%}) were guest checkouts with no customer account.",
+    f"**Electronics leads revenue** (₹{elec.rev:,.1f} lakh) but earns a {elec.margin:.1%} margin; Fashion earns {fash.profit / float(S.profit):.1%} of all gross margin. Overall gross margin {margin:.1%}; lines discounted above 20% run a {disc20:.1f}% margin.",
+    f"**East logistics is the weak link:** 'Damaged in transit' is {dmg_ratio:.1f}x the rest of India per delivered line, delivery takes {east.days[1]:.1f} days vs {east.days[0]:.1f}, and refunds are {east_ref.refunds / east_ref.rev:.1%} of East sales.",
+    f"**Cash-on-delivery fails on {cod.fail[1]:.1%} of online lines** (cancelled + RTO) vs {pay_fail.min():.1%}–{pay_fail.max():.1%} for prepaid modes – ₹{cod_excess:,.1f} lakh of sales lost beyond the prepaid failure rate.",
 ]
 plain = lambda s: s.replace("**", "")
 
@@ -138,30 +159,34 @@ Raw exports from five systems (54 files, 27,178 order rows) were profiled, clean
 
 ## Data model (star schema, `sql/04_model.sql`)
 `FactSales` (one row per order line, {cnt['FactSales']:,}) → `DimCustomer` ({cnt['DimCustomer']:,} incl. `GUEST` and `UNKNOWN` members), `DimProduct` ({cnt['DimProduct']}), `DimDate` ({cnt['DimDate']}), `DimStore` ({cnt['DimStore']}); `FactReturn` ({cnt['FactReturn']:,}) and `FactTarget` ({cnt['FactTarget']}) support the dashboard.
-Revenue = `net_amount` of lines not Cancelled/RTO, before refunds; profit = revenue − cost on lines whose SKU has a cost price.
+Revenue = `net_amount` of lines not Cancelled/RTO, before refunds; profit = revenue − cost on lines whose SKU has a cost price; target attainment = (revenue − refunds) ÷ target, with refunds counted in the month and region of the original order (kickoff notes).
 
 ## Dashboard (`dashboard/KartNova_Dashboard_Final.xlsx`)
 Executive Summary (8 KPI cards + insights + 3 dropdown filters: Region, Category, Channel), Monthly Trends, Top Products, Top Customers, Profit Analysis, Regional Performance – all driven by SUMIFS formulas over an Excel table and native Excel charts; recalculation verified in Excel against independent SQL totals.
 > **Not included:** native PivotTables, PivotCharts, slicers and Power Query connections (the generating tools cannot author them). Insert them in Excel from the `tblSales` table on the `Data` sheet if required.
+
+![Dashboard](outputs/charts/dashboard.png)
 
 ![Monthly revenue vs target](docs/images/monthly_revenue_vs_target.png)
 ![Regional performance](docs/images/regional_performance.png)
 ![Category profit](docs/images/category_profit.png)
 
 ## Key insights
+Answers to all 20 business questions, each with a one-line insight: `sql/04_analysis_questions.sql`.
 """ + "\n".join(f"{i}. {t}" for i, t in enumerate(insights, 1)) + f"""
 
 ## How to reproduce
 Requirements: MySQL 8.x, Python 3.9+ with `pandas openpyxl xlsxwriter matplotlib reportlab pymysql`. Run from the project folder (`scripts/run_sql.sh` substitutes the folder path into the SQL):
 ```bash
 python scripts/01_export_staging_csv.py          # .xlsx sources -> staging/*.csv
-scripts/run_sql.sh sql/00_create_database.sql sql/01_load.sql sql/02_cleaning.sql sql/03_validation.sql sql/04_model.sql
+scripts/run_sql.sh sql/00_create_database.sql sql/01_load.sql sql/02_cleaning.sql sql/03_validation.sql sql/04_model.sql sql/05_views_for_excel.sql
 python scripts/02_profile_data.py                # profiling + issue catalogue
 python scripts/04_build_validation_report.py     # validation report + cleaning log
 python scripts/05_build_final_workbook.py        # KartNova_Analytics_Final.xlsx
 python scripts/06_build_dashboard.py             # KartNova_Dashboard_Final.xlsx
 python scripts/07_build_docs.py                  # README + docs/Project_Report.pdf
 python scripts/08_final_qa.py                    # reports/Final_QA_Report.xlsx
+scripts/run_sql.sh sql/04_analysis_questions.sql # answers to the 20 business questions
 ```
 
 ## Repository layout
@@ -170,15 +195,19 @@ kartnova_retail_analytics/
 ├── README.md
 ├── raw_data/      source exports (read-only, never edited)
 ├── staging/       CSVs exported from the .xlsx sources
-├── sql/           00 create · 01 load · 02 cleaning · 03 validation · 04 model
+├── sql/           00 create · 01 load · 02 cleaning · 03 validation · 04 model · 04 analysis questions (Q1-Q20) · 05 views
 ├── scripts/       Python build steps 01-08 and run_sql.sh
-├── docs/          profiling report, issue catalogue, cleaning log, PDF report, images/
+├── docs/          profiling report, issue catalogue, cleaning log, prompt log, PDF report, images/
 ├── reports/       validation report and final QA report
 ├── exports/       KartNova_Analytics_Final.xlsx
 ├── dashboard/     KartNova_Dashboard_Final.xlsx
 ├── logs/          SQL run logs
-└── outputs/       bootcamp kit folders (staging_csv, cleaned_data, charts, report, python)
+└── outputs/       charts/dashboard.png · report/ (presentation, recommendations) · python/ · staging_csv/ · cleaned_data/
 ```
+
+## Tools & team
+- **Tools:** MySQL 8 (cleaning, star schema, analysis), Python 3 with pandas / openpyxl / matplotlib (staging, profiling, reconciliation, report builds), Microsoft Excel (dashboard), Git + GitHub, VS Code with an AI assistant (every prompt and correction logged in `docs/05_Copilot_Prompt_Log.md`).
+- **Team:** Philip John.
 
 ## Limitations & assumptions
 Quantities blank/zero → 1 (flagged), negative → absolute, blank price → catalogue price on the order date, 110 % discount → 10 %, 3 SKUs have no cost (excluded from margin), 38 order lines belong to customers absent from the CRM (flagged `ORPHAN_CUSTOMER`). Full list: `docs/03_Data_Cleaning_Log.md`.
@@ -213,9 +242,9 @@ W = A4[0] - 3.6 * cm
 el = [Paragraph("KartNova Retail – FY 2025-26 Analytics", H1), Paragraph("Project report · synthetic data for a fictional retailer", SM), Spacer(1, 6),
       Paragraph("1. Executive summary", H2)]
 el += [md2(t) for t in insights]
-kp = [["Revenue (₹ lakh)", "Orders", "Customers", "Avg order (₹)", "Gross margin", "Refunds (₹ lakh)"],
-      [f"{S.rev:,.2f}", f"{int(S.orders):,}", f"{int(S.customers):,}", f"{aov:,.0f}", f"{margin:.1%}", f"{S.refunds:,.2f}"]]
-el += [Spacer(1, 6), table(kp, [W / 6] * 6)]
+kp = [["Revenue (₹ lakh)", "Orders", "Customers", "Avg order (₹)", "Gross margin", "Refunds (₹ lakh)", "Vs target (after refunds)"],
+      [f"{S.rev:,.2f}", f"{int(S.orders):,}", f"{int(S.customers):,}", f"{aov:,.0f}", f"{margin:.1%}", f"{S.refunds:,.2f}", f"{net_after / tot_target:.1%}"]]
+el += [Spacer(1, 6), table(kp, [W / 7] * 7)]
 el += [Paragraph("2. Data sources", H2), md2(f"54 raw files from five systems: {cnt['stg_orders']:,} order rows (48 monthly CSVs in 4 layouts), a CRM master (6,368) with a Q1-2026 delta (880), a product catalogue (252), a returns log (1,426), a store master (17) and wide regional targets in ₹ lakh. Raw files are read-only and were never edited."),
        Paragraph("3. Data quality and cleaning", H2),
        md2(f"Every source column was profiled (nulls, blanks, patterns, outliers, keys). **{len(issues)} issues** were catalogued: {st.get('Fixed', 0)} fixed, {st.get('Flagged & kept', 0)} flagged and kept, {st.get('Removed', 0)} removal rules. Each rule is a numbered SQL step (DQ-nn) with its row count logged.")]
@@ -228,7 +257,7 @@ ctl = [["Control total", "Expected", "Actual"], ["Order lines / orders", "24,175
        ["Customer ids / real people", "7,150 / 7,020", f"{cnt['DimCustomer'] - 2:,} / 7,020"], ["Returns / targets", "1,383 / 48", f"{cnt['FactReturn']:,} / {cnt['FactTarget']}"],
        ["Net sales (₹ lakh)", "≈ 469.5 ±1%", f"{S.rev:,.2f}"], ["Refunds (₹ lakh)", "≈ 30.1 ±1%", f"{S.refunds:,.2f}"]]
 el += [Spacer(1, 4), table(ctl, [W * .4, W * .3, W * .3]), PageBreak(), Paragraph("5. Data model", H2),
-       md2("Star schema built in MySQL: <b>FactSales</b> (one row per order line) joined to <b>DimCustomer</b> (with GUEST and UNKNOWN members so no sale has a missing customer), <b>DimProduct</b>, <b>DimDate</b> and <b>DimStore</b>; FactReturn and FactTarget feed refunds and target attainment. Revenue = net sales of lines not Cancelled/RTO, before refunds."),
+       md2("Star schema built in MySQL: <b>FactSales</b> (one row per order line) joined to <b>DimCustomer</b> (with GUEST and UNKNOWN members so no sale has a missing customer), <b>DimProduct</b>, <b>DimDate</b> and <b>DimStore</b>; FactReturn and FactTarget feed refunds and target attainment. Revenue = net sales of lines not Cancelled/RTO, before refunds; target attainment = (revenue − refunds) ÷ target."),
        Paragraph("6. Dashboard", H2),
        md2("Workbook <b>KartNova_Dashboard_Final.xlsx</b>: Executive Summary with 8 KPI cards and three dropdown filters (Region, Category, Channel), Monthly Trends, Top Products, Top Customers, Profit Analysis and Regional Performance. Formulas (SUMIFS over an Excel table) drive native Excel charts; recalculation was verified in Excel against independent SQL totals for three filter states. The charts below are renders of the same data."),
        Image(str(IMG / "monthly_revenue_vs_target.png"), width=W, height=W * 3.4 / 8), Spacer(1, 4),
@@ -236,8 +265,8 @@ el += [Spacer(1, 4), table(ctl, [W * .4, W * .3, W * .3]), PageBreak(), Paragrap
        Image(str(IMG / "category_profit.png"), width=W, height=W * 3.2 / 8), Spacer(1, 4),
        Image(str(IMG / "channel_payment.png"), width=W, height=W * 3 / 8),
        Paragraph("7. Regional performance vs target", H2)]
-rr = [["Region", "Revenue (₹ lakh)", "Target (₹ lakh)", "Attainment", "Orders", "Refunds (₹ lakh)"]] + [[r.region, f"{r.rev:,.2f}", f"{r.tgt:,.2f}", f"{r.att:.0%}", f"{int(r.orders):,}", f"{r.refunds:,.2f}"] for r in reg.itertuples()]
-el += [table(rr, [W / 6] * 6), Paragraph("8. Assumptions and limitations", H2)]
+rr = [["Region", "Revenue (₹ lakh)", "Refunds (₹ lakh)", "After refunds (₹ lakh)", "Target (₹ lakh)", "Attainment", "Months missed"]] + [[r.region, f"{r.rev:,.2f}", f"{r.refunds:,.2f}", f"{r.net:,.2f}", f"{r.tgt:,.2f}", f"{r.att:.1%}", f"{int(reg_months[r.region])} of 12"] for r in reg.itertuples()]
+el += [table(rr, [W / 7] * 7), Paragraph("8. Assumptions and limitations", H2)]
 el += [Paragraph("• " + t, B) for t in [
     "Blank/zero quantity → value from another copy of the line, else 1 (flagged); negative quantity → absolute value; blank price → catalogue price on the order date; 110% discount → 10%; blank discount → 0%.",
     "Slash dates from store W-PUN-02 in the Aug-25 to Jan-26 files are US-format (MM/DD/YYYY) – proven by the month in the order id.",

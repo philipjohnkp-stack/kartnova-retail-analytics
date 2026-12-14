@@ -36,7 +36,7 @@ Raw exports from five systems (54 files, 27,178 order rows) were profiled, clean
 
 ## Data model (star schema, `sql/04_model.sql`)
 `FactSales` (one row per order line, 24,175) → `DimCustomer` (7,152 incl. `GUEST` and `UNKNOWN` members), `DimProduct` (240), `DimDate` (365), `DimStore` (16); `FactReturn` (1,383) and `FactTarget` (48) support the dashboard.
-Revenue = `net_amount` of lines not Cancelled/RTO, before refunds; profit = revenue − cost on lines whose SKU has a cost price.
+Revenue = `net_amount` of lines not Cancelled/RTO, before refunds; profit = revenue − cost on lines whose SKU has a cost price; target attainment = (revenue − refunds) ÷ target, with refunds counted in the month and region of the original order (kickoff notes).
 
 ## Dashboard (`dashboard/KartNova_Dashboard_Final.xlsx`)
 Executive Summary (8 KPI cards + insights + 3 dropdown filters: Region, Category, Channel), Monthly Trends, Top Products, Top Customers, Profit Analysis, Regional Performance – all driven by SUMIFS formulas over an Excel table and native Excel charts; recalculation verified in Excel against independent SQL totals.
@@ -53,15 +53,15 @@ Answers to all 20 business questions, each with a one-line insight: `sql/04_anal
 1. **Revenue ₹468.9 lakh** from 14,141 orders and 4,686 buying customers; average order value ₹3,316. After ₹30.4 lakh of refunds (6.5%), sales of ₹438.6 lakh reached **99.2% of the ₹442.2 lakh FY target** – just short.
 2. **North missed target in all 12 months** (90.3% for the year, after refunds); **East met target every month** (108.1%). South is the largest region (₹144.3 lakh, 31% of revenue).
 3. **October 2025 is the peak month** (₹68.8 lakh, 1.8x the monthly average).
-4. **Electronics leads revenue** (₹185.3 lakh) but earns a 4.1% margin; Fashion earns 45.8% of all gross margin. Overall gross margin 19.7%; lines discounted above 20% lose money.
+4. **Electronics leads revenue** (₹185.3 lakh) but earns a 4.1% margin; Fashion earns 45.8% of all gross margin. Overall gross margin 19.7%; lines discounted above 20% run a -6.9% margin.
 5. **East logistics is the weak link:** 'Damaged in transit' is 3.6x the rest of India per delivered line, delivery takes 6.1 days vs 4.1, and refunds are 10.3% of East sales.
-6. **Cash-on-delivery fails on 18.8% of online lines** (cancelled + RTO) vs 3.4–5.8% for prepaid modes – ₹10.1 lakh of sales lost beyond the prepaid failure rate.
+6. **Cash-on-delivery fails on 18.8% of online lines** (cancelled + RTO) vs 3.4%–5.8% for prepaid modes – ₹10.1 lakh of sales lost beyond the prepaid failure rate.
 
 ## How to reproduce
 Requirements: MySQL 8.x, Python 3.9+ with `pandas openpyxl xlsxwriter matplotlib reportlab pymysql`. Run from the project folder (`scripts/run_sql.sh` substitutes the folder path into the SQL):
 ```bash
 python scripts/01_export_staging_csv.py          # .xlsx sources -> staging/*.csv
-scripts/run_sql.sh sql/00_create_database.sql sql/01_load.sql sql/02_cleaning.sql sql/03_validation.sql sql/04_model.sql
+scripts/run_sql.sh sql/00_create_database.sql sql/01_load.sql sql/02_cleaning.sql sql/03_validation.sql sql/04_model.sql sql/05_views_for_excel.sql
 python scripts/02_profile_data.py                # profiling + issue catalogue
 python scripts/04_build_validation_report.py     # validation report + cleaning log
 python scripts/05_build_final_workbook.py        # KartNova_Analytics_Final.xlsx
