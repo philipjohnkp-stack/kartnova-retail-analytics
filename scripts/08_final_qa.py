@@ -105,7 +105,7 @@ script = '''tell application "Microsoft Excel"
 	return out
 end tell'''
 try:
-    subprocess.run(["cp", str(ROOT / "KartNova_Dashboard_Final.xlsx"), "/tmp/kn_dash_qa.xlsx"], check=True)
+    subprocess.run(["cp", str(ROOT / "dashboard" / "KartNova_Dashboard_Final.xlsx"), "/tmp/kn_dash_qa.xlsx"], check=True)
     out = subprocess.run(["osascript", "-e", script], capture_output=True, text=True, timeout=240)
     got = [[float(x) for x in s.split("|")] for s in out.stdout.strip().strip(";").split(";")]
     for (name, exp), g in zip(sql_view.items(), got):
