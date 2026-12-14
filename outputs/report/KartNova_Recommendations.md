@@ -19,10 +19,10 @@
 - **Assumption:** Refund value falls in proportion to returns.
 
 ## 4. Close the early-season gap in the North region
-- **Evidence:** North is the only region under target (-3.85 lakh for the year); April-June 2025 alone is -4.45 lakh below target.
+- **Evidence:** After refunds, North is furthest below target (-11.98 lakh, 90.3% for the year); South also missed (99.4%); April-June 2025 alone is -6.93 lakh below target.
 - **Action:** Pre-load North promotions and stock for Apr-Jun, the quarter in which the gap arose.
-- **Impact:** Closing the Apr-Jun gap is worth ₹4.45 lakh and would put North at target.
-- **Assumption:** Based on actual vs target by month.
+- **Impact:** Closing the Apr-Jun gap is worth ₹6.93 lakh and lifts North to 95.9% of target.
+- **Assumption:** Target sales are net of refunds (kickoff notes); refunds counted in the month of the original order.
 
 ## 5. Capture customer identity at checkout
 - **Evidence:** 427 revenue orders (₹15.23 lakh, 3.2% of revenue) were guest checkouts with no customer record, so they cannot be targeted or retained.
