@@ -1,4 +1,4 @@
-"""Phase 7 - build KartNova_Dashboard_Final.xlsx (dashboard/ AND project root).
+"""Phase 7 - build dashboard/KartNova_Dashboard_Final.xlsx.
 
 An interactive, formula-driven dashboard (SUMIFS over an Excel table + native Excel charts). Three dropdown filters
 (Region / Category / Channel) on 'Executive Summary' drive every KPI, trend, product, profit and region table.
@@ -9,7 +9,6 @@ NOT created (the libraries used cannot author them): native PivotTables / PivotC
 Run:  ~/kartnova_env/bin/python -I scripts/06_build_dashboard.py
 """
 import os
-import shutil
 import warnings
 from pathlib import Path
 
@@ -56,7 +55,7 @@ CHANNELS = ["Website", "App", "Store"]
 N = len(D)
 
 # ------------------------------------------------------------------------------------------------ workbook & formats
-OUT1, OUT2 = ROOT / "dashboard" / "KartNova_Dashboard_Final.xlsx", ROOT / "KartNova_Dashboard_Final.xlsx"
+OUT1 = ROOT / "dashboard" / "KartNova_Dashboard_Final.xlsx"
 OUT1.parent.mkdir(exist_ok=True)
 wb = xlsxwriter.Workbook(str(OUT1), {"default_date_format": "yyyy-mm-dd"})
 NAVY, TEAL, ORANGE, GREY, LIGHT = "#1F3864", "#00A3A1", "#ED7D31", "#595959", "#EAF1F8"
@@ -150,10 +149,13 @@ tot_cus, tot_pro, tot_cst, tot_ref = int(D.cflag0.sum()), D.profit_revenue.sum()
 m_rev = D.groupby("month_start").net_revenue.sum().reindex(MONTHS).fillna(0)
 m_ord = D.groupby("month_start").flag_order.sum().reindex(MONTHS).fillna(0)
 m_tgt = T.groupby("month_start").target_lakh.sum().reindex(MONTHS).fillna(0)
+m_ref = D.groupby("month_start").refund_amount.sum().reindex(MONTHS).fillna(0)          # refunds by ORIGINAL order month
+m_net = m_rev - m_ref                                                                  # target tracking = net sales after refunds
 r_rev = D.groupby("region").net_revenue.sum().reindex(REGIONS)
 r_ord = D.groupby("region").flag_order.sum().reindex(REGIONS)
 r_tgt = T.groupby("region").target_lakh.sum().reindex(REGIONS)
 r_ref = D.groupby("region").refund_amount.sum().reindex(REGIONS)
+r_net = r_rev - r_ref
 c_rev = D.groupby("category").net_revenue.sum().reindex(CATS); c_pro = D.groupby("category").profit_revenue.sum().reindex(CATS); c_cst = D.groupby("category").net_rev_costed.sum().reindex(CATS)
 s_rev_sku = D.groupby("sku").net_revenue.sum().reindex(P.sku).fillna(0)
 
@@ -162,7 +164,7 @@ ws = ws_sum
 ws.set_column(0, 0, 2); ws.set_column(1, 12, 13); ws.set_column(13, 13, 2)
 ws.set_row(0, 42); ws.set_row(1, 20)
 ws.merge_range(0, 0, 0, 13, "  KartNova Retail  |  FY 2025-26 Sales & Operations Dashboard", f_title)
-ws.merge_range(1, 0, 1, 13, "  Fictional Indian omnichannel retailer · synthetic data · revenue = net sales excl. Cancelled & RTO lines, before refunds · amounts in ₹", f_sub)
+ws.merge_range(1, 0, 1, 13, "  Fictional Indian omnichannel retailer · synthetic data · revenue = net sales excl. Cancelled & RTO lines, before refunds · target attainment = revenue after refunds ÷ target · amounts in ₹", f_sub)
 ws.write(3, 1, "Region", f_lbl); ws.write(3, 2, "All", f_sel); ws.write(3, 4, "Category", f_lbl); ws.write(3, 5, "All", f_sel)
 ws.write(3, 7, "Channel", f_lbl); ws.write(3, 8, "All", f_sel)
 ws.data_validation(3, 2, 3, 2, {"validate": "list", "source": "=Lists!$A$2:$A$6"}); ws.data_validation(3, 5, 3, 5, {"validate": "list", "source": "=Lists!$B$2:$B$10"})
@@ -180,15 +182,16 @@ for i, (lbl, formula, val, nf) in enumerate(cards):
     ws.write_formula(r0 + 1, c0, formula, kpi_val(nf), val)
 ws.write(11, 1, "Key insights (FY 2025-26, all regions / categories / channels)", f_sec)
 for c in range(2, 13): ws.write(11, c, "", f_sec)
-top_reg = r_rev.idxmax(); worst_att = (r_rev / 1e5 / r_tgt).idxmin(); best_att = (r_rev / 1e5 / r_tgt).idxmax()
+r_att = r_net / 1e5 / r_tgt
+top_reg = r_rev.idxmax(); worst_att = r_att.idxmin(); best_att = r_att.idxmax()
 best_m = m_rev.idxmax(); cat_top = c_rev.idxmax(); cat_marg = (c_pro / c_cst).idxmax(); cat_low = (c_pro / c_cst).idxmin()
 chan = D.groupby("channel").net_revenue.sum(); ret_rate = tot_ref / tot_rev
 top_sku = s_rev_sku.idxmax(); top_name = P.set_index("sku").product_name[top_sku]
 real_c = real.groupby("master_customer_id").net_revenue.sum().sort_values(ascending=False)
 top10_share = real_c.head(10).sum() / tot_rev
 insights = [
-    f"1. Revenue is ₹{tot_rev/1e5:,.1f} lakh from {tot_ord:,} orders (avg ₹{tot_rev/tot_ord:,.0f}) - {tot_rev/1e5/m_tgt.sum():.0%} of the ₹{m_tgt.sum():,.1f} lakh target.",
-    f"2. {top_reg} is the largest region (₹{r_rev[top_reg]/1e5:,.1f} lakh, {r_rev[top_reg]/tot_rev:.0%}); attainment ranges from {(r_rev/1e5/r_tgt).min():.0%} ({worst_att}) to {(r_rev/1e5/r_tgt).max():.0%} ({best_att}).",
+    f"1. Revenue is ₹{tot_rev/1e5:,.1f} lakh from {tot_ord:,} orders (avg ₹{tot_rev/tot_ord:,.0f}); after ₹{tot_ref/1e5:,.1f} lakh of refunds that is {(tot_rev - tot_ref)/1e5/m_tgt.sum():.1%} of the ₹{m_tgt.sum():,.1f} lakh target.",
+    f"2. {top_reg} is the largest region (₹{r_rev[top_reg]/1e5:,.1f} lakh, {r_rev[top_reg]/tot_rev:.0%}); attainment after refunds ranges from {r_att.min():.1%} ({worst_att}) to {r_att.max():.1%} ({best_att}).",
     f"3. {best_m:%B %Y} is the peak month (₹{m_rev.max()/1e5:,.1f} lakh, {m_rev.max()/m_rev.mean():.1f}x the monthly average).",
     f"4. {cat_top} earns the most revenue (₹{c_rev[cat_top]/1e5:,.1f} lakh); {cat_marg} has the best margin ({(c_pro/c_cst)[cat_marg]:.0%}) and {cat_low} the weakest ({(c_pro/c_cst)[cat_low]:.0%}).",
     f"5. Overall gross margin is {tot_pro/tot_cst:.1%} (lines with a known cost). Refunds are ₹{tot_ref/1e5:,.1f} lakh = {ret_rate:.1%} of revenue.",
@@ -207,7 +210,7 @@ ws.set_column(0, 0, 11); ws.set_column(1, 8, 15)
 ws.merge_range(0, 0, 0, 8, "Monthly Trends - revenue vs target and month-on-month growth", f_title); ws.set_row(0, 34)
 ws.merge_range(1, 0, 1, 8, '="Filters ► Region: "&selRegion&"   Category: "&selCat&"   Channel: "&selChan', f_note)
 ws.write_formula(1, 0, '="Filters ► Region: "&selRegion&"   Category: "&selCat&"   Channel: "&selChan', f_note, "Filters ► Region: All   Category: All   Channel: All")
-heads = ["Month", "Revenue (₹ lakh)", "Target (₹ lakh)", "Attainment", "Orders", "Avg order value (₹)", "MoM growth", "Gross profit (₹ lakh)", "Margin"]
+heads = ["Month", "Revenue (₹ lakh)", "Target (₹ lakh)", "Attainment (after refunds)", "Orders", "Avg order value (₹)", "MoM growth", "Gross profit (₹ lakh)", "Margin"]
 ws.write_row(3, 0, heads, f_h); ws.set_row(3, 32)
 m_pro = D.groupby("month_start").profit_revenue.sum().reindex(MONTHS); m_cst = D.groupby("month_start").net_rev_costed.sum().reindex(MONTHS)
 for i, m in enumerate(MONTHS):
@@ -215,7 +218,7 @@ for i, m in enumerate(MONTHS):
     ws.write_datetime(r, 0, m.to_pydatetime(), f_date)
     ws.write_formula(r, 1, f"=SUMIFS(s_rev,{flt})/100000", f_lakh, m_rev[m] / 1e5)
     ws.write_formula(r, 2, f"=SUMIFS(t_lakh,t_month,{a},t_region,cRegion)", f_lakh, m_tgt[m])
-    ws.write_formula(r, 3, f"=IFERROR(B{r + 1}/C{r + 1},0)", f_pct, m_rev[m] / 1e5 / m_tgt[m])
+    ws.write_formula(r, 3, f"=IFERROR((B{r + 1}-SUMIFS(s_refund,{flt})/100000)/C{r + 1},0)", f_pct, m_net[m] / 1e5 / m_tgt[m])
     ws.write_formula(r, 4, f'=IF(selCat="All",SUMIFS(s_fo,{flt}),SUMIFS(s_foc,{flt}))', f_num, m_ord[m])
     ws.write_formula(r, 5, f"=IFERROR(B{r + 1}*100000/E{r + 1},0)", f_inr, m_rev[m] / m_ord[m])
     if i == 0:
@@ -227,7 +230,7 @@ for i, m in enumerate(MONTHS):
 ws.write(16, 0, "Total", f_h)
 for c, (fm, nf, v) in {1: ("=SUM(B5:B16)", f_lakh, tot_rev / 1e5), 2: ("=SUM(C5:C16)", f_lakh, m_tgt.sum()), 4: ("=SUM(E5:E16)", f_num, m_ord.sum()), 7: ("=SUM(H5:H16)", f_lakh, tot_pro / 1e5)}.items():
     ws.write_formula(16, c, fm, nf, v)
-ws.write_formula(16, 3, "=IFERROR(B17/C17,0)", f_pct, tot_rev / 1e5 / m_tgt.sum())
+ws.write_formula(16, 3, f"=IFERROR((B17-{REF}/100000)/C17,0)", f_pct, (tot_rev - tot_ref) / 1e5 / m_tgt.sum())
 ch = wb.add_chart({"type": "column"})
 ch.add_series({"name": "Revenue (₹ lakh)", "categories": "='Monthly Trends'!$A$5:$A$16", "values": "='Monthly Trends'!$B$5:$B$16", "fill": {"color": TEAL}})
 ln = wb.add_chart({"type": "line"})
@@ -321,23 +324,23 @@ ws = ws_reg
 ws.set_column(0, 0, 14); ws.set_column(1, 9, 15)
 ws.merge_range(0, 0, 0, 9, "Regional Performance vs target", f_title); ws.set_row(0, 34)
 ws.write_formula(1, 0, '="Filters ► Category: "&selCat&"   Channel: "&selChan&"   (Region rows are fixed; targets exist per region only)"', f_note, "Filters ► Category: All   Channel: All   (Region rows are fixed; targets exist per region only)")
-ws.write_row(3, 0, ["Region", "Revenue (₹ lakh)", "Target (₹ lakh)", "Attainment", "Variance (₹ lakh)", "Orders", "Avg order value (₹)", "Refunds (₹ lakh)", "Refund rate", "Share of revenue"], f_h); ws.set_row(3, 32)
+ws.write_row(3, 0, ["Region", "Revenue (₹ lakh)", "Target (₹ lakh)", "Attainment (after refunds)", "Variance after refunds (₹ lakh)", "Orders", "Avg order value (₹)", "Refunds (₹ lakh)", "Refund rate", "Share of revenue"], f_h); ws.set_row(3, 32)
 for i, rg in enumerate(REGIONS):
     r = 4 + i; flt = f"s_region,$A{r + 1},s_category,cCat,s_channel,cChan"
     ws.write(r, 0, rg, f_txt)
     ws.write_formula(r, 1, f"=SUMIFS(s_rev,{flt})/100000", f_lakh, r_rev[rg] / 1e5)
     ws.write_formula(r, 2, f"=SUMIFS(t_lakh,t_region,$A{r + 1})", f_lakh, r_tgt[rg])
-    ws.write_formula(r, 3, f"=IFERROR(B{r + 1}/C{r + 1},0)", f_pct, r_rev[rg] / 1e5 / r_tgt[rg])
-    ws.write_formula(r, 4, f"=B{r + 1}-C{r + 1}", f_lakh, r_rev[rg] / 1e5 - r_tgt[rg])
+    ws.write_formula(r, 3, f"=IFERROR((B{r + 1}-H{r + 1})/C{r + 1},0)", f_pct, r_net[rg] / 1e5 / r_tgt[rg])
+    ws.write_formula(r, 4, f"=B{r + 1}-H{r + 1}-C{r + 1}", f_lakh, r_net[rg] / 1e5 - r_tgt[rg])
     ws.write_formula(r, 5, f'=IF(selCat="All",SUMIFS(s_fo,{flt}),SUMIFS(s_foc,{flt}))', f_num, r_ord[rg])
     ws.write_formula(r, 6, f"=IFERROR(B{r + 1}*100000/F{r + 1},0)", f_inr, r_rev[rg] / r_ord[rg])
     ws.write_formula(r, 7, f"=SUMIFS(s_refund,{flt})/100000", f_lakh, r_ref[rg] / 1e5)
     ws.write_formula(r, 8, f"=IFERROR(H{r + 1}/B{r + 1},0)", f_pct, r_ref[rg] / r_rev[rg])
     ws.write_formula(r, 9, f"=IFERROR(B{r + 1}/B$9,0)", f_pct, r_rev[rg] / tot_rev)
 ws.write(8, 0, "Total", f_h)
-for c, (fm, nf, v) in {1: ("=SUM(B5:B8)", f_lakh, tot_rev / 1e5), 2: ("=SUM(C5:C8)", f_lakh, r_tgt.sum()), 4: ("=SUM(E5:E8)", f_lakh, tot_rev / 1e5 - r_tgt.sum()), 5: ("=SUM(F5:F8)", f_num, r_ord.sum()), 7: ("=SUM(H5:H8)", f_lakh, tot_ref / 1e5)}.items():
+for c, (fm, nf, v) in {1: ("=SUM(B5:B8)", f_lakh, tot_rev / 1e5), 2: ("=SUM(C5:C8)", f_lakh, r_tgt.sum()), 4: ("=SUM(E5:E8)", f_lakh, (tot_rev - tot_ref) / 1e5 - r_tgt.sum()), 5: ("=SUM(F5:F8)", f_num, r_ord.sum()), 7: ("=SUM(H5:H8)", f_lakh, tot_ref / 1e5)}.items():
     ws.write_formula(8, c, fm, nf, v)
-ws.write_formula(8, 3, "=IFERROR(B9/C9,0)", f_pct, tot_rev / 1e5 / r_tgt.sum())
+ws.write_formula(8, 3, "=IFERROR((B9-H9)/C9,0)", f_pct, (tot_rev - tot_ref) / 1e5 / r_tgt.sum())
 ws.write(10, 0, "Channel mix (revenue, ₹ lakh) - follows Region and Category filters", f_sec)
 for c in range(1, 4): ws.write(10, c, "", f_sec)
 ws.write_row(11, 0, ["Channel", "Revenue (₹ lakh)", "Share"], f_h)
@@ -374,6 +377,7 @@ lines = ["KartNova Dashboard - how it works", "",
          "• All numbers come from the 'Data' sheet (the model table FactSales joined to product and customer attributes) via SUMIFS formulas.",
          "• Revenue = net_amount of order lines whose status is not Cancelled or RTO, before refunds. Orders / Customers are distinct counts, made filter-safe with helper flag columns in 'Data'.",
          "• Gross profit = revenue - cost on lines whose SKU has a cost price; margin = profit / revenue of those lines.",
+         "• Target attainment = (revenue - refunds) / target, with refunds counted in the month and region of the original order (kickoff notes: target sales are net of refunds).",
          "• Source of the data: sql/04_model.sql -> KartNova_Analytics_Final.xlsx. Rebuild with scripts/06_build_dashboard.py.",
          "• NOT included: native PivotTables, PivotCharts, slicers and Power Query connections - the tools used to generate this file cannot author them. "
          "To add them in Excel: select the 'Data' table (tblSales) > Insert > PivotTable / Slicer.",
@@ -382,7 +386,5 @@ for i, t in enumerate(lines):
     ws.write(i, 0, t, F(bold=(i == 0), font_size=14 if i == 0 else 11, text_wrap=True))
 ws_sum.activate()
 wb.close()
-shutil.copy2(OUT1, OUT2)
-for p in (OUT1, OUT2):
-    print(p.relative_to(ROOT), f"{p.stat().st_size/1024:.0f} KB")
+print(OUT1.relative_to(ROOT), f"{OUT1.stat().st_size/1024:.0f} KB")
 conn.close()
