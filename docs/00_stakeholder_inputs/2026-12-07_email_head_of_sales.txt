@@ -1,5 +1,5 @@
 From:    Ananya Rao <ananya.rao@kartnova.example>
-To:      Analytics Bootcamp Team <analytics-team@kartnova.example>
+To:      Analytics Team <analytics-team@kartnova.example>
 Cc:      Vikram Mehta (CFO); Sourav Das (Head of Supply Chain); Fatima Khan (CRM Manager)
 Date:    Mon, 07 Dec 2026 09:40 IST
 Subject: FY 2025-26 performance deep-dive for the strategy offsite – need it by Friday

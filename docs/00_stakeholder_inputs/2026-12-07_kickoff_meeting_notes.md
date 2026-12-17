@@ -1,6 +1,6 @@
 # Kick-off meeting notes – 07 Dec 2026, 11:00 IST
 
-**Attendees:** Ananya Rao (Sales), Vikram Mehta (Finance), Sourav Das (Supply Chain), Fatima Khan (CRM), Ravi Iyer (IT), Analytics Bootcamp Team
+**Attendees:** Ananya Rao (Sales), Vikram Mehta (Finance), Sourav Das (Supply Chain), Fatima Khan (CRM), Ravi Iyer (IT), Analytics Team
 **Purpose:** walk through the raw data before the team starts work.
 
 ## What IT shared (Ravi)
@@ -30,5 +30,5 @@
 - "I'm fairly sure the East has a damage-in-transit problem. Prove me right or wrong."
 
 ## Agreed next steps
-- Day 1: profile every source and log issues. Day 2: load and clean in MySQL. Day 3: analysis + dashboard. Day 4: report, repo, demo.
+- Phase 1: profile every source and log issues. Phase 2: load and clean in MySQL. Phase 3: analysis + dashboard. Phase 4: report, repository, walkthrough.
 - Daily 15-minute stand-up at 16:00.

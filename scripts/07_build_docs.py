@@ -123,7 +123,7 @@ plain = lambda s: s.replace("**", "")
 # ------------------------------------------------------------------------------------------------ README.md
 readme = f"""# KartNova Retail – FY 2025-26 Sales & Operations Analytics
 
-> Bootcamp capstone · MySQL · Python · Excel · GitHub · KartNova Retail Pvt. Ltd. is a **fictional** Indian omnichannel retailer – all data is **synthetic**.
+> Portfolio case study · MySQL · Python · Excel · GitHub · KartNova Retail Pvt. Ltd. is a **fictional** Indian omnichannel retailer – all data is **synthetic**.
 
 ## Project overview
 Leadership needs a trustworthy review of **FY 2025-26 (1 Apr 2025 – 31 Mar 2026)**: where revenue came from, where margin leaked, why customers returned products and which regions hit target.

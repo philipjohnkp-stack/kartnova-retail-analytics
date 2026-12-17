@@ -1,6 +1,6 @@
 # KartNova Retail – FY 2025-26 Sales & Operations Analytics
 
-> Bootcamp capstone · MySQL · Python · Excel · GitHub · KartNova Retail Pvt. Ltd. is a **fictional** Indian omnichannel retailer – all data is **synthetic**.
+> Portfolio case study · MySQL · Python · Excel · GitHub · KartNova Retail Pvt. Ltd. is a **fictional** Indian omnichannel retailer – all data is **synthetic**.
 
 ## Project overview
 Leadership needs a trustworthy review of **FY 2025-26 (1 Apr 2025 – 31 Mar 2026)**: where revenue came from, where margin leaked, why customers returned products and which regions hit target.
@@ -79,7 +79,7 @@ kartnova_retail_analytics/
 ├── staging/       CSVs exported from the .xlsx sources
 ├── sql/           00 create · 01 load · 02 cleaning · 03 validation · 04 model · 04 analysis questions (Q1-Q20) · 05 views
 ├── scripts/       Python build steps 01-08 and run_sql.sh
-├── docs/          profiling report, issue catalogue, cleaning log, prompt log, PDF report, images/
+├── docs/          profiling report, issue catalogue, cleaning log, PDF report, images/
 ├── reports/       validation report and final QA report
 ├── exports/       KartNova_Analytics_Final.xlsx
 ├── dashboard/     KartNova_Dashboard_Final.xlsx
@@ -88,7 +88,7 @@ kartnova_retail_analytics/
 ```
 
 ## Tools & team
-- **Tools:** MySQL 8 (cleaning, star schema, analysis), Python 3 with pandas / openpyxl / matplotlib (staging, profiling, reconciliation, report builds), Microsoft Excel (dashboard), Git + GitHub, VS Code with an AI assistant (every prompt and correction logged in `docs/05_Copilot_Prompt_Log.md`).
+- **Tools:** MySQL 8 (cleaning, star schema, analysis), Python 3 with pandas / openpyxl / matplotlib (staging, profiling, reconciliation, report builds), Microsoft Excel (dashboard), Git + GitHub, VS Code with an AI coding assistant (every output reviewed and re-checked against the validation suite).
 - **Team:** Philip John.
 
 ## Limitations & assumptions

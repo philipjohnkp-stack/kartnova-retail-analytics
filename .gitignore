@@ -27,3 +27,6 @@ venv/
 # Logs (use .txt/.md for committed run logs)
 *.log
 __pycache__/
+
+# Local reference material (course handouts, templates, chat logs) - not published
+_reference/
